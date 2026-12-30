@@ -40,6 +40,14 @@ Joindre un tracé coté avec hauteurs, sens de franchissement, champs de vision,
 
 ## Vérification
 
+Reporter les rôles utiles, y compris les rôles volontairement absents. Pour un duel ou une simulation, remplacer le lieu par une phase de la partie et la distance par un nombre de tours ou de cycles.
+
+| Zone ou phase | Famille et fonction | Besoin justifiant le nombre | Min / cible / plafond | Total placé et pic actif | Ancrage, accès ou prérequis | Réaction possible et test |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
+
+Relever aussi les acteurs encore présents lors du changement de phase. Pour les jeux à choix, préciser ce que sait le joueur avant de payer le coût, les options restantes après l’action, les conséquences et la récupération après erreur.
+
 | Mesure ou défaut localisé | Cible | Avant | Après | Preuve, profil et effectif | Reste à tester |
 | --- | --- | --- | --- | --- | --- |
 | Longueur, temps actif et passif par parcours | | | | | |

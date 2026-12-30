@@ -1,4 +1,4 @@
 interface:
   display_name: "Level Design Master"
-  short_description: "Dimensionner, construire et tester des niveaux de jeu"
-  default_prompt: "Utilise $level-design-master pour agrandir ce niveau, améliorer son rythme et vérifier sa durée jouable."
+  short_description: "Doser l’espace, les objets, les rencontres et la progression"
+  default_prompt: "Utilise $level-design-master pour auditer ce jeu, adapter le niveau à ses règles et tester la progression."

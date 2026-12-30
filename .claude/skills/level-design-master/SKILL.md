@@ -1,6 +1,6 @@
 ---
 name: level-design-master
-description: Concevoir, agrandir, implémenter ou auditer le level design des jeux 2D, 3D et VR. Utiliser pour niveaux minuscules ou condensés, durée de vie, longueur, qualité AAA des niveaux, maps, missions, circulation, rythme, blockouts et playtests.
+description: Concevoir et auditer niveaux, placement de props, ennemis, PNJ, missions, gameplay, durée et progression. Jeux 2D, 2.5D, 3D, VR, AR, FPS, course, open world, builder, gestion, stratégie, cartes, RPG, arcade, rythme et hybrides.
 ---
 
 # Level Design Master

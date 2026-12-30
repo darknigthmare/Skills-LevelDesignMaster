@@ -1,0 +1,26 @@
+{
+  "name": "Duel de la brèche • ouverture fictive",
+  "source": "design",
+  "initial": {
+    "mana": 2, "carte_parade": 1, "carte_eclair": 1,
+    "attaque_annoncee": 1, "garde": 0, "breche": 0, "degats": 0
+  },
+  "limits": {"mana": 3, "garde": 1, "breche": 1},
+  "actions": {
+    "parer": {
+      "needs": {"attaque_annoncee": 1},
+      "cost": {"mana": 1, "carte_parade": 1},
+      "gain": {"garde": 1}
+    },
+    "resoudre_attaque": {
+      "cost": {"attaque_annoncee": 1, "garde": 1},
+      "gain": {"breche": 1, "mana": 2}
+    },
+    "riposter": {
+      "cost": {"mana": 3, "carte_eclair": 1, "breche": 1},
+      "gain": {"degats": 5}
+    }
+  },
+  "sequence": ["parer", "resoudre_attaque", "riposter"],
+  "goal": {"degats": 5}
+}

@@ -1,0 +1,13 @@
+{
+  "name": "La colonie des sapins • hypothèse de départ",
+  "source": "design",
+  "initial": {"bois": 6, "terrains": 3, "coupes": 2, "scierie": 0, "maisons": 0},
+  "limits": {"bois": 8, "scierie": 1, "maisons": 2},
+  "actions": {
+    "construire_scierie": {"cost": {"bois": 4, "terrains": 1}, "gain": {"scierie": 1}},
+    "debiter": {"needs": {"scierie": 1}, "cost": {"coupes": 1}, "gain": {"bois": 3}},
+    "construire_maison": {"cost": {"bois": 4, "terrains": 1}, "gain": {"maisons": 1}}
+  },
+  "sequence": ["construire_scierie", "debiter", "construire_maison", "debiter", "construire_maison"],
+  "goal": {"maisons": 2}
+}

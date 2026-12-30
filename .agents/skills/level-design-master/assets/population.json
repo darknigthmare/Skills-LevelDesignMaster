@@ -1,0 +1,49 @@
+{
+  "name": "Le dépôt fluvial • exemple fictif",
+  "unit": "m",
+  "dimensions": 2,
+  "catalog": {
+    "palette": {"kind": "prop", "size": [2, 1], "places": ["quai"]},
+    "armoire": {"kind": "prop", "size": [1, 0.6], "places": ["quai", "refuge"]},
+    "trousse": {"kind": "resource", "size": [0.4, 0.4], "places": ["quai", "refuge"], "near": {"family": "armoire", "max_gap": 1}},
+    "vigile": {"kind": "enemy", "size": [0.8, 0.8], "places": ["quai"]},
+    "pilote": {"kind": "ally", "size": [0.8, 0.8], "places": ["refuge"]}
+  },
+  "zones": {
+    "dechargement": {
+      "place": "quai",
+      "bounds": [[0, 0], [28, 18]],
+      "spawn": [2, 8],
+      "body": [1, 1],
+      "budgets": {"prop": [3, 5], "palette": [2, 4], "enemy": [2, 4], "ally": [0, 0], "resource": [1, 1]},
+      "combat": {"max_active": 2, "safe_gap": 8, "min_retreats": 1},
+      "routes": {
+        "vers_refuge": {"role": "exit", "boxes": [[[1, 7], [28, 9]]]},
+        "sous_abri": {"role": "retreat", "boxes": [[[1, 2], [3, 9]], [[1, 1], [6, 4]]]}
+      },
+      "forbidden": {"course_de_grue": [[21, 12], [27, 16]]},
+      "items": {
+        "couvert_A": {"family": "palette", "at": [7, 10]},
+        "couvert_B": {"family": "palette", "at": [16, 5]},
+        "soins": {"family": "armoire", "at": [5, 14]},
+        "kit": {"family": "trousse", "at": [5, 13]},
+        "patrouille": {"family": "vigile", "at": [14, 11], "active": [0, 30]},
+        "guetteur": {"family": "vigile", "at": [24, 4], "active": [0, 60]},
+        "releve": {"family": "vigile", "at": [14, 11], "active": [30, 60]}
+      }
+    },
+    "cabine": {
+      "place": "refuge",
+      "bounds": [[0, 0], [8, 7]],
+      "spawn": [1, 3],
+      "body": [1, 1],
+      "budgets": {"prop": [1, 1], "resource": [1, 1], "ally": [1, 1], "enemy": [0, 0]},
+      "routes": {"vers_bac": {"role": "exit", "boxes": [[[0, 2], [8, 4]]]}},
+      "items": {
+        "soins": {"family": "armoire", "at": [2, 6]},
+        "kit": {"family": "trousse", "at": [3, 6]},
+        "contact": {"family": "pilote", "at": [6, 5]}
+      }
+    }
+  }
+}

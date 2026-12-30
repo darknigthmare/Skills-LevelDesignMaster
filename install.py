@@ -53,15 +53,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path, help="Racine d’un projet existant")
     parser.add_argument("--agent", choices=[*AGENTS, "both"], default="both")
+    parser.add_argument("--mode", choices=["linked", "snapshot"], default="linked",
+                        help="Renvoi à main (défaut) ou copie autonome à révision fixe")
     parser.add_argument("--dry-run", action="store_true", help="Vérifier sans écrire")
     args = parser.parse_args()
     try:
         project = args.project.expanduser().absolute()
-        source = Path(__file__).absolute().parent / AGENTS["codex"] / SKILL
+        root = Path(__file__).absolute().parent
+        source = (root / "distribution" / SKILL.name if args.mode == "linked"
+                  else root / AGENTS["codex"] / SKILL)
         if not existing_dir(project):
             raise ValueError(f"Projet introuvable — {project}")
         if not existing_dir(source) or not (files := snapshot(source)).get(Path("SKILL.md")):
             raise ValueError(f"Source incomplète — {source}")
+        if args.mode == "linked" and set(files) != {Path("SKILL.md")}:
+            raise ValueError("Le renvoi doit contenir uniquement SKILL.md")
 
         # Examiner toutes les destinations avant la première écriture.
         pending = []

@@ -24,6 +24,10 @@ class Installation(unittest.TestCase):
         (self.source / "scripts").mkdir(parents=True)
         (self.source / "SKILL.md").write_bytes(b"example")
         (self.source / "scripts/audit.py").write_bytes(b"audit")
+        self.linked = self.root / "distribution" / "level-design-master"
+        self.linked.mkdir(parents=True)
+        shutil.copyfile(script.parent / "distribution" / "level-design-master" / "SKILL.md",
+                        self.linked / "SKILL.md")
 
     def install(self, *args, ok=True):
         result = subprocess.run(
@@ -34,11 +38,32 @@ class Installation(unittest.TestCase):
         return result.stdout
 
     def test_both_and_repeat(self):
-        self.install()
+        self.install("--mode", "snapshot")
         for target in (self.codex, self.claude):
             self.assertEqual((target / "scripts/audit.py").read_bytes(), b"audit")
             self.assertEqual((target / "SKILL.md").read_bytes(), b"example")
-        self.assertEqual(self.install("--agent", "both").count(b"Identique"), 2)
+        self.assertEqual(self.install("--agent", "both", "--mode", "snapshot").count(b"Identique"), 2)
+
+    def test_latest_by_default(self):
+        self.install()
+        for target in (self.codex, self.claude):
+            self.assertEqual(list(target.iterdir()), [target / "SKILL.md"])
+            body = (target / "SKILL.md").read_text(encoding="utf-8")
+            self.assertTrue(body.startswith("---\nname: level-design-master\n"))
+            self.assertIn("darknigthmare/Skills-LevelDesignMaster/blob/main/.agents/skills/level-design-master/SKILL.md", body)
+            self.assertIn("hors connexion", body)
+        self.assertEqual(self.install().count(b"Identique"), 2)
+
+    def test_switch_does_not_replace_snapshot(self):
+        self.install("--mode", "snapshot", "--agent", "claude")
+        self.install(ok=False)
+        self.assertFalse(self.codex.exists())
+        self.assertEqual((self.claude / "SKILL.md").read_bytes(), b"example")
+
+    def test_no_extra_payload_in_bridge(self):
+        (self.linked / "notes.txt").write_text("extra")
+        self.install(ok=False)
+        self.assertFalse(self.codex.exists())
 
     def test_dry_run_and_selection(self):
         self.install("--dry-run")

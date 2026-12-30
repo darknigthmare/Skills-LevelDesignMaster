@@ -4,7 +4,24 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 > **« Agrandis ce niveau »** doit conduire l’agent à ouvrir la scène utilisée par le jeu, suivre le trajet le plus court, construire le parcours entier en volumes simples, essayer ses embranchements et vérifier le résultat.
 
-[Instructions du skill](.agents/skills/level-design-master/SKILL.md) · [Fiche de niveau](.agents/skills/level-design-master/assets/brief.md) · [Neuf profils de jeu](.agents/skills/level-design-master/references/genres.md) · [Protocole de test](.agents/skills/level-design-master/references/playtest.md)
+[Instructions du skill](.agents/skills/level-design-master/SKILL.md) · [Fiche de niveau](.agents/skills/level-design-master/assets/brief.md) · [Protocole de test](.agents/skills/level-design-master/references/playtest.md)
+
+## Choisir selon les actions du joueur
+
+| Famille | Questions de conception |
+| --- | --- |
+| [FPS, TPS, 2D, 2.5D, 3D, VR, course, monde ouvert et arènes](.agents/skills/level-design-master/references/genres.md) | Où peut-on aller, à quelle vitesse, avec quelle visibilité et quel choix de trajet ? |
+| [Builder, gestion, stratégie, survie, cartes, plateau et RPG](.agents/skills/level-design-master/references/systemes.md) | Quels emplacements et ressources permettent de progresser, de contrer ou de récupérer une erreur ? |
+| [Rythme, arcade, hordes, boss, puzzles, récit et mini-jeux](.agents/skills/level-design-master/references/arcade.md) | Quel signal perçoit-on, quand faut-il réagir et combien de menaces faut-il traiter à la fois ? |
+| [GPS, AR, vol, changement d’époque, foule, collection, pêche et hybrides](.agents/skills/level-design-master/references/hybrides.md) | Quelles règles et propriétés persistent lorsque la situation change ? |
+
+L’[audit de population](.agents/skills/level-design-master/references/population.md) contrôle les fourchettes de quantités, emprises, voisinages, conflits, itinéraires et pics d’ennemis déclarés. Le [test économique](.agents/skills/level-design-master/references/economie.md) rejoue les choix d’une partie de cartes ou d’un chantier. Les quantités dépendent des usages, des contraintes et des tests du projet.
+
+## Mettre à jour tous les projets liés
+
+Modifier le [dossier canonique](.agents/skills/level-design-master/) puis publier la révision sur `main` après validation. Chaque jeu lié contient seulement [ce point d’entrée](distribution/level-design-master/SKILL.md) dans chacun des deux dossiers d’agents. La prochaine tâche qui active le skill demande à l’agent de résoudre `main` et de lire le guide et ses ressources à la même révision. Demander le SHA lu pour vérifier quelle version il utilise.
+
+Cette liaison fonctionne quand l’agent accède à GitHub ou à Git et suit les instructions. Elle n’installe aucun service dans le jeu. Hors ligne, une copie connue ou les consignes minimales du renvoi restent utilisables. Conserver le nom du dépôt, la branche et le chemin du guide pour éviter de remplacer les renvois. Le texte de déclenchement local reste fixe, les évolutions de méthode et d’outils se font au centre.
 
 ## Essayer sur un projet
 
@@ -15,17 +32,21 @@ python install.py "../mon-jeu" --dry-run
 python install.py "../mon-jeu"
 ```
 
-L’installateur copie le dossier complet dans les deux emplacements du projet. Ajouter `--agent codex` ou `--agent claude` pour limiter la copie. Si une version différente existe, il la préserve et signale le conflit avant la copie. Pour la mettre à jour, comparer les différences avec la source et conserver les adaptations du projet.
+Par défaut, l’installateur pose les deux renvois. Ajouter `--agent codex` ou `--agent claude` pour limiter l’installation. Le mode `--mode snapshot` réserve une copie complète et fixe aux postes sans réseau. Si une installation différente existe, comparer les adaptations avant toute migration. L’installateur refuse de l’écraser.
 
 | Agent | Emplacement dans le jeu | Invocation explicite |
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/level-design-master/` | `$level-design-master` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/level-design-master/` | `/level-design-master` |
-| Autre agent | Copier le [dossier source complet](.agents/skills/level-design-master/) dans son emplacement de skills ou lui indiquer le fichier à lire | « Lis SKILL.md puis applique-le au niveau chargé par le jeu. » |
+| Autre agent | Installer le [renvoi](distribution/level-design-master/) dans le répertoire de skills ou lui indiquer le fichier à lire | « Lis SKILL.md puis applique-le au niveau chargé par le jeu. » |
 
-Le dépôt central conserve la source sous `.agents` et un renvoi pour Claude Code. L’installateur rend chaque destination autonome. Les ressources et scripts restent utilisables même si le dépôt central est ensuite déplacé. L’activation implicite dépend de l’agent et de sa configuration.
+L’activation implicite dépend de la configuration de l’agent. Un éventuel skill `level-design` déjà présent dans le jeu est conservé.
 
 ## Demandes prêtes à utiliser
+
+> $level-design-master Évalue les accessoires, les PNJ, les couverts, les ressources et les ennemis secteur par secteur. Justifie les quantités, simule la deuxième vague si la première survit, adapte les placements au lieu et rejoue les accès et les replis.
+
+> /level-design-master Vérifie une ouverture normale et une mauvaise ouverture de mon builder ou de mon TCG. Explique les actions qui restent possibles, corrige les blocages involontaires et compare la simulation à une partie réelle si elle est disponible.
 
 **Refondre une mission existante dans Codex**
 
@@ -65,6 +86,9 @@ cd .agents/skills/level-design-master
 python scripts/audit.py assets/after.json
 python scripts/audit.py assets/metroidvania.json
 python scripts/audit.py assets/vr.json
+python scripts/population.py assets/population.json
+python scripts/economy.py assets/builder.json
+python scripts/economy.py assets/cards.json
 python scripts/playtests.py assets/after.json assets/runs.json
 ```
 

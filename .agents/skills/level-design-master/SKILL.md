@@ -1,20 +1,34 @@
 ---
 name: level-design-master
-description: Concevoir, agrandir, implémenter et tester des niveaux de jeu 2D, 3D ou VR. Utiliser pour level design, LD, game maps, missions, chapitres, donjons, circuits, arènes, mondes ouverts, génération procédurale, blockout, progression, pacing et playtests. Déclencher aussi pour « niveau microscopique », « tout est condensé », « trop court », « agrandis la map », « durée de vie », « qualité AAA » appliquée aux niveaux, ou « level too small ». Écarter les cartes de données, les menus et le niveau statistique d’un personnage.
+description: Concevoir, agrandir, implémenter et tester des niveaux et systèmes de jeu 2D, 2.5D, 3D, VR ou AR. Utiliser pour level design, LD, maps, missions, FPS, circuits, arènes, mondes ouverts, builders, gestion, stratégie, TCG, RPG, arcade, rythme, puzzles, procédural et jeux hybrides. Déclencher aussi pour dosage et placement des props, ennemis, PNJ, butin, bâtiments, obstacles ou cartes, cohérence du gameplay, difficulté, progression, playtests, « niveau microscopique », « trop condensé », « durée de vie », « agrandis la map » ou « qualité AAA » appliquée au jeu. Écarter les tâches sans rapport avec une expérience jouable.
 ---
 
 # Level Design Master
 
 Faire vivre une progression complète à la vitesse réelle du personnage. Définir ce que le joueur doit percevoir, décider et accomplir entre le départ et la fin. Répondre dans la langue du projet ou de l’utilisateur. Pour une création ou une refonte complète, renseigner la [fiche de niveau](assets/brief.md) ou son équivalent déjà présent dans le projet.
 
-## 1. Établir le diagnostic avant de déplacer les murs
+## 1. Choisir les règles qui s’appliquent
+
+Identifier la boucle réellement demandée, la caméra, l’unité de progression et les conditions de réussite ou de sortie. Choisir seulement les familles pertinentes. Pour un hybride, séparer les modes puis tester leurs transitions avec les mêmes stocks, pouvoirs et états.
+
+| Si le joueur doit… | Consulter | Examiner en priorité |
+| --- | --- | --- |
+| Parcourir, viser, sauter, conduire, s’échapper, combattre ou résoudre en VR | [Parcours et affrontements](references/genres.md) | Distances, portées, visibilité, temps de réponse et reprises |
+| Bâtir, gérer, survivre, commander, lancer des dés, jouer des cartes ou planifier des tours | [Systèmes et stratégie](references/systemes.md) | Emplacements, économie, cadence, ordre des choix, réponses adverses |
+| Réagir en rythme, esquiver, résoudre une grille, enquêter ou enchaîner des manches | [Arcade et séquences](references/arcade.md) | Fenêtres d’action, signaux, vagues, règles et conséquences |
+| Voler, changer d’échelle ou d’époque, jouer avec le GPS, décorer, collectionner, pêcher, automatiser ou transformer le terrain | [Situations particulières et hybrides](references/hybrides.md) | Contraintes de l’espace, diversité utile, persistance, simulation |
+
+Pour un genre absent, décrire une séquence réelle en cinq points. Que sait le joueur, que peut-il faire, qu’est-ce qui s’y oppose, comment voit-il l’effet et que peut-il faire ensuite ? Tester une option viable, un choix différent et la récupération après erreur. Remplacer les ennemis par des contraintes crédibles si l’expérience est pacifique.
+
+## 2. Établir le diagnostic
 
 - Lire les consignes du projet, la bible, la scène chargée par le jeu, ses dépendances et les tests. Identifier la source éditable, le contrôleur, les déclencheurs, les sauvegardes et le générateur éventuel. Vérifier qu’une scène de test ou un plafond du générateur ne remplace pas le niveau prévu.
 - Distinguer une salle, une séquence, une mission complète et un monde persistant. Relever le genre, le mode, le public, la difficulté, les pouvoirs disponibles et les contraintes de fidélité. Choisir les mesures du [profil de jeu](references/genres.md).
-- Relever unités, taille du joueur, vitesse soutenue, vitesse rapide réellement tenable, saut, portée d’interaction, caméra, visibilité et collisions. Chronométrer un trajet connu en jeu si possible. Échantillonner à pied, en véhicule ou avec les pouvoirs les plus rapides utilisables à cet instant.
+- Pour un jeu sans trajet, remplacer le plan de circulation par les états d’une partie, les choix légaux, les prérequis, les coûts et les conséquences. Mesurer les tours, les demandes simultanées, le nombre de décisions ou le temps par séquence. Passer directement à la section 4 après avoir défini ces cibles. Ne pas imposer de parcours ou de métrage à une partie de cartes.
+- Pour un parcours, relever unités, taille du joueur, vitesse soutenue, vitesse rapide réellement tenable, saut, portée d’interaction, caméra, visibilité et collisions. Chronométrer un trajet connu en jeu si possible. Échantillonner à pied, en véhicule ou avec les pouvoirs les plus rapides utilisables à cet instant.
 - Tracer le chemin praticable du premier contrôle à la condition de fin. Repérer départs, sorties, raccourcis, objectifs simultanément visibles, activables ou atteignables depuis le même abri. Mesurer aussi le trajet qui ignore tout le facultatif. Pour un existant, conserver cet état initial pour comparaison.
 
-## 2. Fixer la durée et en déduire l’espace
+## 3. Fixer la durée et en déduire l’espace
 
 Privilégier la demande, les contraintes établies et les relevés de niveaux comparables du projet. Si rien ne fixe l’échelle, choisir et annoncer une hypothèse révisable pour avancer. Pour une **mission complète d’action solo à pied** sans autre indication, essayer 20 à 28 minutes actives en découverte et vérifier tout passage direct sous 9 minutes. Réserver ce point de départ à ce cas. Le remplacer dès qu’une meilleure indication existe. Respecter les séquences brèves voulues et les itinéraires experts intentionnels.
 
@@ -23,7 +37,14 @@ Privilégier la demande, les contraintes établies et les relevés de niveaux co
 3. Calculer par mode `distance praticable = secondes de déplacement seul × vitesse effective`. Additionner les segments. Comparer à la longueur suivie au sol ou sur les plateformes. Pour une surface imposée, travailler les transitions, interactions et changements d’état. Préserver les coordonnées du 1:1.
 4. Si les actions n’existent pas dans le jeu, les réserver au prévisionnel. Vérifier la marge si les actions prennent la moitié du temps, si la plus longue est évitée et si un débutant utilise le moyen de déplacement le plus rapide dès son acquisition. Refaire le calcul pour chaque alternative importante en la plaçant dans `main`. Ne jamais gonfler les temps ou baisser la cible pour valider un niveau trop court. Suivre le [cas chiffré du port](references/port.md) pour passer du budget à un tracé.
 
-## 3. Dessiner puis construire le niveau entier
+## 4. Composer le lieu ou la partie
+
+- Avant de placer un élément, définir sa fonction, sa position ou condition d’apparition, sa quantité utile et sa durée de présence. Renseigner un minimum, une cible et un plafond justifiés par zone et par phase. Distinguer quantité placée, visible, simultanément active et accessible. Consigner ce qui doit rester vide ou calme.
+- Pour les [props, ennemis, civils et ressources](references/population.md), placer d’abord les éléments indispensables, réserver l’espace des mouvements, puis composer les détails. Relier support, orientation, usage, usure et voisinage. Une caisse de livraison appartient à une chaîne de manutention. Garder libres l’ouverture de la porte, le passage du chariot et la vue sur le prochain objectif.
+- Pour les rencontres, déterminer l’intention du groupe, ses rôles, son accès à l’information, le premier danger lisible, la réponse disponible et l’issue. Dimensionner le pic simultané en simulant les survivants de la vague précédente. Contrôler bruit, lignes de tir, renforts, recouvrement des attaques et sécurité du retour. Distinguer les populations simulées au loin des acteurs au contact.
+- Pour les [parties et réseaux économiques](references/economie.md), construire un scénario complet avec les règles du projet. Examiner la première action viable, le coût de la mauvaise décision, les conditions adverses, la récupération et la fin. Tester la pire ouverture légale. Modifier une variable à la fois et vérifier les effets indirects sur les autres stratégies.
+
+## 5. Construire l’expérience complète
 
 - Organiser l’entrée, la découverte d’une règle, un choix, son approfondissement, une rupture, une combinaison exigeante et une résolution. Adapter cet ordre au jeu. Donner à chaque secteur une silhouette, une fonction et un effet sur la suite. Ménager des respirations lisibles.
 - Esquisser les connexions et les vues en plan et en hauteur. À chaque seuil, définir ce qui attire, ce qui bloque et ce que le joueur peut tenter. Montrer une destination lointaine sans exposer toutes les solutions. Distinguer le passage risqué, le détour utile et la simple répétition.
@@ -32,19 +53,21 @@ Privilégier la demande, les contraintes établies et les relevés de niveaux co
 - Vérifier les dimensions locales avec caméra, ennemis et alliés avant de détailler matériaux, lumière, son, décors et effets. Préserver les repères et les voies de circulation. Si la production doit être découpée, conserver le plan complet et distinguer ce qui est jouable, provisoire et absent.
 - Pour du procédural, générer d’abord le chemin critique et ses dépendances, puis les branches et l’habillage. Mesurer plusieurs graines fixes et des cas extrêmes. Conserver les graines en échec, corriger la règle et vérifier les raccords entre zones chargées.
 
-## 4. Tester, corriger et rejouer
+## 6. Tester, corriger et rejouer
 
-Utiliser le [contrat des plans](references/audit.md) pour les parcours à départ et fin. Partir du [prototype](assets/before.json), de la [mission remaniée](assets/after.json), du [metroidvania avec dash](assets/metroidvania.json) ou du [puzzle VR](assets/vr.json). Produire le plan du projet à partir des données réelles disponibles. Garder les exemples intacts. Résoudre les chemins depuis ce dossier de skill et passer les fichiers du jeu par chemin absolu.
+Choisir les contrôles applicables. Pour les parcours à départ et fin, utiliser le [contrat des plans](references/audit.md) avec le [prototype](assets/before.json), la [mission remaniée](assets/after.json), le [metroidvania avec dash](assets/metroidvania.json) ou le [puzzle VR](assets/vr.json). Pour les volumes et quantités, voir le [plan du quai](assets/population.json). Pour les coûts et prérequis, examiner la [colonie](assets/builder.json) ou le [duel de cartes](assets/cards.json). Produire les données du projet à partir des sources réelles disponibles. Garder les exemples intacts. Résoudre les chemins depuis ce dossier de skill et passer les fichiers du jeu par chemin absolu.
 
 ```sh
 python scripts/audit.py PLAN.json --json
 python scripts/playtests.py PLAN.json PARTIES.json --json
+python scripts/population.py PLACEMENTS.json --json
+python scripts/economy.py SCENARIO.json --json
 ```
 
 Utiliser Python 3.9+ ou refaire les calculs à la main. Exécuter la seconde commande seulement avec des relevés. Consulter le [protocole de test](references/playtest.md) et le [format d’exemple fictif](assets/runs.json). Pour les jeux sans fin unique, mesurer des parcours représentatifs et tester séparément les règles du mode.
 
 Corriger en priorité les impossibilités de finir, raccourcis involontaires et reprises cassées. Traiter ensuite compression, rythme, orientation, difficulté, accessibilité et performances. Refaire le même parcours et un trajet voisin après chaque correction significative. Ne jamais déduire une qualité commerciale d’un calcul de distance ou d’un code de sortie.
 
-## 5. Rendre un bilan vérifiable
+## 7. Rendre un bilan vérifiable
 
-Présenter le périmètre et les fichiers modifiés, puis un tableau cible / avant / après / source avec distance, temps direct, principal, exploration, attentes et concentration des objectifs. Indiquer les changements vécus par le joueur et les essais passés ou bloqués. Distinguer **mesuré en jeu**, **simulé**, **estimé** et **inconnu**. Si le moteur ne tourne pas ou si personne n’a découvert le niveau à l’aveugle, préciser exactement ce qui reste à éprouver.
+Présenter le périmètre et les fichiers modifiés, puis un tableau cible / avant / après / source avec les mesures pertinentes du genre. Inclure les quantités et emplacements modifiés, les pics de pression, les choix possibles, les écarts et leur justification. Indiquer les changements vécus par le joueur et les essais passés ou bloqués. Distinguer **mesuré en jeu**, **simulé**, **estimé** et **inconnu**. Si le moteur ne tourne pas ou si personne n’a découvert le niveau à l’aveugle, préciser exactement ce qui reste à éprouver.
