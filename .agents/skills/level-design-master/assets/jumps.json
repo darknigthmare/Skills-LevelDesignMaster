@@ -1,0 +1,34 @@
+{
+  "name": "Les passerelles de la verrière",
+  "unit": "m",
+  "body": {"width": 0.6, "height": 1.7},
+  "gravity": 20,
+  "min_window_ms": 140,
+  "edge_margin": 0.1,
+  "jumps": {
+    "Sous la poutre": {
+      "takeoff": [0, 4, 0],
+      "landing": [7, 10, 0],
+      "speed": 6,
+      "launch_speed": 10,
+      "run_up": 1,
+      "run_out": 0.4,
+      "blocks": {"poutre": [3.8, 4.12, 4.4, 5]}
+    },
+    "Atteindre la mezzanine": {
+      "takeoff": [7, 10, 0],
+      "landing": [13, 17, 1.5],
+      "speed": 7,
+      "launch_speed": 10,
+      "run_up": 0.8,
+      "run_out": 1
+    },
+    "Redescendre à gauche": {
+      "takeoff": [13, 17, 1.5],
+      "landing": [7, 10, 0],
+      "speed": -6,
+      "launch_speed": 10,
+      "run_out": 0.3
+    }
+  }
+}

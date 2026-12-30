@@ -1,0 +1,25 @@
+{
+  "name": "Le moulin • duel par équipes",
+  "min_exits": 2, "min_safe_s": 6,
+  "nodes": ["ouest", "est", "rampe", "canal", "escalier", "halle", "pont"],
+  "links": [
+    {"from": "ouest", "to": "rampe", "s": 2, "both": true},
+    {"from": "ouest", "to": "canal", "s": 3, "both": true},
+    {"from": "est", "to": "escalier", "s": {"léger": 2, "lourd": 2.5}, "both": true},
+    {"from": "est", "to": "halle", "s": 3, "both": true},
+    {"from": "rampe", "to": "pont", "s": 3, "both": true},
+    {"from": "canal", "to": "pont", "s": 4, "both": true},
+    {"from": "escalier", "to": "pont", "s": 3, "both": true},
+    {"from": "halle", "to": "pont", "s": 4, "both": true}
+  ],
+  "spawns": {
+    "saule": {"node": "ouest", "team": "vert", "profile": "léger",
+              "local": [], "exits": ["rampe", "canal"], "fire_from": ["canal", "rampe"]},
+    "granit": {"node": "est", "team": "gris", "profile": "lourd",
+               "local": [], "exits": ["escalier", "halle"], "fire_from": ["halle", "escalier"]}
+  },
+  "goals": {
+    "prise du pont": {"kind": "objective", "sites": ["pont"], "min_s": 4, "max_s": 7, "max_gap_s": 0.5},
+    "soin": {"kind": "resource", "sites": ["canal", "halle"], "max_s": 4, "max_gap_s": 0.5}
+  }
+}

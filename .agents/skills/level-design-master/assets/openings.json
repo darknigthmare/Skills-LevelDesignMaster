@@ -1,0 +1,61 @@
+{
+  "name": "Duel fluvial • prendre position et répondre",
+  "deck": {
+    "éclaireur": {
+      "count": 6,
+      "cost": 1
+    },
+    "outil": {
+      "count": 4,
+      "cost": 1
+    },
+    "réponse": {
+      "count": 8,
+      "cost": 2
+    },
+    "renfort": {
+      "count": 12,
+      "cost": 4
+    }
+  },
+  "hand": 5,
+  "draws": 2,
+  "policy": {
+    "mode": "swap",
+    "max_cost": 1
+  },
+  "goals": {
+    "Ouverture économique": {
+      "any_of": [
+        {
+          "éclaireur": 1
+        },
+        {
+          "outil": 1
+        }
+      ],
+      "min_open_pct": 100
+    },
+    "Présence sur le terrain": {
+      "any_of": [
+        {
+          "éclaireur": 1
+        }
+      ],
+      "min_open_pct": 65
+    },
+    "Réponse préparée": {
+      "any_of": [
+        {
+          "éclaireur": 1,
+          "réponse": 1
+        },
+        {
+          "outil": 2,
+          "réponse": 1
+        }
+      ],
+      "min_pct": 65
+    }
+  }
+}

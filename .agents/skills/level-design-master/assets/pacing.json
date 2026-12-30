@@ -1,0 +1,118 @@
+{
+  "name": "Port • progression vers le bac",
+  "match_route": "main",
+  "targets": {
+    "max_gap_s": 165,
+    "window_s": 90,
+    "max_in_window": 2,
+    "max_peak_s": 240,
+    "min_rest_s": 60,
+    "max_repeat": 2
+  },
+  "phases": [
+    {
+      "id": "Observer le quai",
+      "active_s": 95,
+      "intensity": 1
+    },
+    {
+      "id": "Détourner la patrouille",
+      "active_s": 170,
+      "intensity": 3
+    },
+    {
+      "id": "Isoler les circuits",
+      "active_s": 210,
+      "intensity": 4
+    },
+    {
+      "id": "Préparer le treuil",
+      "active_s": 150,
+      "intensity": 1
+    },
+    {
+      "id": "Répartir la pression",
+      "active_s": 200,
+      "intensity": 4
+    },
+    {
+      "id": "Lire le canal",
+      "active_s": 120,
+      "intensity": 1
+    },
+    {
+      "id": "Infiltrer la tour",
+      "active_s": 215,
+      "intensity": 3
+    },
+    {
+      "id": "Ouvrir une brèche",
+      "active_s": 195,
+      "intensity": 5
+    },
+    {
+      "id": "Aligner la rampe",
+      "active_s": 85,
+      "intensity": 1,
+      "passive_s": 8
+    }
+  ],
+  "decisions": [
+    {
+      "at_s": 62,
+      "verb": "choisir un accès"
+    },
+    {
+      "at_s": 131,
+      "verb": "détourner"
+    },
+    {
+      "at_s": 252,
+      "verb": "contourner"
+    },
+    {
+      "at_s": 350,
+      "verb": "isoler"
+    },
+    {
+      "at_s": 452,
+      "verb": "alimenter"
+    },
+    {
+      "at_s": 569,
+      "verb": "orienter"
+    },
+    {
+      "at_s": 663,
+      "verb": "répartir"
+    },
+    {
+      "at_s": 748,
+      "verb": "se couvrir"
+    },
+    {
+      "at_s": 900,
+      "verb": "choisir un accès"
+    },
+    {
+      "at_s": 1040,
+      "verb": "infiltrer"
+    },
+    {
+      "at_s": 1150,
+      "verb": "trianguler"
+    },
+    {
+      "at_s": 1240,
+      "verb": "détourner"
+    },
+    {
+      "at_s": 1330,
+      "verb": "ouvrir une brèche"
+    },
+    {
+      "at_s": 1400,
+      "verb": "aligner"
+    }
+  ]
+}

@@ -121,7 +121,116 @@ def map_svg(geometry, result):
             "signale un contournement détecté. Les accessoires bloquants sont en ocre.</p>")
 
 
+def rhythm(data):
+    width, length = 820, data["active_s"]
+    parts = ['<svg viewBox="0 0 840 154" role="img" aria-label="Intensité et décisions" style="width:100%">']
+    for p in data["phases"]:
+        x = 10 + width * p["start_s"] / length
+        span = width * (p["end_s"] - p["start_s"]) / length
+        height = p["intensity"] * 17 + 6
+        color = "#f3a761" if p["intensity"] >= 4 else "#71dfc9" if p["intensity"] <= 1 else "#a5c9f9"
+        parts.append(f'<rect x="{x:.2f}" y="{104-height}" width="{max(.2, span-1):.2f}" height="{height}" '
+                     f'fill="{color}"><title>{e(p["id"])} • {p["intensity"]}/5</title></rect>')
+    parts.append('<polyline points="10,118 830,118" stroke="#958e87" fill="none"/>')
+    for d in data["decisions"]:
+        x = 10 + width * d["at_s"] / length
+        parts.append(f'<circle cx="{x:.2f}" cy="118" r="4" fill="white">'
+                     f'<title>{fmt(d["at_s"])} • {e(d["verb"])}</title></circle>')
+    parts.append(f'<g fill="#eafffb" font-size="15"><text x="10" y="144">0 s</text>'
+                 f'<text x="830" y="144" text-anchor="end">{fmt(length)}</text></g></svg>')
+    gap = data["longest_gap"]
+    return ("".join(parts) + f"<p>{len(data['decisions'])} décisions en blanc. L’intensité monte du vert au bleu "
+            f"puis à l’orange. Plus long intervalle sans décision de {fmt(gap['start_s'])} à {fmt(gap['end_s'])} "
+            f"({fmt(gap['duration_s'])}). Temps passif exclu de la frise • {fmt(data['passive_s'])}.</p>"
+            "<details><summary>Objectifs et décisions au fil du parcours</summary>" +
+            table(("Phase", "Début", "Fin", "Intensité"),
+                  [(p["id"], fmt(p["start_s"]), fmt(p["end_s"]), f"{p['intensity']}/5") for p in data["phases"]]) +
+            table(("Décision", "Temps actif"), [(d["verb"], fmt(d["at_s"])) for d in data["decisions"]]) + "</details>")
+
+
 def details(key, data, row, labels):
+    if key == "pacing":
+        return rhythm(data)
+    if key == "checkpoints":
+        proposal = data["proposal"]
+        add = (", ".join(proposal["add"]) or "aucun") if proposal else "aucune solution sûre proposée"
+        return (f"<p>Pire reprise avec chargement • {fmt(data['worst']['retry_s'])}. "
+                f"Ajouts pour respecter le délai • {e(add)}.</p>" +
+                table(("Échec", "Reprise", "Jeu répété", "Avec chargement"),
+                      [(a["failure"], a["save"], fmt(a["replay_s"]), fmt(a["retry_s"])) for a in data["attempts"]]))
+    if key == "seeds":
+        fields = {"frame_p95_ms": "Temps d’image au 95e centile (ms)", "peak_mb": "Mémoire (Mo)",
+                  "stall_ms": "Gel (ms)"}
+        out = (f"<p>{e(data['build'])} • {e(data['profile'])}.</p><p>{data['runs']} essais sur {data['seeds']} graines. "
+               f"{len(data['families'])} séquences différentes sur {data['stable_completed']} graines stables "
+               f"terminées. Durée médiane • {fmt(data['median_active_s'])}.</p>")
+        if data["rerun"]:
+            out += f"<p>À rejouer • {e(', '.join(data['rerun']))}.</p>"
+        if data["worst"]:
+            out += table(("Mesure", "Maximum", "Graine"),
+                         [(fields[k], v["value"], v["seed"]) for k, v in data["worst"].items()])
+        return out + table(("Séquence", "Graines"),
+                           [(" → ".join(g["signature"]), ", ".join(g["seeds"])) for g in data["families"]])
+    if key == "openings":
+        return (f"<p>Départ avec {data['hand']} cartes sur {data['cards']}. Main modifiée ou relancée dans "
+                f"{data['changed_pct']:.2f} % des cas. Présence en main, sans vérifier le coût d’une action complète.</p>" +
+                table(("Objectif", "Tirage", "Départ", f"Après {data['draws']} pioche(s)"),
+                      [(k, *(f"{v[t]:.3f} %" for t in ("raw_pct", "opening_pct", "final_pct")))
+                       for k, v in data["outcomes"].items()]))
+    if key == "jumps":
+        state = {"tight": "Serré", "passable": "Praticable", "impossible": "Impossible"}
+        return (f"<p>Fenêtre visée • {data['min_window_ms']:g} ms. Tester chaque saut avec le contrôleur du jeu.</p>" +
+                table(("Saut", "Vol", "Fenêtre utile", "État", "Obstacles"),
+                      [(k, "—" if j["flight_s"] is None else f"{j['flight_s']:.3f} s",
+                        f"{j['window_ms']:.1f} ms", state[j["status"]], ", ".join(j["blockers"]) or "—")
+                       for k, j in data["jumps"].items()]))
+    if key == "clearance":
+        return table(("Sens", "Passage", "Marge minimale", "Changements de posture"),
+                     [(k, "Libre" if t["passable"] else "Bloqué • " + str(t["blocked_at"]),
+                       f"{t['min_free']:.3g} {data['unit']}" if t["passable"] else "—",
+                       " → ".join(c["station"] + " (" + c["after"] + ")" for c in t["changes"]) or "—")
+                      for k, t in data["trips"].items()])
+    if key == "staging":
+        out = "<p>" + ("Recherche terminée" if data["complete"] else "Recherche incomplète ou interrompue")
+        out += f" • {len(data['items'] or {})} placements proposés.</p>"
+        if data["items"]:
+            counts = data["counts"]
+            out += (f"<p>{counts.get('prop', 0)} objets de décor, {counts.get('ally', 0)} allié(s), "
+                    f"{counts.get('enemy', 0)} adversaire(s), {counts.get('resource', 0)} ressource(s). "
+                    f"Écart cumulé aux quantités visées • {data['deviation']}.</p>")
+            out += table(("Support", "Famille", "Position", "Variante", "Angle"),
+                         [(k, v["family"], " / ".join(map(str, v["at"])), data["appearance"][k]["variant"],
+                           str(data["appearance"][k]["yaw_deg"]) + "°") for k, v in data["items"].items()])
+        if data["excluded"]:
+            out += "<details><summary>Emplacements écartés</summary>" + table(
+                ("Support", "Famille", "Motif"), [(v["slot"], v["family"], v["reason"]) for v in data["excluded"]])
+            out += "</details>"
+        return out
+    if key == "spawns":
+        out = table(("Départ", "Profil", "Issues", "Première vulnérabilité"),
+                    [(k, v["profile"], len(v["escapes"]),
+                      f"{v['danger']['vulnerable_s']:g} s" if v["danger"] else "Non observée")
+                     for k, v in data["spawns"].items()])
+        return out + table(("Objectif", "Écart", "Accès pour tous"),
+                           [(k, "—" if v["gap_s"] is None else f"{v['gap_s']:g} s", "Oui" if v["complete"] else "Non")
+                            for k, v in data["goals"].items()])
+    if key == "extraction":
+        out = f"<p>{data['assigned']} places attribuées pour {data['required']} requises.</p>"
+        if data["unassigned"]:
+            out += f"<p>Sans place • {e(', '.join(data['unassigned']))}.</p>"
+        return out + table(("Joueur", "Sortie", "Trajet", "Attente", "Maintien", "Départ", "Marge"),
+                           [(k, v["exit"], *(f"{v[t]:g} s" for t in
+                             ("travel_s", "wait_s", "hold_s", "finish_s", "margin_s")))
+                            for k, v in data["assignment"].items()])
+    if key == "logistics":
+        goal = data["goal"]
+        return (f"<p>Premier lot • {fmt(data['first_s'])}. Délai pour {goal['amount']} unités • "
+                f"{fmt(data['goal_s'])}. À {fmt(goal['by_s'])}, {data['by_due']} unités livrées. "
+                f"Plafond théorique de {data['ceiling_per_min']:.3g} unités/min. "
+                f"Limite • {e(', '.join(data['limiting']))}.</p>" +
+                table(("Atelier", "Production", "Expéditions", "Livraisons", "Trajets"),
+                      [(k, v["produced"], v["shipped"], v["deliveries"], v["trips"])
+                       for k, v in data["workshops"].items()]))
     if key == "plan":
         return chart(row, labels)
     if key == "sightlines":

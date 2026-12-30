@@ -6,16 +6,26 @@ import sys
 from pathlib import Path, PureWindowsPath
 
 import audit
+import checkpoints
 import choices
+import clearance
 import coverage_map
 import economy
 import encounters
+import extraction
 import grid
+import jumps
+import logistics
+import openings
+import pacing
 import playtests
 import population
 import racing
 import scope
+import seeds
 import sightlines
+import spawns
+import staging
 import supplies
 import traces
 import world
@@ -24,16 +34,43 @@ from audit import check, fields, named, number, unique
 TOOLS = {"plan": audit.audit, "scope": scope.audit, "grid": grid.audit, "population": population.audit,
          "encounters": encounters.audit, "racing": racing.audit,
          "economy": economy.simulate, "choices": choices.audit, "sightlines": sightlines.audit,
-         "world": world.audit, "coverage": coverage_map.audit, "supplies": supplies.audit}
+         "world": world.audit, "coverage": coverage_map.audit, "supplies": supplies.audit,
+         "pacing": pacing.audit, "checkpoints": checkpoints.audit, "seeds": seeds.audit,
+         "openings": openings.audit, "jumps": jumps.audit, "clearance": clearance.audit,
+         "staging": staging.audit, "spawns": spawns.audit, "extraction": extraction.audit,
+         "logistics": logistics.audit}
 LABELS = {"plan": "Parcours", "scope": "Dimensions", "grid": "Passages", "population": "Implantation",
           "encounters": "Menaces", "racing": "Conduite", "economy": "Économie",
           "choices": "Décisions", "runs": "Parties", "traces": "Transitions",
           "comparison": "Régression", "sightlines": "Visibilité", "world": "Réseau d’activités",
-          "coverage": "Couverture du sol", "supplies": "Approvisionnement"}
+          "coverage": "Couverture du sol", "supplies": "Approvisionnement",
+          "pacing": "Rythme", "checkpoints": "Reprises", "seeds": "Génération",
+          "openings": "Main de départ", "jumps": "Sauts", "clearance": "Déplacement 3D",
+          "staging": "Placement", "spawns": "Départs multijoueurs",
+          "extraction": "Extraction", "logistics": "Logistique"}
 ROUTES = {"main": "Découverte", "rush": "Direct", "explore": "Exploration"}
 
 # Une première manipulation à tenter. Conserver tous les diagnostics avec leur contexte.
 TRIAGE = [
+    ("ROUTE_MISMATCH", "Recaler les relevés sur la même route. Retirer les attentes de l’horloge active."),
+    ("UNSAFE_SAVE SAVE_STATE RETRY SAVE_GAP SAVE_BUDGET",
+     "Recharger avant le pire échec. Contrôler l’état du monde et essayer un seuil sûr plus proche."),
+    ("SEED_BLOCKED UNSTABLE MISSING_SEED TOO_FEW REPEATS FRAME MEMORY STALL NO_SAMPLE SEED_SHORT SEED_LONG CLONES DOMINANT",
+     "Relancer les graines concernées avec la même version, le même équipement et les mêmes entrées."),
+    ("LULL BURST PLATEAU NO_REST ROUTINE",
+     "Rejouer l’intervalle signalé. Décaler une décision ou rendre une autre approche possible."),
+    ("OPENING DRAW", "Séparer les outils des unités, puis comparer les mains avant et après correction."),
+    ("TIMING HEIGHT RANGE SUPPORT COLLISION",
+     "Mesurer l’impulsion et la réception avec le contrôleur du jeu. Vérifier la marge sous les obstacles."),
+    ("HEADROOM POSTURE SLOPE STEP_DOWN STEP_UP TREAD",
+     "Repasser avec la capsule réelle. Vérifier le palier où la posture doit changer, puis le trajet inverse."),
+    ("NO_LAYOUT", "Examiner les emplacements écartés. Proposer un autre support sans empiéter sur les accès."),
+    ("BOTTLENECK START_GAP EARLY_ACCESS LATE_ACCESS EARLY_HIT",
+     "Chronométrer les deux départs vers l’enjeu et vérifier les issues de repli avant le premier tir."),
+    ("LOCAL_OPTIONS NO_WINDOW SEAT_CONFLICT TIGHT_WINDOWS",
+     "Rejouer les arrivées simultanées. Vérifier les places et le maintien ininterrompu avant fermeture."),
+    ("BUFFER DEADLINE LATE_FIRST NO_DELIVERY RATE_CEILING STORE",
+     "Suivre un lot jusqu’à sa livraison. Comparer les temps d’attente des ateliers et des véhicules."),
     ("RUN_MISMATCH TRACE_MISMATCH UNKNOWN_SAVE RESTORE",
      "Rejouer la reprise. Comparer les stocks, les objectifs et les temps avant et après le chargement."),
     ("SEARCH_LIMIT", "Isoler la phase coûteuse et vérifier ses états d’entrée avant de relancer la recherche."),
@@ -72,7 +109,13 @@ def first_check(issues):
     for codes, action in TRIAGE:
         match = next((i for i in issues if i["code"] in codes.split()), None)
         if match:
-            if match["tool"] == "sightlines" and match["code"] in ("NO_CUE", "SHORT_CUE"):
+            if match["tool"] == "staging":
+                action = "Examiner les emplacements écartés et les conflits. Tester un autre support avant de modifier les quantités."
+            elif match["tool"] == "clearance":
+                action = "Tester le point bloquant avec le gabarit et la posture du joueur, dans les deux sens."
+            elif match["tool"] == "spawns":
+                action = "Chronométrer chaque accès par profil. Vérifier le repli et le premier tir depuis le camp opposé."
+            elif match["tool"] == "sightlines" and match["code"] in ("NO_CUE", "SHORT_CUE"):
                 action = "Avancer le signal ou retarder l’exposition. Vérifier la marge depuis chaque accès."
             elif match["tool"] == "racing" and match["code"] == "SHORT":
                 action = "Comparer le tour lancé aux temps visés et ajouter un secteur avec une décision de pilotage."
@@ -173,6 +216,22 @@ def check_case(root, case, mode):
             continue
         data = load(root, case[key])
         include(key, run(data))
+        if key in ("pacing", "checkpoints") and "match_route" in data:
+            check("plan" in case, "match_route exige un plan dans le même cas")
+            ref = data["match_route"]
+            route = results["plan"]["routes"].get(ref)
+            report = results[key]
+            active = report["active_s" if key == "pacing" else "duration_s"]
+            if not route or abs(route["active_s"] - active) > 0.001 or (
+                    key == "pacing" and abs(route["wait_s"] - report["passive_s"]) > 0.001):
+                detail = f"{ROUTES[ref]} • relevé de {active:g} s actives"
+                if key == "pacing":
+                    detail += f" et {report['passive_s']:g} s passives"
+                detail += (f" • plan de {route['active_s']:g} s actives et {route['wait_s']:g} s passives"
+                           if route else " • route non disponible dans le plan")
+                issues.append(dict(tool=key, code="ROUTE_MISMATCH", detail=detail))
+        if key == "checkpoints" and results[key]["untested"]:
+            notes.append("Reprises sans contrôle de l’état restauré • " + ", ".join(results[key]["untested"]))
         if key == "grid":
             row["geometry"] = {"rows": data["rows"], "body": data["body"]}
         if key == "scope" and "plan" in case:
@@ -282,6 +341,27 @@ def render(result):
         for key, item in row["results"].get("supplies", {}).get("routes", {}).get("poor", {}).get("resources", {}).items():
             for place in item["placements"]:
                 lines.append(f"  {key} • variante pauvre • +{place['count']} avant {place['stage']}")
+        for key, data in row["results"].items():
+            if key in ("pacing", "checkpoints", "seeds", "openings"):
+                show = {"pacing": pacing, "checkpoints": checkpoints, "seeds": seeds, "openings": openings}[key]
+                lines.extend("  " + s for s in show.render(data).splitlines())
+            elif key == "jumps":
+                for name, jump in data["jumps"].items():
+                    lines.append(f"  {name} • impulsion sur {jump['window_ms']:.1f} ms")
+            elif key == "clearance":
+                for name, trip in data["trips"].items():
+                    status = f"{len(trip['changes'])} changement(s) de posture" if trip["passable"] else trip["blocked_at"]
+                    lines.append(f"  {name} • {status}")
+            elif key == "staging":
+                lines.append(f"  {len(data['items'] or {})} placements • {len(data['excluded'])} options écartées")
+            elif key == "spawns":
+                for name, goal in data["goals"].items():
+                    gap = "non mesuré" if goal["gap_s"] is None else f"{goal['gap_s']:g} s"
+                    lines.append(f"  {name} • écart {gap}")
+            elif key == "extraction":
+                lines.append(f"  Places attribuées • {data['assigned']} pour {data['required']} requises")
+            elif key == "logistics":
+                lines.append(f"  Livraisons à temps • {data['by_due']} sur {data['goal']['amount']} demandées")
         lines.extend("  ! " + describe(item) for item in row["issues"])
         lines.extend("  · " + item for item in row["notes"])
     lines.append("\nCes contrôles portent sur les données fournies. Confirmer le résultat dans le jeu.")

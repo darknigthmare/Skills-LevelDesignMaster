@@ -1,0 +1,120 @@
+{
+  "name": "Port • reprises aux seuils sécurisés",
+  "match_route": "main",
+  "duration_s": 1440,
+  "max_retry_s": 360,
+  "max_new": 2,
+  "saves": [
+    {
+      "id": "quai",
+      "at_s": 0,
+      "load_s": 8,
+      "existing": true,
+      "safe": true,
+      "expected": {
+        "courant": false
+      },
+      "restored": {
+        "courant": false
+      }
+    },
+    {
+      "id": "rive",
+      "at_s": 265,
+      "load_s": 9,
+      "existing": true,
+      "safe": true,
+      "expected": {
+        "leurre": true
+      },
+      "restored": {
+        "leurre": true
+      }
+    },
+    {
+      "id": "courant",
+      "at_s": 475,
+      "load_s": 10,
+      "existing": true,
+      "safe": true,
+      "expected": {
+        "courant": true
+      },
+      "restored": {
+        "courant": true
+      }
+    },
+    {
+      "id": "grue",
+      "at_s": 625,
+      "load_s": 7,
+      "existing": false,
+      "safe": true
+    },
+    {
+      "id": "vanne",
+      "at_s": 825,
+      "load_s": 8,
+      "existing": true,
+      "safe": true,
+      "expected": {
+        "eau": 0
+      },
+      "restored": {
+        "eau": 0
+      }
+    },
+    {
+      "id": "canal",
+      "at_s": 945,
+      "load_s": 9,
+      "existing": false,
+      "safe": false
+    },
+    {
+      "id": "radio",
+      "at_s": 1160,
+      "load_s": 8,
+      "existing": true,
+      "safe": true,
+      "expected": {
+        "signal": true
+      },
+      "restored": {
+        "signal": true
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "alarme",
+      "at_s": 250,
+      "count": 1
+    },
+    {
+      "id": "court-circuit",
+      "at_s": 468,
+      "count": 2
+    },
+    {
+      "id": "surpression",
+      "at_s": 812,
+      "count": 3
+    },
+    {
+      "id": "patrouille",
+      "at_s": 1150,
+      "count": 1
+    },
+    {
+      "id": "blocus",
+      "at_s": 1340,
+      "count": 2
+    },
+    {
+      "id": "rampe",
+      "at_s": 1430,
+      "count": 1
+    }
+  ]
+}

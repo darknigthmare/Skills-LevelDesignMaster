@@ -1,0 +1,43 @@
+{
+  "name": "Le quai de relève",
+  "unit": "m",
+  "dimensions": 2,
+  "catalog": {
+    "palette": {"kind": "prop", "size": [2, 2], "places": ["quai"]},
+    "armoire": {"kind": "prop", "size": [1, 1], "places": ["quai"]},
+    "technicien": {"kind": "ally", "size": [1, 1], "places": ["quai"], "near": {"family": "armoire", "max_gap": 1}},
+    "vigile": {"kind": "enemy", "size": [1, 1], "places": ["quai"]}
+  },
+  "zone": {
+    "place": "quai",
+    "bounds": [[0, 0], [24, 16]],
+    "spawn": [2, 8],
+    "body": [1, 1],
+    "routes": {
+      "traverse": {"role": "exit", "boxes": [[[1, 7], [24, 9]]]},
+      "refuge": {"role": "retreat", "boxes": [[[1, 7], [3, 12]], [[1, 10], [4, 15]]]}
+    },
+    "forbidden": {"course de la grue": [[7, 11], [11, 16]]},
+    "combat": {"max_active": 2, "safe_gap": 7, "min_retreats": 1}
+  },
+  "quotas": {
+    "prop": [2, 3, 4], "ally": [1, 1, 1], "enemy": [1, 2, 2],
+    "palette": [1, 2, 3], "armoire": [1, 1, 1]
+  },
+  "slots": {
+    "mur": {"at": [5, 2], "accepts": ["armoire"], "fixed": "armoire"},
+    "poste": {"at": [6.5, 2], "accepts": ["technicien"], "yaw_deg": 180},
+    "face au sas": {"at": [2, 6], "accepts": ["vigile"]},
+    "entrée du dépôt": {"at": [2, 12], "accepts": ["palette"]},
+    "sous la flèche": {"at": [8, 12], "accepts": ["palette"]},
+    "déchargement": {"at": [9, 4], "accepts": ["palette"]},
+    "chariot": {"at": [12, 4], "accepts": ["palette"]},
+    "cales": {"at": [16, 5], "accepts": ["palette", "vigile"]},
+    "rampe": {"at": [22, 3], "accepts": ["vigile"], "exclusive": "ronde est"},
+    "guérite": {"at": [20, 5], "accepts": ["vigile"], "exclusive": "ronde est"},
+    "ponton": {"at": [13, 12], "accepts": ["vigile"]}
+  },
+  "gaps": [{"a": "vigile", "b": "vigile", "min": 6}],
+  "variants": {"palette": ["bois humide", "bâche jaune"]},
+  "seed": 3
+}

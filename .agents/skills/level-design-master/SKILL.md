@@ -78,10 +78,22 @@ Avec Python 3.9+, lancer `python scripts/OUTIL.py FICHIER.json --json` depuis ce
 | Peut-on répondre aux attaques ? | [`encounters`](references/rencontres.md) · [quai](assets/encounters.json) | Vérifier signal, énergie et récupération sur toute la séquence |
 | Le circuit est-il lisible à pleine vitesse ? | [`racing`](references/course.md) · [anneau](assets/racing.json) | Chrono, freinage, annonce et largeur de dépassement |
 | Peut-on progresser après un autre achat ou une riposte ? | `economy` puis [`choices`](references/choix.md) · [parade](assets/choices.json) | Comparer partie de référence, impasses et réponses adverses |
+| Rythme | [`pacing`](references/rythme.md) · [exemple](assets/pacing.json) | Repérer les longues pauses entre décisions, les actions répétées et le retour trop rapide d’un pic de pression |
+| Reprises | [`checkpoints`](references/reprises.md) · [exemple](assets/checkpoints.json) | Calculer où reprendre, combien de temps on rejoue et quels états ont changé au chargement |
+| Génération | [`seeds`](references/graines.md) · [exemple](assets/seeds.json) | Comparer des graines rejouées à profil constant et retrouver celle qui bloque, se répète ou dépasse le budget |
+| Main de départ | [`openings`](references/ouvertures.md) · [exemple](assets/openings.json) | Comparer les chances de réunir une combinaison au tirage, après correction et après les pioches |
+| Sauts | [`jumps`](references/sauts.md) · [exemple](assets/jumps.json) | Mesurer le temps laissé pour sauter en tenant compte des obstacles et de la réception |
+| Déplacement 3D | [`clearance`](references/gabarits.md) · [exemple](assets/clearance.json) | Vérifier gabarit, paliers, postures et pente dans les deux sens |
+| Placement | [`staging`](references/implantation.md) · [exemple](assets/staging.json) | Répartir accessoires, PNJ et ennemis sur des supports compatibles en préservant les passages |
+| Départs multijoueurs | [`spawns`](references/departs.md) · [exemple](assets/spawns.json) | Comparer les temps d’accès, les sorties indépendantes et la première menace pour chaque profil |
+| Extraction | [`extraction`](references/extraction.md) · [exemple](assets/extraction.json) | Attribuer les places et vérifier le temps de maintien continu malgré les interruptions |
+| Logistique | [`logistics`](references/logistique.md) · [exemple](assets/logistics.json) | Mesurer le premier lot, le débit et les retards de transport avant l’échéance |
 | Que s’est-il réellement passé ? | [`playtests.py PLAN.json PARTIES.json`](references/playtest.md) · [parties](assets/runs.json) | Découverte, trajet direct et détours séparés par source, y compris les abandons |
 | Le plan correspond-il au moteur ? | [`traces.py PLAN.json TRACES.json`](references/traces.md) · [reprise](assets/traces.json) | Repérer raccourcis inconnus, jalons oubliés, temps annulé ou état mal restauré |
 
 Pour une refonte, plusieurs contrôles ou plusieurs graines, suivre la [revue de projet](references/revue.md). Partir du [manifeste](assets/review.json) et ne garder que les cas pertinents. Consigner les mesures initiales, fixer les cibles puis relancer après correction. Comparer les temps du même parcours, du même mode et de la même difficulté. Pour un jeu sans fin unique, mesurer des séquences représentatives.
+
+Pour ces [dix situations](assets/review-ten.json), partir du défaut observé. Si la durée convient mais que le lieu semble condensé, superposer rythme et plan avec `match_route`. Tester le chemin le plus rapide et la possibilité de répondre depuis l’entrée. Pour peupler un lieu, marquer les voies à garder libres, proposer une implantation, puis vérifier visibilité, praticabilité et rencontres sur la scène réellement chargée. Ne jamais présenter une estimation, une graine synthétique ou une combinaison de cartes comme une partie jouée.
 
 ```sh
 python scripts/review.py REVUE.json --json --html rapport.html

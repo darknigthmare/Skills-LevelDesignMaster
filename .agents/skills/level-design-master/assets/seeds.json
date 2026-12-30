@@ -1,0 +1,128 @@
+{
+  "name": "Archipel • traversées générées",
+  "build": "exemple-12",
+  "profile": "Bot à pied • normal • même équipement • données fictives",
+  "targets": {
+    "min_seeds": 4,
+    "min_repeats": 2,
+    "min_active_s": 450,
+    "max_active_s": 720,
+    "min_unique_pct": 75,
+    "max_dominant_pct": 50,
+    "max_frame_p95_ms": 20,
+    "max_peak_mb": 920,
+    "max_stall_ms": 120
+  },
+  "required": [
+    "0017",
+    "0042"
+  ],
+  "runs": [
+    {
+      "seed": "0017",
+      "outcome": "completed",
+      "signature": [
+        "construire un abri",
+        "escalader",
+        "activer la balise"
+      ],
+      "active_s": 511,
+      "frame_p95_ms": 15,
+      "peak_mb": 800,
+      "stall_ms": 20
+    },
+    {
+      "seed": "0017",
+      "outcome": "completed",
+      "signature": [
+        "construire un abri",
+        "escalader",
+        "activer la balise"
+      ],
+      "active_s": 513,
+      "frame_p95_ms": 16,
+      "peak_mb": 801,
+      "stall_ms": 21
+    },
+    {
+      "seed": "0042",
+      "outcome": "completed",
+      "signature": [
+        "traverser le marais",
+        "amorcer la pompe",
+        "activer la balise"
+      ],
+      "active_s": 561,
+      "frame_p95_ms": 16,
+      "peak_mb": 820,
+      "stall_ms": 45
+    },
+    {
+      "seed": "0042",
+      "outcome": "completed",
+      "signature": [
+        "traverser le marais",
+        "amorcer la pompe",
+        "activer la balise"
+      ],
+      "active_s": 563,
+      "frame_p95_ms": 17,
+      "peak_mb": 821,
+      "stall_ms": 46
+    },
+    {
+      "seed": "0128",
+      "outcome": "completed",
+      "signature": [
+        "fouiller les ruines",
+        "rétablir le courant",
+        "déployer le pont",
+        "activer la balise"
+      ],
+      "active_s": 620,
+      "frame_p95_ms": 17,
+      "peak_mb": 840,
+      "stall_ms": 70
+    },
+    {
+      "seed": "0128",
+      "outcome": "completed",
+      "signature": [
+        "fouiller les ruines",
+        "rétablir le courant",
+        "déployer le pont",
+        "activer la balise"
+      ],
+      "active_s": 622,
+      "frame_p95_ms": 18,
+      "peak_mb": 841,
+      "stall_ms": 71
+    },
+    {
+      "seed": "0256",
+      "outcome": "completed",
+      "signature": [
+        "accoster",
+        "infiltrer le poste",
+        "activer la balise"
+      ],
+      "active_s": 507,
+      "frame_p95_ms": 18,
+      "peak_mb": 860,
+      "stall_ms": 95
+    },
+    {
+      "seed": "0256",
+      "outcome": "completed",
+      "signature": [
+        "accoster",
+        "infiltrer le poste",
+        "activer la balise"
+      ],
+      "active_s": 509,
+      "frame_p95_ms": 19,
+      "peak_mb": 861,
+      "stall_ms": 96
+    }
+  ]
+}

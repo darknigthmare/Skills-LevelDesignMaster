@@ -1,0 +1,31 @@
+{
+  "name": "La galerie sous le déversoir",
+  "unit": "m",
+  "side_margin": 0.1,
+  "head_margin": 0.08,
+  "postures": {
+    "debout": {
+      "width": 0.7, "height": 1.8, "max_step_up": 0.22, "max_step_down": 0.3,
+      "min_tread": 0.26, "max_up_deg": 22, "max_down_deg": 26
+    },
+    "accroupi": {
+      "width": 0.76, "height": 1.12, "max_step_up": 0.14, "max_step_down": 0.14,
+      "min_tread": 0.3, "max_up_deg": 8, "max_down_deg": 8
+    }
+  },
+  "stations": [
+    {"name": "Quai", "at": [0, 0, 0], "width": 4, "headroom": 3},
+    {"name": "Palier", "at": [0, 1.8, 3], "width": 1.5, "headroom": 2.4, "change": true},
+    {"name": "Puits", "at": [4, 1.8, 3], "width": 2, "headroom": 2.5, "change": true},
+    {"name": "Vigie", "at": [7, 2.8, 7], "width": 3, "headroom": 3}
+  ],
+  "sections": [
+    {"name": "Escalier", "width": 1.35, "headroom": 2.3, "steps": 10},
+    {"name": "Conduite", "width": 1.16, "headroom": 1.3},
+    {"name": "Rampe", "width": 1.4, "headroom": 2.2}
+  ],
+  "trips": {
+    "Montée": {"allowed": ["debout", "accroupi"], "start": "debout", "finish": "debout", "reverse": false},
+    "Retour": {"allowed": ["debout", "accroupi"], "start": "debout", "finish": "debout", "reverse": true}
+  }
+}

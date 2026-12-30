@@ -1,0 +1,20 @@
+{
+  "name": "Le chantier des pontons",
+  "horizon_s": 180,
+  "goal": {"workshop": "assemblage", "amount": 6, "by_s": 120, "first_by_s": 30, "min_per_min": 4},
+  "workshops": {
+    "scierie": {
+      "machines": 1, "cycle_s": 8, "batch": 2, "store": 6,
+      "transport": {"fleet": 1, "payload": 2, "go_s": 7, "back_s": 5, "buffer": 4}
+    },
+    "forge": {
+      "machines": 1, "cycle_s": 10, "batch": 1, "store": 3,
+      "transport": {"fleet": 1, "payload": 1, "go_s": 4, "back_s": 4, "buffer": 2}
+    },
+    "assemblage": {
+      "needs": {"scierie": 2, "forge": 1},
+      "machines": 1, "cycle_s": 6, "batch": 1, "store": 2,
+      "transport": {"fleet": 1, "payload": 1, "go_s": 6, "back_s": 4}
+    }
+  }
+}

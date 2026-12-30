@@ -49,6 +49,25 @@ Le rapport interactif fonctionne hors connexion. Changer le délai, comparer un 
 
 > $level-design-master Repère ce que je peux déjà voir et utiliser depuis le départ. Cartographie les temps vers le ravitaillement avec les collisions réelles. Compare deux répartitions à quantité égale puis teste le trajet sans le butin optionnel. Conserve les temps de respiration voulus, corrige les blocages et reteste le secteur qui perd le plus.
 
+## Dix contrôles à choisir selon le problème
+
+| Mesure | Utilité |
+|---|---|
+| [Rythme](.agents/skills/level-design-master/references/rythme.md) | Repérer les longues pauses entre décisions, les actions répétées et le retour trop rapide d’un pic de pression. |
+| [Reprises](.agents/skills/level-design-master/references/reprises.md) | Calculer où reprendre, combien de temps on rejoue et quels états ont changé au chargement. |
+| [Génération](.agents/skills/level-design-master/references/graines.md) | Comparer des graines rejouées à profil constant et retrouver celle qui bloque, se répète ou dépasse le budget. |
+| [Main de départ](.agents/skills/level-design-master/references/ouvertures.md) | Comparer les chances de réunir une combinaison au tirage, après correction et après les pioches. |
+| [Sauts](.agents/skills/level-design-master/references/sauts.md) | Mesurer le temps laissé pour sauter en tenant compte des obstacles et de la réception. |
+| [Déplacement 3D](.agents/skills/level-design-master/references/gabarits.md) | Vérifier gabarit, paliers, postures et pente dans les deux sens. |
+| [Placement](.agents/skills/level-design-master/references/implantation.md) | Répartir accessoires, PNJ et ennemis sur des supports compatibles en préservant les passages. |
+| [Départs multijoueurs](.agents/skills/level-design-master/references/departs.md) | Comparer les temps d’accès, les sorties indépendantes et la première menace pour chaque profil. |
+| [Extraction](.agents/skills/level-design-master/references/extraction.md) | Attribuer les places et vérifier le temps de maintien continu malgré les interruptions. |
+| [Logistique](.agents/skills/level-design-master/references/logistique.md) | Mesurer le premier lot, le débit et les retards de transport avant l’échéance. |
+
+Depuis `.agents/skills/level-design-master`, lancer `python scripts/review.py assets/review-ten.json --html revue-dix.html`. Le [manifeste](.agents/skills/level-design-master/assets/review-ten.json) réunit dix exemples fictifs. Chaque contrôle fonctionne aussi séparément avec `python scripts/NOM.py assets/NOM.json --json`. Le rapport permet de repérer une décision trop tardive, un passage bloqué ou une sortie sans place, puis de revenir aux paramètres de la scène.
+
+Sur le port, la voie principale dure 24 minutes actives. Une action plus rapide peut ramener cette durée sous la cible. Quand le contenu paraît court, mesurer la voie directe et la progression d’un nouveau joueur. Enrichir les approches et les conséquences de chaque secteur avant d’augmenter les distances. Ne compter ni les échecs répétés ni les files d’attente comme contenu supplémentaire.
+
 ### Générer le rapport de démonstration
 
 Depuis la racine du dépôt, avec Python 3.9 ou plus récent, lancer les commandes ci-dessous. Le premier fichier contient neuf cas fictifs. Le second reproduit volontairement un port condensé, un chantier sans recours et des pénuries. La dernière commande doit donc renvoyer le code 1.
@@ -147,6 +166,7 @@ python scripts/racing.py assets/racing.json
 python scripts/choices.py assets/choices.json
 python scripts/traces.py assets/after.json assets/traces.json
 python scripts/review.py assets/review.json --json
+python scripts/review.py assets/review-ten.json --json
 ```
 
 Pour observer un échec attendu, lancer `python scripts/audit.py assets/before.json`. Le code de sortie est 1. Ajouter `--json` aux commandes d’analyse pour obtenir le détail par segment ou par profil.

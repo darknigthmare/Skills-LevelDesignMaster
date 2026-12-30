@@ -1,0 +1,48 @@
+{
+  "name": "Dix contrôles de la première décision à la sortie",
+  "mode": "example",
+  "cases": [
+    {
+      "id": "Le rythme de la traversée",
+      "plan": "after.json",
+      "pacing": "pacing.json"
+    },
+    {
+      "id": "Le prix d’un échec",
+      "plan": "after.json",
+      "checkpoints": "checkpoints.json"
+    },
+    {
+      "id": "La variété de l’archipel",
+      "seeds": "seeds.json"
+    },
+    {
+      "id": "Les premiers tours",
+      "openings": "openings.json"
+    },
+    {
+      "id": "Les passerelles en 2D",
+      "jumps": "jumps.json"
+    },
+    {
+      "id": "Le retour par la galerie",
+      "clearance": "clearance.json"
+    },
+    {
+      "id": "Les rôles sur le quai",
+      "staging": "staging.json"
+    },
+    {
+      "id": "La course au pont",
+      "spawns": "spawns.json"
+    },
+    {
+      "id": "Le départ avant la crue",
+      "extraction": "extraction.json"
+    },
+    {
+      "id": "La chaîne d’assemblage",
+      "logistics": "logistics.json"
+    }
+  ]
+}

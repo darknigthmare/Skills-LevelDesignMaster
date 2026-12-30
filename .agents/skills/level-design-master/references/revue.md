@@ -39,6 +39,10 @@ Dans le projet, partir du plus petit manifeste utile. Remplacer les exemples par
 
 Dans cet exemple, la tolérance de 12 % et les trois découvertes sont des décisions d’équipe à adapter. Elles n’établissent aucun seuil universel. Le contrôle utilise les fichiers JSON locaux indiqués relativement au dossier du manifeste. Les sous-dossiers sont admis. Les chemins absolus, les sorties de ce dossier et les clés en double sont refusés. Aucun script du jeu n’est lancé. Garder les relevés anonymes et le rapport dans le projet.
 
+Le [lot complémentaire](../assets/review-ten.json) se lance avec `python scripts/review.py assets/review-ten.json --html revue-dix.html`. Il vérifie dix situations indépendantes. Les deux premières utilisent le même port pour isoler rythme et reprises. Dans un projet, on peut associer les deux à un seul `plan` dans le même cas.
+
+Si `match_route` figure dans `pacing` ou `checkpoints`, le cas doit fournir `plan`. Une route manquante ou un écart de plus de 1 ms entre les totaux déclenche `ROUTE_MISMATCH`. Comparer les temps actifs et, pour le rythme, les temps passifs. Cette vérification ne prouve pas l’identité de chaque jalon. Pour cela, utiliser les traces du moteur. Une restauration sans état mesuré apparaît dans les réserves.
+
 ## Choisir les contrôles
 
 `name`, `mode` et une liste non vide `cases` sont requis. Utiliser `example` pour les exercices et `project` pour les projets. Donner à chaque cas un `id` unique et au moins un contrôle indépendant. Omettre les autres clés.
@@ -58,6 +62,16 @@ Dans cet exemple, la tolérance de 12 % et les trois découvertes sont des déci
 | `economy` | [Suite d’actions](economie.md) enregistrée ou proposée. |
 | `choices` | [Choix possibles](choix.md) et réponses adverses sur un état initial. |
 | `before` | Ancien graphe, avec `plan`. Garder unité et cibles identiques, y compris les bornes facultatives. |
+| `pacing` | [Rythme](rythme.md) · Repérer les longues pauses entre décisions, les actions répétées et le retour trop rapide d’un pic de pression. |
+| `checkpoints` | [Reprises](reprises.md) · Calculer où reprendre, combien de temps on rejoue et quels états ont changé au chargement. |
+| `seeds` | [Génération](graines.md) · Comparer des graines rejouées à profil constant et retrouver celle qui bloque, se répète ou dépasse le budget. |
+| `openings` | [Main de départ](ouvertures.md) · Comparer les chances de réunir une combinaison au tirage, après correction et après les pioches. |
+| `jumps` | [Sauts](sauts.md) · Mesurer le temps laissé pour sauter en tenant compte des obstacles et de la réception. |
+| `clearance` | [Déplacement 3D](gabarits.md) · Vérifier gabarit, paliers, postures et pente dans les deux sens. |
+| `staging` | [Placement](implantation.md) · Répartir accessoires, PNJ et ennemis sur des supports compatibles en préservant les passages. |
+| `spawns` | [Départs multijoueurs](departs.md) · Comparer les temps d’accès, les sorties indépendantes et la première menace pour chaque profil. |
+| `extraction` | [Extraction](extraction.md) · Attribuer les places et vérifier le temps de maintien continu malgré les interruptions. |
+| `logistics` | [Logistique](logistique.md) · Mesurer le premier lot, le débit et les retards de transport avant l’échéance. |
 | `runs` | [Relevés de parties](playtest.md) avec `plan`. Indiquer `file`, `build` et `source`, soit `game` ou `synthetic`. |
 | `traces` | [Événements de partie](traces.md) avec `plan`. Fournir la même version et la même provenance que `runs` si présent. |
 
