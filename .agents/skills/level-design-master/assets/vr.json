@@ -1,0 +1,31 @@
+{
+  "name": "Le prisme • VR assise",
+  "unit": "m",
+  "speed": 1,
+  "rush_speed": 1,
+  "start": "siege",
+  "exit": "trappe",
+  "targets": {
+    "main_min_s": 180,
+    "main_max_s": 300,
+    "rush_min_s": 20,
+    "max_wait_s": 5
+  },
+  "nodes": {
+    "siege": { "zone": "siège" },
+    "reflet": { "zone": "siège", "objective": true },
+    "code": { "zone": "siège", "objective": true },
+    "trappe": { "zone": "siège" }
+  },
+  "main": [
+    "siege",
+    "reflet",
+    "code",
+    "trappe"
+  ],
+  "edges": [
+    { "from": "siege", "to": "reflet", "distance": 0, "play_s": 80, "rush_play_s": 10, "action": "Orienter le miroir pour éclairer le cylindre" },
+    { "from": "reflet", "to": "code", "distance": 0, "play_s": 100, "rush_play_s": 12, "action": "Lire le marquage et tester les encoches" },
+    { "from": "code", "to": "trappe", "distance": 0, "play_s": 60, "rush_play_s": 8, "action": "Reporter la séquence sur les leviers", "needs": [ "code" ] }
+  ]
+}

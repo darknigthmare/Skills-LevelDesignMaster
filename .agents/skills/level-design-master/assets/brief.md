@@ -1,0 +1,51 @@
+# Fiche de niveau • [nom et version]
+
+Conserver les rubriques utiles. Identifier la source de chaque nombre, y compris les hypothèses.
+
+## Ce que le joueur doit vivre
+
+- Situer le niveau dans la campagne. Préciser mode, capacités initiales, première vue, but apparent, bascule et condition de fin.
+- Décrire le geste que le joueur maîtrise à la sortie et l’effet visible de sa dernière décision.
+- Nommer ce qui doit rester inchangé et ce que cette itération doit corriger.
+
+## Échelle et budget
+
+| Paramètre | Valeur, unité et source |
+| --- | --- |
+| Scène réellement ouverte, version, graine, difficulté | |
+| Gabarit, vitesse soutenue et vitesse rapide par mode | |
+| Visibilité utile, caméra, interaction, attaque, saut ou freinage | |
+| Unité de carte, hauteur, relief et limites de chargement | |
+| Plateforme et budgets de temps de trame et mémoire | |
+
+| Parcours | Durée cible | Distance prévue | Trajet seul | Actions seules | Attente | Risque à vérifier |
+| --- | --- | --- | --- | --- | --- | --- |
+| Découverte principale | | | | | | |
+| Direct autorisé | | | | | | |
+| Exploration avec retour | | | | | | |
+
+## Plan de réalisation
+
+Joindre un tracé coté avec hauteurs, sens de franchissement, champs de vision, points d’entrée, de reprise et de sortie. Renseigner une ligne par séquence.
+
+| Secteur et durée | Repère vu à l’entrée | Décision et contrepartie | Défi ou respiration | État modifié et sortie | Reprise après échec |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+- Quel itinéraire évite le conflit et que coûte ce choix ?
+- Que révèle le détour et comment le joueur retrouve-t-il sa route ?
+- Quel endroit connu se traverse différemment après le changement d’état ?
+- Quel segment perd tout intérêt si le joueur connaît déjà la solution ?
+- Quelles limites du décor, de l’IA ou du chargement deviennent perceptibles depuis la voie rapide ?
+
+## Vérification
+
+| Mesure ou défaut localisé | Cible | Avant | Après | Preuve, profil et effectif | Reste à tester |
+| --- | --- | --- | --- | --- | --- |
+| Longueur, temps actif et passif par parcours | | | | | |
+| Objectifs visibles ou activables ensemble | | | | | |
+| Plus long trajet sans événement, détour et retour | | | | | |
+| Blocages, raccourcis, mort et reprise | | | | | |
+| Lisibilité, accessibilité et performance | | | | | |
+
+Lister les fichiers modifiés et distinguer le jouable, les volumes provisoires et les séquences encore à produire.

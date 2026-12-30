@@ -1,0 +1,39 @@
+{
+  "name": "Les vannes du port • prototype",
+  "unit": "m",
+  "speed": 3,
+  "rush_speed": 6,
+  "start": "quai",
+  "exit": "bac",
+  "targets": {
+    "main_min_s": 1200,
+    "main_max_s": 1680,
+    "rush_min_s": 540,
+    "min_distance": 1080,
+    "min_objective_gap": 180,
+    "max_objectives_per_zone": 1,
+    "max_quiet_s": 75,
+    "max_wait_s": 20
+  },
+  "nodes": {
+    "quai": { "zone": "hangar" },
+    "courant": { "zone": "hangar", "objective": true },
+    "vanne": { "zone": "hangar", "objective": true },
+    "radio": { "zone": "hangar", "objective": true },
+    "bac": { "zone": "hangar" }
+  },
+  "main": [
+    "quai",
+    "courant",
+    "vanne",
+    "radio",
+    "bac"
+  ],
+  "edges": [
+    { "from": "quai", "to": "courant", "distance": 30, "action": "Suivre le câble et relancer le courant", "play_s": 40, "rush_play_s": 15 },
+    { "from": "courant", "to": "vanne", "distance": 24, "action": "Tourner la vanne", "play_s": 20, "rush_play_s": 5 },
+    { "from": "vanne", "to": "radio", "distance": 24, "action": "Neutraliser les gardes et appeler le bac", "play_s": 80, "rush_play_s": 30 },
+    { "from": "radio", "to": "bac", "distance": 42, "wait_s": 60 },
+    { "from": "quai", "to": "bac", "distance": 60 }
+  ]
+}

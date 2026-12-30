@@ -1,0 +1,249 @@
+{
+  "name": "Le carillon noyé • étude de refonte des six salles en galeries • solo 2D • prévision sans moteur",
+  "unit": "tuile",
+  "speed": 5,
+  "rush_speed": 8,
+  "start": "ponton",
+  "exit": "large",
+  "targets": {
+    "main_min_s": 480,
+    "main_max_s": 660,
+    "rush_min_s": 180,
+    "min_objective_gap": 160,
+    "max_objectives_per_zone": 1,
+    "max_quiet_s": 18,
+    "max_wait_s": 0
+  },
+  "nodes": {
+    "ponton": {
+      "zone": "1 • Parvis",
+      "beat": "Premier contrôle, sans dash. À droite, suivre la chaîne de la cloche vers le puits. Le relief masque sa commande. Les cotes indiquent des distances cumulées sur les plateformes, avec hauteurs relatives au parvis. Hypothèses à essayer en maquette avec une vue de 20 × 12 tuiles, un avatar de 1 × 2 et une portée de contact de 1 tuile."
+    },
+    "puits_sec": {
+      "zone": "1 • Parvis",
+      "beat": "À hauteur 0, la rive est porte deux encoches. La même marque se voit 5 tuiles plus loin sous la cloche fendue. Le saut seul échoue. Le fond amorti ramène au bord. Descendre à droite dans le puits sec, à sens unique. Retrouver cette rive dans l’état puits_plein."
+    },
+    "citerne": {
+      "zone": "2 • Soufflerie",
+      "beat": "À −8, descendre sur les auvents de la citerne dans le sens des rivets. Une grille sous la descente rattrape une chute et rejoint le premier palier. Le grand flotteur du fond laisse deviner le retour par le haut."
+    },
+    "flotteur": {
+      "zone": "2 • Soufflerie",
+      "beat": "À −12, un flotteur coince une grille. Suivre la course du câble entre les deux paliers décalés. La grille levée donne accès à la galerie ouest."
+    },
+    "cage": {
+      "zone": "2 • Soufflerie",
+      "beat": "À −18, le câble disparaît derrière une cage. Deux ombres découpées sur le mur révèlent de quel côté s’ouvre le chemin inférieur. Une raie évitable force à lire l’abri en retrait."
+    },
+    "bief": {
+      "zone": "2 • Soufflerie",
+      "beat": "À −20, un écran de roseaux coupe la ligne de vue. Passer par les îlots en aval puis changer de rive sous le conduit de la perle. Les ombres des poissons indiquent le fond sûr."
+    },
+    "dash": {
+      "zone": "2 • Soufflerie",
+      "objective": true,
+      "beat": "À −24, toucher la perle donne immédiatement le dash soutenu à 8 tuiles/s. Son retrait libère le flotteur. L’eau ferme la descente et déploie les marches du déversoir de retour. Mémoriser ensemble le pouvoir et la crue sur le palier sec."
+    },
+    "auge": {
+      "zone": "2 • Soufflerie",
+      "beat": "Essai sans ennemi à hauteur constante. Deux entailles identiques à celles du puits encadrent une brèche de 5. Hypothèse à vérifier à hauteur égale pour 0,8 s de vol, 4 tuiles en course et 6,4 en dash. Laisser 6 tuiles pour prendre de l’élan et 8 pour se poser. En cas de chute, remonter par la rampe sous le départ."
+    },
+    "deversoir": {
+      "zone": "2 • Soufflerie",
+      "beat": "Remonter vers l’est sur des marches de 1 à 2 tuiles jusqu’à −10. Les encoches du puits réapparaissent au-dessus de la grille. La sortie courte mène à l’envers du flotteur."
+    },
+    "puits_plein": {
+      "zone": "1 • Parvis",
+      "beat": "Même rive et même cloche qu’au premier passage, hauteur 0. Le flotteur obture le puits, la brèche reste ouverte. Prendre l’élan vers la gauche sur la nouvelle rampe. Un saut manqué redépose sur le flotteur, au départ du saut."
+    },
+    "rive_ouest": {
+      "zone": "1 • Parvis",
+      "beat": "Derrière les deux encoches, le poids du joueur rabat la herse puis déplie l’escalier nord. Après ce franchissement, l’eau empêche de replonger vers le départ."
+    },
+    "refuge": {
+      "zone": "1 • Parvis",
+      "beat": "À +8 sous la cloche, palier sec de 12 tuiles sans patrouille. Sauvegarde automatique du dash, de la crue et de la herse. Reprise au centre face à l’escalier libre. La chaîne remonte vers le treuil."
+    },
+    "treuil": {
+      "zone": "3 • Beffroi",
+      "beat": "Gravir à gauche les rampes opposées jusqu’à +18. La chaîne se divise autour du treuil. Un reflet sur le mur indique quelle branche arrive à la plate-forme de droite."
+    },
+    "ancre": {
+      "zone": "3 • Beffroi",
+      "objective": true,
+      "beat": "À +26, libérer l’ancre tend la corde et ouvre les deux passages des orgues. La cloche reste muette sans son battant. La corde tendue et les deux battants de porte constituent le retour visuel."
+    },
+    "roue": {
+      "zone": "3 • Beffroi",
+      "beat": "À +26, la chaîne désormais tendue forme une voie rapide sous la grande roue. Pousser le dash sous les dents, se mettre à couvert dans les moyeux ou courir sur leur bord. Le passage derrière la roue annonce la prochaine raie."
+    },
+    "aiguille": {
+      "zone": "3 • Beffroi",
+      "beat": "À +32, décaler les sauts sous l’aiguille en suivant l’ombre de la raie, ou passer derrière ses supports. La coursive dévoile les silhouettes des deux voies à droite."
+    },
+    "choix": {
+      "zone": "3 • Beffroi",
+      "beat": "À +36, un toit dentelé signale la voie haute et une coupe évasée les bassins sûrs. Les deux conduisent au même battant suspendu. Sauvegarder ici avec l’ancre libérée. Avant la première chute, les deux belvédères permettent de revenir choisir."
+    },
+    "redan": {
+      "zone": "4 • Bassins",
+      "beat": "À +32, large marche sous le toit. Revenir au choix par la rampe ou descendre à sens unique jusqu’aux cuves. Des alcôves isolent les manivelles des raies."
+    },
+    "cuve": {
+      "zone": "4 • Bassins",
+      "beat": "À +22, la dérivation basse dessine deux niveaux sur la paroi. L’eau suit le réglage sans temporisation. Les bouées se placent dans l’axe des marches."
+    },
+    "bassins": {
+      "zone": "4 • Bassins",
+      "beat": "À +18, deuxième bassin, indépendant du premier. Les tuyaux disparaissent derrière le verre dépoli. Le profil de leurs embouts indique les connexions possibles. Une échelle intérieure récupère chaque chute."
+    },
+    "paroi": {
+      "zone": "4 • Bassins",
+      "beat": "Remonter à +26 en zigzag sur de larges ancrages de pierre. Alterner les deux côtés de la cascade pour passer les saillies. Retrouver la corde tendue au-dessus du déversoir."
+    },
+    "bec": {
+      "zone": "4 • Verrière",
+      "beat": "À +42, les ombres des prédateurs traversent les vitres. Faire demi-tour vers le choix ou s’engager sur le premier saut en dash. Les corniches qui suivent sont étroites. Un filet rend le départ de chaque saut accessible."
+    },
+    "verre": {
+      "zone": "4 • Verrière",
+      "beat": "Traverser la première brèche à +42. Sous le verre, le deuxième bassin se voit à travers une ouverture. Enlever une cale permet de quitter la voie haute si la poursuite paraît trop risquée."
+    },
+    "lames": {
+      "zone": "4 • Verrière",
+      "beat": "À +46, franchir les lames obliques par le dessus en composant avec une raie. Ses ailes annoncent sa plongée. Les socles offrent des abris sur les deux faces."
+    },
+    "faitage": {
+      "zone": "4 • Verrière",
+      "beat": "À +46, relancer le dash sur la seconde brèche et viser la terrasse marquée. Une goulotte descend vers le point de rencontre à droite."
+    },
+    "jonction": {
+      "zone": "4 • Croisée",
+      "beat": "À +30, deux chutes douces à sens unique convergent sur un palier. Le battant pend derrière une rosace. La corde détendue indique sa fixation manquante. Sauvegarder la branche terminée sur ce sol sûr."
+    },
+    "niche": {
+      "zone": "5 • Fonderie",
+      "beat": "À +24, plus de poursuivants. Derrière les moules, un bas-relief de coquille signale l’annexe en contrebas. Le grand moule fendu invite à poursuivre directement vers la droite."
+    },
+    "conque": {
+      "zone": "5 • Cabinet des fondeurs",
+      "beat": "Détour à +14. La conque révèle le profil du battant et grave une marque sur la carte. Conserver cette marque à la sauvegarde suivante. Le revers de la vitrine ouvre une glissière de retour à la niche."
+    },
+    "empreinte": {
+      "zone": "5 • Fonderie",
+      "beat": "À +18, lire le profil en creux des trois moules sous une lumière rasante. Deux rasants fixes suffisent si la conque a été ignorée. La bonne empreinte libère le chariot."
+    },
+    "charge": {
+      "zone": "5 • Fonderie",
+      "beat": "À +10, descendre d’un étage entre les rails. Distinguer à leurs rivets le chariot chargé et sa réplique vide. Couper sous l’essieu dans l’abri pour esquiver les raies."
+    },
+    "battant": {
+      "zone": "5 • Fonderie",
+      "objective": true,
+      "beat": "À +6, remettre le battant sur la chaîne du treuil. La corde tendue emporte la pièce et ouvre le chemin intérieur de la cloche. Enregistrer ensemble le remontage et le nouvel accès."
+    },
+    "fleche": {
+      "zone": "5 • Fonderie",
+      "beat": "À +6, la chaîne activée tracte le battant sur une voie parallèle. Le suivre en dash à travers les arches pour anticiper son accrochage à la cloche. Les signes en relief restent visibles si on perd la pièce de vue."
+    },
+    "bourdon": {
+      "zone": "5 • Fonderie",
+      "beat": "Depuis le fond à +12, la cloche du début remplit l’ouverture. Ses nervures ont les mêmes encoches que la brèche du parvis. L’accès final passe derrière son flanc."
+    },
+    "reprise": {
+      "zone": "5 • Fonderie",
+      "beat": "À +22, abri sans ligne de tir. Sauvegarder dash, crue, herse, ancre, battant et marque éventuelle. Au chargement, rétablir les collisions avant le contrôle, conserver l’issue ouverte et éviter tout second gain."
+    },
+    "fenetre": {
+      "zone": "6 • Cloche",
+      "beat": "À +30, apercevoir le ponton à travers une grille fermée. Suivre la chaîne montante entre les deux parois de la cloche, en évitant les ombres des ailes."
+    },
+    "balancier": {
+      "zone": "6 • Cloche",
+      "beat": "À +38, trois rainures encadrent la fixation du battant. Deux sont symétriques, une seule correspond à la direction de traction de l’ancre."
+    },
+    "lanternes": {
+      "zone": "6 • Cloche",
+      "beat": "À +48, la patrouille couvre l’élan mais laisse libre un renfoncement. Un volet contre le vent permet de dégager la piste. Lire la prochaine réception par les deux encoches."
+    },
+    "fente": {
+      "zone": "6 • Cloche",
+      "beat": "À +48, combiner la brèche et le piqué annoncé d’une raie. Une bâche ramène l’échec au renfoncement, volet ouvert. La corde rejoint le joug au-dessus."
+    },
+    "arceau": {
+      "zone": "6 • Cloche",
+      "beat": "À +48, retraverser vers la gauche sur la face interne, en dash sur les arcs entre les fixations. Les creux ménagent des abris à chaque changement de côté. Le fond de l’arceau reconduit au dernier ancrage après une chute."
+    },
+    "tocsin": {
+      "zone": "6 • Cloche",
+      "objective": true,
+      "beat": "À +56, accorder les deux bras puis frapper la cloche. L’onde déplie le pont vers le large dès la frappe. Sauvegarder sur la corniche intérieure, pont déployé."
+    },
+    "disque": {
+      "zone": "6 • Cloche",
+      "beat": "À +48, se laisser descendre autour du disque. Sa fente encadre à présent le pont déployé. Aucun ennemi ne poursuit sur cette dernière traversée."
+    },
+    "large": {
+      "zone": "6 • Cloche",
+      "beat": "À +48, premier franchissement du seuil extérieur après le pont. Fin du chronomètre. Vérifier en maquette les deux voies sans combat, les sauts depuis les bords, le retour au puits, les chutes et les reprises après relance. Chronométrer ensuite des découvertes à l’aveugle hors détours, attentes et reprises."
+    }
+  },
+  "main": [
+    "ponton", "puits_sec", "citerne", "flotteur", "cage", "bief", "dash", "auge", "deversoir", "puits_plein", "rive_ouest", "refuge",
+    "treuil", "ancre", "roue", "aiguille", "choix", "redan", "cuve", "bassins", "paroi", "jonction",
+    "niche", "empreinte", "charge", "battant", "fleche", "bourdon", "reprise", "fenetre", "balancier", "lanternes", "fente", "arceau", "tocsin", "disque", "large"
+  ],
+  "explore": [
+    "ponton", "puits_sec", "citerne", "flotteur", "cage", "bief", "dash", "auge", "deversoir", "puits_plein", "rive_ouest", "refuge",
+    "treuil", "ancre", "roue", "aiguille", "choix", "bec", "choix", "redan", "cuve", "bassins", "paroi", "jonction",
+    "niche", "conque", "niche", "empreinte", "charge", "battant", "fleche", "bourdon", "reprise", "fenetre", "balancier", "lanternes", "fente", "arceau", "tocsin", "disque", "large"
+  ],
+  "edges": [
+    { "from": "ponton", "to": "puits_sec", "distance": 60, "rush_speed": 5, "play_s": 4, "rush_play_s": 0, "action": "Depuis le bord, cadrer les deux encoches puis repérer l’ouverture sous la chaîne." },
+    { "from": "puits_sec", "to": "citerne", "distance": 65, "rush_speed": 5 },
+    { "from": "citerne", "to": "flotteur", "distance": 45, "rush_speed": 5, "play_s": 6, "rush_play_s": 0, "action": "Dégager la grille en inversant l’appui du flotteur." },
+    { "from": "flotteur", "to": "cage", "distance": 90, "rush_speed": 5, "play_s": 8, "rush_play_s": 0, "action": "Comparer les deux ombres et ouvrir le bon côté de la cage." },
+    { "from": "cage", "to": "bief", "distance": 75, "rush_speed": 5 },
+    { "from": "bief", "to": "dash", "distance": 75, "rush_speed": 5 },
+    { "from": "dash", "to": "auge", "distance": 40, "speed": 8, "needs": ["dash"] },
+    { "from": "auge", "to": "deversoir", "distance": 90, "play_s": 8, "rush_play_s": 0, "action": "Viser le contrepoids depuis la plateforme et déverrouiller la grille de retour." },
+    { "from": "deversoir", "to": "puits_plein", "distance": 70, "needs": ["dash"] },
+    { "from": "puits_plein", "to": "rive_ouest", "distance": 40, "speed": 8, "needs": ["dash"] },
+    { "from": "rive_ouest", "to": "refuge", "distance": 70 },
+    { "from": "refuge", "to": "treuil", "distance": 85, "play_s": 10, "rush_play_s": 0, "action": "Essayer les prises du treuil et aligner la chaîne avec le reflet." },
+    { "from": "treuil", "to": "ancre", "distance": 65, "play_s": 8, "rush_play_s": 0, "action": "Mettre successivement les deux mâchoires en décharge et larguer l’ancre." },
+    { "from": "ancre", "to": "roue", "distance": 88, "speed": 8, "needs": ["ancre"] },
+    { "from": "roue", "to": "aiguille", "distance": 70, "needs": ["ancre"] },
+    { "from": "aiguille", "to": "choix", "distance": 90, "play_s": 5, "rush_play_s": 0, "action": "Orienter la longue-vue entre le toit et les bassins pour choisir la route." },
+    { "from": "choix", "to": "redan", "distance": 65, "needs": ["ancre"] },
+    { "from": "redan", "to": "choix", "distance": 65 },
+    { "from": "redan", "to": "cuve", "distance": 90, "play_s": 12, "rush_play_s": 0, "action": "Chercher au volant le niveau qui fait coïncider bouées et marches." },
+    { "from": "cuve", "to": "bassins", "distance": 75, "play_s": 10, "rush_play_s": 0, "action": "Raccorder les conduites du second bassin selon les profils des embouts." },
+    { "from": "bassins", "to": "paroi", "distance": 85 },
+    { "from": "paroi", "to": "jonction", "distance": 85, "play_s": 6, "rush_play_s": 0, "action": "Examiner la rosace depuis le bas et dégager le loquet du moule." },
+    { "from": "choix", "to": "bec", "distance": 65, "needs": ["ancre"] },
+    { "from": "bec", "to": "choix", "distance": 65 },
+    { "from": "bec", "to": "verre", "distance": 40, "speed": 8, "needs": ["dash"], "play_s": 8, "rush_play_s": 0, "action": "Orienter les panneaux de verre pour repérer les refuges entre les lames." },
+    { "from": "verre", "to": "bassins", "distance": 80, "play_s": 10, "rush_play_s": 0, "action": "Après la descente par la trappe latérale, raccorder les embouts du second bassin." },
+    { "from": "verre", "to": "lames", "distance": 85, "play_s": 4, "rush_play_s": 0, "action": "Replier à couvert la lame qui masque la dernière réception." },
+    { "from": "lames", "to": "faitage", "distance": 40, "speed": 8, "needs": ["dash"] },
+    { "from": "faitage", "to": "jonction", "distance": 90, "play_s": 6, "rush_play_s": 0, "action": "Dégager le loquet du moule par le revers de la rosace." },
+    { "from": "jonction", "to": "niche", "distance": 55, "play_s": 8, "rush_play_s": 0, "action": "Déployer le plan gravé et retrouver le poinçon manquant sur le moule." },
+    { "from": "niche", "to": "conque", "distance": 80, "optional": true, "play_s": 16, "rush_play_s": 0, "action": "Assembler les fragments du bas-relief et relever l’empreinte sur la carte." },
+    { "from": "conque", "to": "niche", "distance": 40, "optional": true, "needs": ["conque"] },
+    { "from": "niche", "to": "empreinte", "distance": 85, "play_s": 12, "rush_play_s": 0, "action": "Éclairer les contre-formes, sélectionner le moule compatible et débloquer le chariot." },
+    { "from": "empreinte", "to": "charge", "distance": 90 },
+    { "from": "charge", "to": "battant", "distance": 75, "needs": ["ancre"], "play_s": 10, "rush_play_s": 0, "action": "Immobiliser le bon essieu et engager les deux crochets sur la chaîne." },
+    { "from": "battant", "to": "fleche", "distance": 96, "speed": 8, "needs": ["battant"] },
+    { "from": "fleche", "to": "bourdon", "distance": 85, "needs": ["battant"], "play_s": 6, "rush_play_s": 0, "action": "Comparer les nervures et faire basculer le guide vers le flanc creux." },
+    { "from": "bourdon", "to": "reprise", "distance": 80 },
+    { "from": "reprise", "to": "fenetre", "distance": 70, "needs": ["battant"] },
+    { "from": "fenetre", "to": "balancier", "distance": 90, "play_s": 8, "rush_play_s": 0, "action": "Reporter l’orientation du câble et engager le battant dans la rainure correspondante." },
+    { "from": "balancier", "to": "lanternes", "distance": 60, "play_s": 6, "rush_play_s": 0, "action": "Pivoter le volet depuis le renfoncement pour protéger la piste d’élan." },
+    { "from": "lanternes", "to": "fente", "distance": 40, "speed": 8, "needs": ["dash"] },
+    { "from": "fente", "to": "arceau", "distance": 96, "speed": 8, "needs": ["dash"] },
+    { "from": "arceau", "to": "tocsin", "distance": 85, "needs": ["ancre", "battant"], "play_s": 10, "rush_play_s": 0, "action": "Régler les deux bras du joug sur les encoches, puis déclencher la frappe." },
+    { "from": "tocsin", "to": "disque", "distance": 65, "needs": ["tocsin"] },
+    { "from": "disque", "to": "large", "distance": 90, "needs": ["dash", "ancre", "battant", "tocsin"] }
+  ]
+}

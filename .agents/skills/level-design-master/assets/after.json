@@ -1,0 +1,73 @@
+{
+  "name": "Les vannes du port • révision",
+  "unit": "m",
+  "speed": 3,
+  "rush_speed": 6,
+  "start": "quai",
+  "exit": "bac",
+  "targets": {
+    "main_min_s": 1200,
+    "main_max_s": 1680,
+    "rush_min_s": 540,
+    "min_distance": 1080,
+    "min_objective_gap": 180,
+    "max_objectives_per_zone": 1,
+    "max_quiet_s": 75,
+    "max_wait_s": 20
+  },
+  "nodes": {
+    "quai": { "zone": "quai" },
+    "vigie": { "zone": "quai", "beat": "Voir les câbles et choisir la rive ou le toit" },
+    "rive": { "zone": "estacade" },
+    "toit": { "zone": "silos" },
+    "courant": { "zone": "sous-station", "objective": true },
+    "grue": { "zone": "chantier", "beat": "Repérer la cabine des éclusiers" },
+    "archives": { "zone": "cabine" },
+    "vanne": { "zone": "écluse", "objective": true },
+    "canal": { "zone": "radier", "beat": "Le niveau baisse et découvre le passage sous la route" },
+    "radio": { "zone": "capitainerie", "objective": true },
+    "jetee": { "zone": "digue" },
+    "bac": { "zone": "ponton" }
+  },
+  "main": [
+    "quai",
+    "vigie",
+    "rive",
+    "courant",
+    "grue",
+    "vanne",
+    "canal",
+    "radio",
+    "jetee",
+    "bac"
+  ],
+  "explore": [
+    "quai",
+    "vigie",
+    "rive",
+    "courant",
+    "grue",
+    "archives",
+    "grue",
+    "vanne",
+    "canal",
+    "radio",
+    "jetee",
+    "bac"
+  ],
+  "edges": [
+    { "from": "quai", "to": "vigie", "distance": 150, "play_s": 45, "rush_play_s": 15, "action": "Localiser le départ du câble rompu" },
+    { "from": "vigie", "to": "rive", "distance": 150, "play_s": 120, "rush_play_s": 45, "action": "Détourner la patrouille avec les feux du chenal" },
+    { "from": "rive", "to": "courant", "distance": 180, "play_s": 150, "rush_play_s": 60, "action": "Isoler les deux circuits et rétablir la pompe" },
+    { "from": "vigie", "to": "toit", "distance": 90, "play_s": 75, "rush_play_s": 30, "action": "Passer entre les grues en mouvement" },
+    { "from": "toit", "to": "courant", "distance": 120, "play_s": 145, "rush_play_s": 55, "action": "Descendre par le treuil et isoler les circuits en hauteur" },
+    { "from": "courant", "to": "grue", "distance": 180, "play_s": 90, "rush_play_s": 35, "action": "Replacer une passerelle depuis la cabine de grue" },
+    { "from": "grue", "to": "archives", "distance": 75, "play_s": 210, "rush_play_s": 65, "action": "Déchiffrer le manifeste et libérer le pilote", "optional": true },
+    { "from": "archives", "to": "grue", "distance": 45, "play_s": 30, "rush_play_s": 10, "action": "Déployer le raccourci de retour", "optional": true },
+    { "from": "grue", "to": "vanne", "distance": 150, "play_s": 150, "rush_play_s": 65, "action": "Répartir la pression entre les sas sous le feu", "needs": [ "courant" ] },
+    { "from": "vanne", "to": "canal", "distance": 180, "play_s": 60, "rush_play_s": 30, "action": "Repérer les poches sèches avant la prochaine vague", "needs": [ "vanne" ] },
+    { "from": "canal", "to": "radio", "distance": 150, "play_s": 165, "rush_play_s": 65, "action": "Infiltrer la tour et trianguler le signal du bac" },
+    { "from": "radio", "to": "jetee", "distance": 180, "play_s": 135, "rush_play_s": 60, "action": "Ouvrir une brèche dans le blocus du ponton" },
+    { "from": "jetee", "to": "bac", "distance": 120, "play_s": 45, "rush_play_s": 20, "action": "Aligner la rampe et embarquer", "needs": [ "radio" ], "wait_s": 8 }
+  ]
+}
