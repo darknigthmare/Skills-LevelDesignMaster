@@ -1,0 +1,25 @@
+{
+  "name": "Le quai de tri • traversée du chariot",
+  "unit": "m",
+  "dimensions": 2,
+  "clearance": 0.15,
+  "actors": {
+    "joueur": {
+      "kind": "personnage", "radius": 0.4, "start_ms": 1000,
+      "path": [[0, -3, 0], [2000, 3, 0]]
+    },
+    "chariot": {
+      "kind": "véhicule", "radius": 0.45, "start_ms": 1600,
+      "starts_ms": [1000, 1250, 1600, 1800], "present_ms": [500, 4000],
+      "path": [[0, 0, -3], [2000, 0, 3]]
+    },
+    "vigie": {
+      "kind": "ennemi", "radius": 0.35, "start_ms": 500,
+      "path": [[0, 4.5, 2], [1750, 4.5, 0], [3500, 4.5, -2]]
+    },
+    "docker": {
+      "kind": "allié", "radius": 0.3, "start_ms": 500,
+      "path": [[0, -2, 2], [3000, -2, 2], [3500, -3, 2]]
+    }
+  }
+}

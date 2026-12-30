@@ -1,0 +1,51 @@
+{
+  "name": "Station de pompage • commande répétée",
+  "build": "station-08",
+  "source": "synthetic",
+  "targets": {
+    "min_main_ms": 30000,
+    "min_targets": 2,
+    "max_same": 2,
+    "max_gap_ms": 20000
+  },
+  "attempts": [
+    {
+      "id": "P1",
+      "source": "bot",
+      "profile": "direct",
+      "outcome": "completed",
+      "spans": [
+        {
+          "zone": "cabine",
+          "mode": "main",
+          "until_ms": 800,
+          "action": {
+            "verb": "appuyer",
+            "target": "poussoir",
+            "effect": "circuit alimenté"
+          }
+        },
+        {
+          "zone": "cabine",
+          "mode": "main",
+          "until_ms": 1200,
+          "action": {
+            "verb": "appuyer",
+            "target": "poussoir",
+            "effect": "pompe amorcée"
+          }
+        },
+        {
+          "zone": "cabine",
+          "mode": "main",
+          "until_ms": 1600,
+          "action": {
+            "verb": "appuyer",
+            "target": "poussoir",
+            "effect": "porte ouverte"
+          }
+        }
+      ]
+    }
+  ]
+}

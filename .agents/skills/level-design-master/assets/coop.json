@@ -1,0 +1,27 @@
+{
+  "name": "La cale sèche • deux commandes sous tension",
+  "sites": ["quai", "bâbord", "tribord", "console", "treuil"],
+  "actors": {
+    "Iris": {"start":"quai", "roles":["retenir", "régler"], "speed_m_s":2},
+    "Noé": {"start":"quai", "roles":["retenir", "soulever"], "speed_m_s":3}
+  },
+  "links": [
+    {"from":"quai", "to":"bâbord", "distance_m":12},
+    {"from":"quai", "to":"tribord", "distance_m":9},
+    {"from":"bâbord", "to":"console", "distance_m":4, "after":"sas"},
+    {"from":"tribord", "to":"treuil", "distance_m":6, "after":"sas"}
+  ],
+  "stages": [
+    {
+      "id":"sas", "window_ms":[0,8000], "sync_ms":200, "hold_ms":1500,
+      "posts":[{"site":"bâbord", "role":"retenir"}, {"site":"tribord", "role":"retenir"}]
+    },
+    {
+      "id":"charge", "window_ms":[8000,12000], "sync_ms":250, "hold_ms":1200,
+      "posts":[
+        {"site":"console", "role":"régler", "setup_ms":800, "press_ms":[9100,9900]},
+        {"site":"treuil", "role":"soulever", "setup_ms":400, "max_hold_ms":1600}
+      ]
+    }
+  ]
+}

@@ -45,12 +45,24 @@ Si `match_route` figure dans `pacing` ou `checkpoints`, le cas doit fournir `pla
 
 ## Choisir les contrôles
 
+Le [lot des essais en jeu](../assets/review-field.json) réunit dix contrôles sur neuf cas. Voir le [guide des mesures](terrain.md) pour passer du premier signalement à une correction vérifiable.
+
 Le [lot de production](../assets/review-production.json) associe agrandissement, tracé, instantané de scène et campagne. La clé facultative `link` vérifie leurs raccords. Voir la [méthode complète](production.md) et le format des liaisons. Les six autres scénarios sont indépendants.
 
 `name`, `mode` et une liste non vide `cases` sont requis. Utiliser `example` pour les exercices et `project` pour les projets. Donner à chaque cas un `id` unique et au moins un contrôle indépendant. Omettre les autres clés.
 
 | Clé | Source et périmètre |
 | --- | --- |
+| `sessions` | [Sessions](sessions.md) · Séparer le temps principal, les détours, les attentes et les reprises. Repérer une sortie obtenue par une commande répétée. |
+| `benchmarks` | [Niveaux de référence](references-jeu.md) · Comparer la durée principale à celle de niveaux de même fonction, profil et difficulté. |
+| `objectives` | [Répartition des objectifs](objectifs.md) · Choisir un minimum de déplacements d’objectifs compatible avec plusieurs trajets et vitesses. |
+| `framing` | [Lisibilité à l’écran](cadrage.md) · Mesurer le masquage, les adversaires visibles et les décors à décaler sur toutes les vues. |
+| `traffic` | [Circulation](circulation.md) · Repérer les collisions entre deux relevés de position et essayer un départ décalé. |
+| `waves` | [Vagues de renforts](vagues.md) · Composer les vagues et distribuer les ennemis par entrée en tenant compte des survivants. |
+| `shifts` | [Changements de monde](basculements.md) · Vérifier chaque basculement, ses conditions, le sol d’arrivée, les raccourcis et les retours. |
+| `coop` | [Coopération](cooperation.md) · Attribuer les commandes par rôle et vérifier les maintiens simultanés. |
+| `reach` | [Gestes et portée](porteegeste.md) · Vérifier les gestes debout et assis et chercher un emplacement compatible. |
+| `rhythm` | [Cadence des commandes](cadence.md) · Tester les enchaînements, les maintiens et les marges par main et périphérique. |
 | `extensions` | [Agrandissement](extensions.md) · Insérer des séquences jouables en préservant les raccourcis et les cibles de durée. |
 | `footprint` | [Espace parcouru](empreinte.md) · Distinguer terrain nouveau et retours dans les mêmes cellules en 2D et 3D. |
 | `scene` | [Scène chargée](scene.md) · Comparer repères, échelle, accessoires et populations actives à un instantané du moteur. |
@@ -93,7 +105,8 @@ Les contrôles utilisent leurs modèles respectifs. Une salle de la grille ne de
 
 - `before` calcule les écarts actuels moins anciens en unités de trajet, secondes actives et secondes d’attente par route commune. Les codes apparus, récurrents et disparus comparent les **familles** de problèmes du graphe. Un code récurrent peut changer de lieu. Le verdict courant ignore les défauts de l’ancienne version.
 - `max_drop_pct` entre 0 et 100 avec `before` alerte si la découverte ou le direct perd davantage que ce pourcentage, même si les deux durées passent les seuils habituels. La découverte utilise le temps hors répétitions identifiées. Une durée de référence nulle n’a pas de baisse calculable. Les écarts bruts restent disponibles. La disparition de l’exploration déclarée déclenche `LOST_ROUTE`.
-- `min_discoveries` avec `plan` exige un nombre de tentatives terminées en découverte par de nouveaux joueurs. Seuls `mode=project`, `source=game` dans le manifeste et `source=new_player` sur chaque ligne peuvent compter. Sans seuil, le rapport mentionne l’absence d’essais. La provenance est déclarative et un identifiant unique de partie ne prouve pas l’identité du joueur.
+- Avec `plan`, `sessions` alimente directement les relevés de parties. Si `runs` est aussi fourni, sa liste doit correspondre. Avec `benchmarks`, vérifier également les parties du candidat. Une version ou une provenance différente invalide le cas. Un écart d’identifiant, de profil, d’origine, de résultat ou de durée au-delà de 1 ms signale `SESSION_MISMATCH`. Le rapport suspend alors le décompte des découvertes.
+- `min_discoveries` avec `plan` exige un nombre de tentatives terminées en découverte par de nouveaux joueurs. Seuls `mode=project`, `source=game` dans `runs` ou `sessions` et `source=new_player` sur chaque ligne peuvent compter. Sans seuil, le rapport mentionne l’absence d’essais. La provenance est déclarative et un identifiant unique de partie ne prouve pas l’identité du joueur.
 - Si une partie et une trace portent le même identifiant, `RUN_MISMATCH` signale un désaccord sur la fin, le temps total, le hors-jeu, les reprises ou le temps conservé (principal plus facultatif), à 1 ms près. Le calcul demande une horloge et des catégories communes. Un temps inconnu reste inconnu. Les tentatives sans paire ne servent pas à ce rapprochement.
 - `first_check` propose une manipulation prioritaire pour chaque cas en échec. Conserver le témoin ou la graine en échec. Corriger la cause dans le jeu, exporter la nouvelle version, relancer les mêmes cas et un cas voisin.
 

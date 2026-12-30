@@ -1,0 +1,176 @@
+{
+  "name": "Cabine des marées • vannes et déverrouillage",
+  "unit": "m",
+  "blocks": {
+    "bord du pupitre": [
+      [
+        -0.48,
+        0.78,
+        0.26
+      ],
+      [
+        0.48,
+        0.96,
+        0.58
+      ]
+    ],
+    "cache du cadran": [
+      [
+        -0.14,
+        1.38,
+        0.35
+      ],
+      [
+        0.14,
+        1.53,
+        0.61
+      ]
+    ]
+  },
+  "profiles": {
+    "Assis": {
+      "radius": 0.04,
+      "hands": {
+        "left": {
+          "shoulder": [
+            -0.22,
+            1.12,
+            0
+          ],
+          "ready": [
+            -0.22,
+            1.08,
+            0.14
+          ],
+          "reach": 0.58
+        },
+        "right": {
+          "shoulder": [
+            0.22,
+            1.12,
+            0
+          ],
+          "ready": [
+            0.22,
+            1.08,
+            0.14
+          ],
+          "reach": 0.58
+        }
+      }
+    },
+    "Debout": {
+      "radius": 0.04,
+      "hands": {
+        "left": {
+          "shoulder": [
+            -0.22,
+            1.42,
+            0
+          ],
+          "ready": [
+            -0.22,
+            1.2,
+            0.14
+          ],
+          "reach": 0.68
+        },
+        "right": {
+          "shoulder": [
+            0.22,
+            1.42,
+            0
+          ],
+          "ready": [
+            0.22,
+            1.2,
+            0.14
+          ],
+          "reach": 0.68
+        }
+      }
+    }
+  },
+  "tasks": {
+    "Régler les vannes": {
+      "grips": {
+        "vanne bâbord": {
+          "path": [
+            [
+              -0.23,
+              1.08,
+              0.44
+            ],
+            [
+              -0.23,
+              1.22,
+              0.47
+            ]
+          ]
+        },
+        "vanne tribord": {
+          "path": [
+            [
+              0.23,
+              1.08,
+              0.44
+            ],
+            [
+              0.23,
+              1.08,
+              0.44
+            ]
+          ]
+        }
+      },
+      "alternatives": {
+        "sélecteur séquentiel": {
+          "index": {
+            "path": [
+              [
+                0,
+                1.11,
+                0.42
+              ],
+              [
+                0.05,
+                1.11,
+                0.42
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "Lever le loquet": {
+      "grips": {
+        "loquet": {
+          "path": [
+            [
+              0,
+              1.16,
+              0.46
+            ],
+            [
+              0,
+              1.32,
+              0.46
+            ]
+          ]
+        }
+      },
+      "offsets": {
+        "ramener le bloc de 18 cm": [
+          0,
+          0,
+          -0.18
+        ],
+        "ramener le bloc de 10 cm": [
+          0,
+          0,
+          -0.1
+        ]
+      }
+    }
+  }
+}

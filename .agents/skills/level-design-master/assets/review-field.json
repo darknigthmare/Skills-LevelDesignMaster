@@ -1,0 +1,43 @@
+{
+  "name": "De la durée jouée aux gestes du joueur",
+  "mode": "example",
+  "cases": [
+    {
+      "id": "Chronométrer la traversée",
+      "sessions": "sessions.json",
+      "benchmarks": "benchmarks.json"
+    },
+    {
+      "id": "Espacer les commandes",
+      "objectives": "objectives.json"
+    },
+    {
+      "id": "Garder le signal lisible",
+      "framing": "framing.json"
+    },
+    {
+      "id": "Traverser sans collision",
+      "traffic": "traffic.json"
+    },
+    {
+      "id": "Organiser la relève",
+      "waves": "waves.json"
+    },
+    {
+      "id": "Revenir dans le bon monde",
+      "shifts": "shifts.json"
+    },
+    {
+      "id": "Synchroniser deux partenaires",
+      "coop": "coop.json"
+    },
+    {
+      "id": "Atteindre les vannes",
+      "reach": "reach.json"
+    },
+    {
+      "id": "Enchaîner les commandes",
+      "rhythm": "rhythm.json"
+    }
+  ]
+}

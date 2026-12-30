@@ -1,0 +1,36 @@
+{
+  "name": "Le phare à deux marées",
+  "unit": "m",
+  "dimensions": 3,
+  "body_height": 1.85,
+  "start": ["basse", "digue"],
+  "exit": ["basse", "phare"],
+  "required": ["bobine"],
+  "min_ms": 18000,
+  "worlds": {
+    "basse": {
+      "sites": {
+        "digue": {"at":[0,0,0], "floor":true, "headroom":3},
+        "passerelle": {"at":[6,0,1], "floor":true, "headroom":3},
+        "phare": {"at":[12,0,3], "floor":true, "headroom":3}
+      },
+      "links": [
+        {"from":"digue", "to":"passerelle", "ms":3000, "both":true},
+        {"from":"passerelle", "to":"phare", "ms":4000, "needs":["bobine"]}
+      ]
+    },
+    "haute": {
+      "sites": {
+        "ponton": {"at":[6,0.2,1], "floor":true, "headroom":2.4, "toggle":{"vanne":1500}},
+        "atelier": {"at":[14,0.2,4], "floor":true, "headroom":2.5, "needs":["vanne"], "grant":["bobine"]}
+      },
+      "links": [
+        {"from":"ponton", "to":"atelier", "ms":4500, "both":true}
+      ]
+    }
+  },
+  "shifts": {
+    "monter": {"from":["basse","passerelle"], "to":["haute","ponton"], "max_drift":0.25, "ms":600, "return":true},
+    "descendre": {"from":["haute","ponton"], "to":["basse","passerelle"], "max_drift":0.25, "ms":600, "return":false}
+  }
+}

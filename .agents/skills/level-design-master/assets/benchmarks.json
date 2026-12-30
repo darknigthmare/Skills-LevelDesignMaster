@@ -1,0 +1,198 @@
+{
+  "name": "Comparaison du canal aux trois escales",
+  "context": "Aventure • mission intermédiaire à pied • normal • manette",
+  "profile": "discovery",
+  "source": "new_player",
+  "provenance": "synthetic",
+  "targets": {
+    "min_wins": 3,
+    "min_ratio_pct": 85,
+    "max_ratio_pct": 125,
+    "min_completion_pct": 70,
+    "min_shortest_pct": 80
+  },
+  "references": [
+    {
+      "level": "La passe",
+      "context": "Aventure • mission intermédiaire à pied • normal • manette",
+      "build": "r12",
+      "runs": [
+        {
+          "id": "La passe-0",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 330,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 360
+        },
+        {
+          "id": "La passe-1",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 360,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 390
+        },
+        {
+          "id": "La passe-2",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 374,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 404
+        }
+      ]
+    },
+    {
+      "level": "Le phare",
+      "context": "Aventure • mission intermédiaire à pied • normal • manette",
+      "build": "r12",
+      "runs": [
+        {
+          "id": "Le phare-0",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 370,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 400
+        },
+        {
+          "id": "Le phare-1",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 420,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 450
+        },
+        {
+          "id": "Le phare-2",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 457,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 487
+        }
+      ]
+    },
+    {
+      "level": "La cale",
+      "context": "Aventure • mission intermédiaire à pied • normal • manette",
+      "build": "r12",
+      "runs": [
+        {
+          "id": "La cale-0",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 349,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 379
+        },
+        {
+          "id": "La cale-1",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 385,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 415
+        },
+        {
+          "id": "La cale-2",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 400,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 430
+        },
+        {
+          "id": "La cale-3",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 407,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 437
+        },
+        {
+          "id": "La cale-4",
+          "profile": "discovery",
+          "source": "new_player",
+          "outcome": "completed",
+          "main_s": 422,
+          "optional_s": 20,
+          "nonplay_s": 10,
+          "replay_s": 0,
+          "elapsed_s": 452
+        }
+      ]
+    }
+  ],
+  "candidate": {
+    "level": "Le canal",
+    "build": "canal-test-06",
+    "context": "Aventure • mission intermédiaire à pied • normal • manette",
+    "runs": [
+      {
+        "id": "A01",
+        "profile": "discovery",
+        "source": "new_player",
+        "outcome": "completed",
+        "main_s": 382,
+        "optional_s": 28,
+        "nonplay_s": 17,
+        "replay_s": 20,
+        "elapsed_s": 447
+      },
+      {
+        "id": "A02",
+        "profile": "discovery",
+        "source": "new_player",
+        "outcome": "completed",
+        "main_s": 371.8,
+        "optional_s": 26.3,
+        "nonplay_s": 13.6,
+        "replay_s": 18.3,
+        "elapsed_s": 430
+      },
+      {
+        "id": "A03",
+        "profile": "discovery",
+        "source": "new_player",
+        "outcome": "completed",
+        "main_s": 407.8,
+        "optional_s": 32.3,
+        "nonplay_s": 25.6,
+        "replay_s": 24.3,
+        "elapsed_s": 490
+      }
+    ]
+  }
+}

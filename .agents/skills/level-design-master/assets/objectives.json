@@ -1,0 +1,86 @@
+{
+  "name": "Canal • séparer les trois commandes",
+  "max_moves": 1,
+  "routes": {
+    "découverte": {
+      "end_ms": 382000,
+      "min_gap_ms": 65000,
+      "max_gap_ms": 130000
+    },
+    "direct": {
+      "end_ms": 180000,
+      "min_gap_ms": 30000,
+      "max_gap_ms": 60000
+    }
+  },
+  "sites": {
+    "atelier": {
+      "zone": "zone sèche",
+      "at_ms": {
+        "découverte": 90000,
+        "direct": 40000
+      }
+    },
+    "console": {
+      "zone": "zone sèche",
+      "at_ms": {
+        "découverte": 102000,
+        "direct": 43000
+      }
+    },
+    "écluse": {
+      "zone": "canal",
+      "at_ms": {
+        "découverte": 181000,
+        "direct": 88000
+      }
+    },
+    "treuil": {
+      "zone": "passerelle",
+      "at_ms": {
+        "découverte": 194000,
+        "direct": 92000
+      }
+    },
+    "balcon": {
+      "zone": "passerelle",
+      "at_ms": {
+        "découverte": 185000
+      }
+    },
+    "ponton": {
+      "zone": "aval",
+      "at_ms": {
+        "découverte": 285000,
+        "direct": 132000
+      }
+    }
+  },
+  "goals": [
+    {
+      "id": "Alimenter",
+      "current": "atelier",
+      "candidates": {
+        "atelier": 0
+      },
+      "fixed": true
+    },
+    {
+      "id": "Dériver",
+      "current": "écluse",
+      "candidates": {
+        "écluse": 2,
+        "treuil": 4,
+        "console": 0,
+        "balcon": 1
+      }
+    },
+    {
+      "id": "Déployer",
+      "current": "ponton",
+      "candidates": {
+        "ponton": 0
+      }
+    }
+  ]
+}

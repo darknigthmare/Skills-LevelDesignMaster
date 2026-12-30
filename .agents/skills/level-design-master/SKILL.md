@@ -63,6 +63,8 @@ Quand tout paraît condensé, échantillonner le départ, les carrefours, les de
 
 ## 6. Tester, corriger et rejouer
 
+Pour une durée suspecte, chercher d’abord la fin la plus rapide et les commandes répétables depuis un seul endroit. Distinguer une aide volontaire, un raccourci de maîtrise et un contournement involontaire. Mesurer ensuite les tentatives en découverte. La [revue des essais en jeu](references/terrain.md) relie ces mesures au placement des objectifs, aux vues chargées, aux déplacements, aux renforts et aux commandes propres à chaque genre.
+
 Selon la mécanique, ouvrir les contrôles d’[abris](references/abris.md), de [rondes](references/patrouilles.md), de [chargement à grande vitesse](references/chargement.md), de [portes de circuit](references/portes.md), de [parcelles constructibles](references/parcelles.md) ou de [tours de cartes](references/tours.md). Pour comparer un projet au jeu chargé, voir la [capture depuis le moteur](references/scene.md) et le [cas des îlots](assets/review-production.json).
 
 Choisir les contrôles applicables. Pour les parcours à départ et fin, utiliser le [contrat des plans](references/audit.md) avec le [prototype](assets/before.json), la [mission remaniée](assets/after.json), le [metroidvania avec dash](assets/metroidvania.json) ou le [puzzle VR](assets/vr.json). Pour les volumes et quantités, voir le [plan du quai](assets/population.json). Pour les coûts et prérequis, examiner la [colonie](assets/builder.json) ou le [duel de cartes](assets/cards.json). Produire les données du projet à partir des sources réelles disponibles. Garder les exemples intacts. Résoudre les chemins depuis ce dossier de skill et passer les fichiers du jeu par chemin absolu.

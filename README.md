@@ -17,6 +17,19 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 L’[audit de population](.agents/skills/level-design-master/references/population.md) contrôle les fourchettes de quantités, emprises, voisinages, conflits, itinéraires et pics d’ennemis déclarés. Le [test économique](.agents/skills/level-design-master/references/economie.md) rejoue les choix d’une partie de cartes ou d’un chantier. Les quantités dépendent des usages, des contraintes et des tests du projet.
 
+## Mon niveau se termine en quelques secondes
+
+Faire jouer la voie directe dès la première prise de contrôle. Tester une commande répétée en restant sur place, les changements d’état et les chemins qui sautent une étape. Chronométrer ensuite des premières parties indépendantes. La [revue des essais](.agents/skills/level-design-master/references/terrain.md) propose dix contrôles pour choisir une correction adaptée au jeu et mesurer son effet.
+
+Depuis `.agents/skills/level-design-master`, essayer ces deux commandes. La première détecte la sortie d’une station de pompage en trois pressions sur un seul bouton et renvoie 1. La seconde produit le [rapport de neuf exemples](.agents/skills/level-design-master/assets/review-field.json) et renvoie 0.
+
+```sh
+python scripts/sessions.py assets/sessions-short.json
+python scripts/review.py assets/review-field.json --html terrain.html
+```
+
+Le [relevé JavaScript](.agents/skills/level-design-master/scripts/session.mjs) peut être branché sur les actions acceptées par le moteur pendant les essais. Les autres moteurs peuvent exporter le [même format](.agents/skills/level-design-master/references/sessions.md). Garder séparés robots, concepteurs et nouveaux joueurs.
+
 ## Préparer puis vérifier une mission
 
 1. **Avant de tracer**, [dimensionner le parcours](.agents/skills/level-design-master/references/dimensionnement.md) par phases. Dans l’exemple du delta, une mission de 20 à 25 minutes avec une coupe en vedette et une écluse de 120 m conduit à prévoir de 3 684 à 4 476 m cumulés. Ces bornes dépendent des vitesses et du contenu de cette mission.
@@ -195,6 +208,7 @@ python scripts/traces.py assets/after.json assets/traces.json
 python scripts/review.py assets/review.json --json
 python scripts/review.py assets/review-ten.json --json
 python scripts/review.py assets/review-production.json --json
+python scripts/review.py assets/review-field.json --json
 ```
 
 Pour observer un échec attendu, lancer `python scripts/audit.py assets/before.json`. Le code de sortie est 1. Ajouter `--json` aux commandes d’analyse pour obtenir le détail par segment ou par profil.

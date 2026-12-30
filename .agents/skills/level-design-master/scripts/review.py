@@ -7,6 +7,16 @@ import sys
 from pathlib import Path, PureWindowsPath
 
 import audit
+import benchmarks
+import coop
+import framing
+import objectives
+import reach
+import rhythm
+import sessions
+import shifts
+import traffic
+import waves
 import campaign
 import cardturns
 import cover
@@ -52,7 +62,28 @@ PRODUCTION = {"extensions": extensions,
               "gates": gates,
               "parcels": parcels,
               "cardturns": cardturns}
+FIELD = {"sessions": sessions,
+         "benchmarks": benchmarks,
+         "objectives": objectives,
+         "framing": framing,
+         "traffic": traffic,
+         "waves": waves,
+         "shifts": shifts,
+         "coop": coop,
+         "reach": reach,
+         "rhythm": rhythm}
+PRODUCTION.update(FIELD)
 GUIDANCE = {
+    "sessions": "Rejouer les commandes consécutives sur la même cible. Vérifier si une autre décision est réellement nécessaire.",
+    "benchmarks": "Vérifier la comparabilité des niveaux et observer les fins les plus courtes avant de changer la durée.",
+    "objectives": "Déplacer le premier objectif trop proche sur un support disponible sur toutes les routes, puis les chronométrer de nouveau.",
+    "framing": "Décaler les décors proposés, puis vérifier les objets et ennemis nouvellement visibles sur chaque format.",
+    "traffic": "Tester l’instant de proximité minimale et rejouer le décalage sur toutes les trajectoires.",
+    "waves": "Revoir les rôles encore présents et les accès disponibles à l’arrivée des renforts.",
+    "shifts": "Essayer la première transition problématique avec les mêmes pouvoirs. Contrôler le sol, le retour et les objectifs.",
+    "coop": "Rejouer l’étape bloquée avec le plus long déplacement, la latence et la durée de maintien.",
+    "reach": "Reproduire le geste sur le profil le plus contraint et vérifier la correction commune avant de déplacer le contrôle.",
+    "rhythm": "Essayer une autre main ou décaler une commande autour du premier appui impossible.",
     "extensions": "Comparer les contraintes sans solution et les coûts. Retester en priorité le trajet direct.",
     "footprint": "Suivre le tracé à pied. Vérifier la concentration des décisions et l’utilité de chaque retour.",
     "scene": "Vérifier la scène chargée, les coordonnées monde et les déclencheurs avant de déplacer les objets.",
@@ -92,6 +123,16 @@ LABELS.update({"extensions": "Agrandissement",
                "gates": "Portes de course",
                "parcels": "Parcelles",
                "cardturns": "Tours de cartes"})
+LABELS.update({"sessions": "Sessions",
+               "benchmarks": "Niveaux de référence",
+               "objectives": "Répartition des objectifs",
+               "framing": "Lisibilité à l’écran",
+               "traffic": "Circulation",
+               "waves": "Vagues de renforts",
+               "shifts": "Changements de monde",
+               "coop": "Coopération",
+               "reach": "Gestes et portée",
+               "rhythm": "Cadence des commandes"})
 ROUTES = {"main": "Découverte", "rush": "Direct", "explore": "Exploration"}
 
 # Une première manipulation à tenter. Conserver tous les diagnostics avec leur contexte.
@@ -150,6 +191,8 @@ TRIAGE = [
 def first_check(issues):
     if not issues:
         return None
+    if any(i["code"] == "SESSION_MISMATCH" for i in issues):
+        return "SESSION_MISMATCH — Réconcilier les identifiants, profils et temps de chaque tentative avant de comparer les niveaux."
     for i in issues:
         if i["code"] in ("CHAPTER_TRAP", "CAMPAIGN_BLOCKED", "WRONG_SCENE", "MISSING_ANCHOR",
                           "PATH_ANCHOR", "CHAPTER_TIME", "PATH_LENGTH", "SHRUNK"):
@@ -276,6 +319,22 @@ def link_case(link, inputs, reports, issues):
                                detail=f"{route} • reprendre les {after['main_s']:g} s actives de la proposition"))
 
 
+def check_sessions(log, rows, build, source, issues, tool):
+    check(log["source"] == source and log["build"] == build, "Provenance ou version différente des sessions")
+    recorded = {a["id"]: a for a in log["runs"]}
+    submitted = {r["id"]: r for r in rows}
+    for key in sorted(recorded.keys() | submitted.keys()):
+        actual, expected = recorded.get(key), submitted.get(key)
+        if not actual or not expected:
+            detail = "identifiant absent de l’un des relevés"
+        else:
+            fields = [k for k in ("source", "outcome", "profile") if actual[k] != expected[k]]
+            fields += [k for k in playtests.TIMES if abs(actual[k] - expected[k]) > .001 + 1e-9]
+            detail = ", ".join(fields)
+        if detail:
+            issues.append(dict(tool=tool, code="SESSION_MISMATCH", detail=f"{key} • {detail}"))
+
+
 def check_case(root, case, mode):
     fields(case, "id", " ".join(TOOLS) + " before runs traces min_discoveries max_drop_pct link", "Cas")
     check(any(k in case for k in TOOLS), "Au moins un contrôle requis")
@@ -303,6 +362,10 @@ def check_case(root, case, mode):
         data = load(root, case[key])
         inputs[key] = data
         include(key, run(data))
+        if key == "framing":
+            row["frames"] = data["frames"]
+        if key == "sessions" and data["source"] == "synthetic":
+            notes.append("Horaires simulés. Aucune durée de découverte humaine ne peut en être déduite.")
         if key == "scene" and results[key]["source"] == "synthetic":
             notes.append("Capture simulée. Contrôler les positions et les quantités après le chargement en jeu.")
         if key == "extensions":
@@ -337,6 +400,10 @@ def check_case(root, case, mode):
                     sensitivity["half_action_time_s"] < plan["targets"]["main_min_s"]):
                 notes.append("Des actions deux fois plus rapides font passer la découverte sous "
                              "la cible. Chronométrer les interactions les plus longues.")
+    if "sessions" in results and "benchmarks" in results:
+        candidate = inputs["benchmarks"]["candidate"]
+        check_sessions(results["sessions"], candidate["runs"], candidate["build"],
+                       inputs["benchmarks"]["provenance"], issues, "benchmarks")
     if "link" in case:
         link_case(case["link"], inputs, results, issues)
     if "before" in case:
@@ -346,16 +413,23 @@ def check_case(root, case, mode):
               "Comparer à unité et cibles identiques")
         include("comparison", compare(row["before"], results["plan"], case.get("max_drop_pct")))
     discoveries = 0
-    if "runs" in case:
-        meta = case["runs"]
-        fields(meta, "file build source", "", "Parties")
-        check(named(meta["build"]) and meta["source"] in ("game", "synthetic"),
-              "Version et provenance des parties requises")
-        runs = load(root, meta["file"])
+    if "runs" in case or ("sessions" in results and "plan" in case):
+        if "runs" in case:
+            meta = case["runs"]
+            fields(meta, "file build source", "", "Parties")
+            check(named(meta["build"]) and meta["source"] in ("game", "synthetic"),
+                  "Version et provenance des parties requises")
+            runs = load(root, meta["file"])
+        else:
+            meta = results["sessions"]
+            runs = meta["runs"]
         report = playtests.analyze(plan, runs)
+        if "sessions" in results and "runs" in case:
+            check_sessions(results["sessions"], runs, meta["build"], meta["source"], issues, "sessions")
         report.update(build=meta["build"], source=meta["source"])
         include("runs", report)
-        if mode == "project" and meta["source"] == "game":
+        if mode == "project" and meta["source"] == "game" and not any(
+                item["code"] == "SESSION_MISMATCH" for item in issues):
             discoveries = report["new_player_discoveries"]
         abandoned = sum(s["abandoned"] for s in report["groups"])
         if abandoned:
@@ -363,7 +437,7 @@ def check_case(root, case, mode):
     if "traces" in case:
         log = traces.analyze(plan, load(root, case["traces"]))
         include("traces", log)
-        if "runs" in case:
+        if "runs" in results:
             check(log["build"] == meta["build"] and log["source"] == meta["source"],
                   "Versions ou provenances différentes pour parties et traces")
             row["matched_runs"] = reconcile(runs, log, issues)

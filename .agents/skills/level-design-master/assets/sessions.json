@@ -1,0 +1,293 @@
+{
+  "name": "Le canal • première traversée",
+  "build": "canal-test-06",
+  "source": "synthetic",
+  "targets": {
+    "min_main_ms": 320000,
+    "min_targets": 5,
+    "max_same": 2,
+    "max_gap_ms": 90000,
+    "max_passive_pct": 15
+  },
+  "attempts": [
+    {
+      "id": "A01",
+      "source": "new_player",
+      "profile": "discovery",
+      "outcome": "completed",
+      "spans": [
+        {
+          "mode": "main",
+          "zone": "atelier",
+          "until_ms": 42000,
+          "action": {
+            "verb": "inspecter",
+            "target": "cadre",
+            "effect": "repère trouvé"
+          }
+        },
+        {
+          "mode": "main",
+          "zone": "atelier",
+          "until_ms": 100000,
+          "action": {
+            "verb": "choisir",
+            "target": "transformateur",
+            "effect": "énergie distribuée"
+          }
+        },
+        {
+          "mode": "pause",
+          "zone": "atelier",
+          "until_ms": 112000
+        },
+        {
+          "mode": "main",
+          "zone": "canal",
+          "until_ms": 185000,
+          "action": {
+            "verb": "régler",
+            "target": "niveau",
+            "effect": "cale découverte"
+          }
+        },
+        {
+          "mode": "optional",
+          "zone": "canal",
+          "until_ms": 213000,
+          "action": {
+            "verb": "chercher",
+            "target": "coffre",
+            "effect": "registre récupéré"
+          }
+        },
+        {
+          "mode": "replay",
+          "zone": "canal",
+          "until_ms": 233000
+        },
+        {
+          "mode": "main",
+          "zone": "canal",
+          "until_ms": 312000,
+          "action": {
+            "verb": "fixer",
+            "target": "rampe",
+            "effect": "passage ouvert"
+          }
+        },
+        {
+          "mode": "load",
+          "zone": "écluse",
+          "until_ms": 317000
+        },
+        {
+          "mode": "main",
+          "zone": "écluse",
+          "until_ms": 385000,
+          "action": {
+            "verb": "déplacer",
+            "target": "plateforme",
+            "effect": "voie libre"
+          }
+        },
+        {
+          "mode": "main",
+          "zone": "écluse",
+          "until_ms": 447000,
+          "action": {
+            "verb": "choisir",
+            "target": "sortie",
+            "effect": "niveau terminé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "source": "new_player",
+      "profile": "discovery",
+      "outcome": "completed",
+      "spans": [
+        {
+          "mode": "main",
+          "zone": "atelier",
+          "until_ms": 40300,
+          "action": {
+            "verb": "inspecter",
+            "target": "cadre",
+            "effect": "repère trouvé"
+          }
+        },
+        {
+          "mode": "main",
+          "zone": "atelier",
+          "until_ms": 96600,
+          "action": {
+            "verb": "choisir",
+            "target": "transformateur",
+            "effect": "énergie distribuée"
+          }
+        },
+        {
+          "mode": "pause",
+          "zone": "atelier",
+          "until_ms": 106900
+        },
+        {
+          "mode": "main",
+          "zone": "canal",
+          "until_ms": 178200,
+          "action": {
+            "verb": "régler",
+            "target": "niveau",
+            "effect": "cale découverte"
+          }
+        },
+        {
+          "mode": "optional",
+          "zone": "canal",
+          "until_ms": 204500,
+          "action": {
+            "verb": "chercher",
+            "target": "coffre",
+            "effect": "registre récupéré"
+          }
+        },
+        {
+          "mode": "replay",
+          "zone": "canal",
+          "until_ms": 222800
+        },
+        {
+          "mode": "main",
+          "zone": "canal",
+          "until_ms": 300100,
+          "action": {
+            "verb": "fixer",
+            "target": "rampe",
+            "effect": "passage ouvert"
+          }
+        },
+        {
+          "mode": "load",
+          "zone": "écluse",
+          "until_ms": 303400
+        },
+        {
+          "mode": "main",
+          "zone": "écluse",
+          "until_ms": 369700,
+          "action": {
+            "verb": "déplacer",
+            "target": "plateforme",
+            "effect": "voie libre"
+          }
+        },
+        {
+          "mode": "main",
+          "zone": "écluse",
+          "until_ms": 430000,
+          "action": {
+            "verb": "choisir",
+            "target": "sortie",
+            "effect": "niveau terminé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "source": "new_player",
+      "profile": "discovery",
+      "outcome": "completed",
+      "spans": [
+        {
+          "mode": "main",
+          "zone": "atelier",
+          "until_ms": 46300,
+          "action": {
+            "verb": "inspecter",
+            "target": "cadre",
+            "effect": "repère trouvé"
+          }
+        },
+        {
+          "mode": "main",
+          "zone": "atelier",
+          "until_ms": 108600,
+          "action": {
+            "verb": "choisir",
+            "target": "transformateur",
+            "effect": "énergie distribuée"
+          }
+        },
+        {
+          "mode": "pause",
+          "zone": "atelier",
+          "until_ms": 124900
+        },
+        {
+          "mode": "main",
+          "zone": "canal",
+          "until_ms": 202200,
+          "action": {
+            "verb": "régler",
+            "target": "niveau",
+            "effect": "cale découverte"
+          }
+        },
+        {
+          "mode": "optional",
+          "zone": "canal",
+          "until_ms": 234500,
+          "action": {
+            "verb": "chercher",
+            "target": "coffre",
+            "effect": "registre récupéré"
+          }
+        },
+        {
+          "mode": "replay",
+          "zone": "canal",
+          "until_ms": 258800
+        },
+        {
+          "mode": "main",
+          "zone": "canal",
+          "until_ms": 342100,
+          "action": {
+            "verb": "fixer",
+            "target": "rampe",
+            "effect": "passage ouvert"
+          }
+        },
+        {
+          "mode": "load",
+          "zone": "écluse",
+          "until_ms": 351400
+        },
+        {
+          "mode": "main",
+          "zone": "écluse",
+          "until_ms": 423700,
+          "action": {
+            "verb": "déplacer",
+            "target": "plateforme",
+            "effect": "voie libre"
+          }
+        },
+        {
+          "mode": "main",
+          "zone": "écluse",
+          "until_ms": 490000,
+          "action": {
+            "verb": "choisir",
+            "target": "sortie",
+            "effect": "niveau terminé"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Atelier des lucioles • commandes lumineuses",
+  "early_ms": 45,
+  "late_ms": 45,
+  "profiles": {
+    "Clavier": {
+      "reaction_ms": 170,
+      "display_ms": 20,
+      "input_ms": 12,
+      "jitter_ms": 8,
+      "hands": {
+        "left": {
+          "buttons": [
+            "ambre",
+            "centre"
+          ],
+          "reset_ms": 50,
+          "step_ms": 45
+        },
+        "right": {
+          "buttons": [
+            "centre",
+            "indigo"
+          ],
+          "reset_ms": 50,
+          "step_ms": 45
+        }
+      }
+    },
+    "Manette": {
+      "reaction_ms": 210,
+      "display_ms": 40,
+      "input_ms": 45,
+      "jitter_ms": 20,
+      "hands": {
+        "left": {
+          "buttons": [
+            "ambre",
+            "centre"
+          ],
+          "reset_ms": 90,
+          "step_ms": 75
+        },
+        "right": {
+          "buttons": [
+            "centre",
+            "indigo"
+          ],
+          "reset_ms": 90,
+          "step_ms": 75
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "ouvrir",
+      "button": "centre",
+      "at_ms": 500,
+      "cue_ms": 120,
+      "hold_ms": 230
+    },
+    {
+      "id": "armer",
+      "button": "ambre",
+      "at_ms": 610,
+      "cue_ms": 230,
+      "hand": "left"
+    },
+    {
+      "id": "gauche",
+      "button": "ambre",
+      "at_ms": 920,
+      "cue_ms": 570
+    },
+    {
+      "id": "droite",
+      "button": "indigo",
+      "at_ms": 920,
+      "cue_ms": 570,
+      "hold_ms": 320
+    },
+    {
+      "id": "basculer",
+      "button": "centre",
+      "at_ms": 1110,
+      "cue_ms": 770
+    },
+    {
+      "id": "valider",
+      "button": "indigo",
+      "at_ms": 1420,
+      "cue_ms": 1090
+    }
+  ]
+}

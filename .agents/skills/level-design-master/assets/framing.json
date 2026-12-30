@@ -1,0 +1,141 @@
+{
+  "name": "Canal • affichage du signal",
+  "adjustable": {
+    "fanion": 2,
+    "caisse": 1
+  },
+  "frames": {
+    "bureau": {
+      "size": [
+        1280,
+        720
+      ],
+      "layers": [
+        {
+          "id": "bandeau",
+          "kind": "hud",
+          "rect": [
+            0,
+            0,
+            350,
+            55
+          ]
+        },
+        {
+          "id": "fanion",
+          "kind": "decor",
+          "rect": [
+            500,
+            20,
+            670,
+            120
+          ]
+        },
+        {
+          "id": "caisse",
+          "kind": "decor",
+          "rect": [
+            260,
+            460,
+            590,
+            700
+          ]
+        },
+        {
+          "id": "vigile",
+          "kind": "enemy",
+          "rect": [
+            875,
+            211,
+            990,
+            450
+          ]
+        },
+        {
+          "id": "signal",
+          "kind": "cue",
+          "rect": [
+            540,
+            162,
+            730,
+            270
+          ]
+        }
+      ],
+      "required": {
+        "signal": {
+          "min_visible_pct": 85,
+          "min_area_px": 2100
+        }
+      },
+      "max_fill_pct": 40,
+      "max_enemies": 1
+    },
+    "mobile": {
+      "size": [
+        390,
+        844
+      ],
+      "layers": [
+        {
+          "id": "bandeau",
+          "kind": "hud",
+          "rect": [
+            4,
+            0,
+            375,
+            82
+          ]
+        },
+        {
+          "id": "fanion",
+          "kind": "decor",
+          "rect": [
+            82,
+            90,
+            201,
+            216
+          ]
+        },
+        {
+          "id": "caisse",
+          "kind": "decor",
+          "rect": [
+            8,
+            441,
+            195,
+            675
+          ]
+        },
+        {
+          "id": "vigile",
+          "kind": "enemy",
+          "rect": [
+            270,
+            269,
+            390,
+            590
+          ]
+        },
+        {
+          "id": "signal",
+          "kind": "cue",
+          "rect": [
+            135,
+            208,
+            242,
+            310
+          ]
+        }
+      ],
+      "required": {
+        "signal": {
+          "min_visible_pct": 85,
+          "min_area_px": 2100
+        }
+      },
+      "max_fill_pct": 40,
+      "max_enemies": 1
+    }
+  }
+}
