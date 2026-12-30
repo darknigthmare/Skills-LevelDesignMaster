@@ -30,6 +30,22 @@ Les visites sont acquises définitivement. Pour un objet consommé, un changemen
 - Définir éventuellement `max_quiet_s` pour les secondes de déplacement consécutives sans objectif, action ni événement déclaré et `max_wait_s` pour la somme passive d’un parcours. Un point technique de navigation ne coupe pas la mesure. Examiner les respirations voulues au cas par cas.
 - Omettre les contraintes spatiales inadaptées au jeu. Conserver les mêmes seuils pour un avant/après sauf changement de besoin documenté.
 
+## Vérifier si des répétitions gonflent le parcours principal
+
+Sur `main`, conserver la première traversée de chaque liaison **orientée** à état de progression identique. Un aller et un retour sont donc deux traversées distinctes. La première visite d’un objectif ou d’un lieu cité dans un `needs` modifie la progression dès l’arrivée. Le départ est acquis dès le début. Après une telle validation, le premier passage sur une liaison déjà vue compte de nouveau. Repasser devant le même levier ou rejouer un `beat` ne valide rien de plus. Le contrôle ne s’applique ni à `explore` ni à `rush`.
+
+Exemple avec trois visites identiques de l’atelier depuis le hall, sans nouveau jalon. Les accès au hall et à la sortie prennent ensemble 10 secondes sur 10 mètres. Chaque aller-retour à l’atelier ajoute 9 secondes de déplacement sur 14 mètres et 4 secondes d’action. Le parcours brut atteint 49 secondes actives et 52 mètres. Les deux retours supplémentaires avec leurs allers représentent 26 secondes et 28 mètres. Il reste 23 secondes et 24 mètres pour justifier les minima. Avec des seuils de 30 secondes et 30 mètres, examiner `REPEAT`, `SHORT` et `SMALL`.
+
+Lire `routes.main.repetition` dans le JSON.
+
+- `passages` identifie chaque passage supplémentaire par son numéro dans `segments`, à partir de 1, et celui de sa première occurrence (`first_segment`). Si deux détours partagent un seul tronçon, seul son passage supplémentaire est relevé. Chaque passage est compté au plus une fois, même dans des boucles imbriquées.
+- `travel_s`, `play_s`, `active_s` et `distance` totalisent les contributions répétées. La durée active additionne déplacement et action. L’attente `wait_s` est déjà exclue et reste contrôlée séparément. Une répétition sans distance ni durée active est ignorée.
+- `remaining_active_s` et `remaining_distance` additionnent les contributions conservées. Les contrôles `SHORT` et `SMALL` comparent ces valeurs à `main_min_s` et `min_distance`. Les mesures brutes de `routes.main` servent toujours à `LONG`, aux écarts entre objectifs, aux silences, aux attentes et à `sensitivity`.
+
+Ces totaux isolent la part dépendante des répétitions. Les morceaux conservés ne forment pas nécessairement un itinéraire jouable. Un couloir partagé par des décisions différentes mérite une vérification en jeu. Une boucle unique, des lieux artificiellement renommés ou une durée d’action surestimée peuvent encore gonfler les totaux.
+
+Pour une course à plusieurs tours obligatoires, représenter le compteur réel. Créer par exemple `ligne_tour_1` et `ligne_tour_2`, les déclarer comme objectifs et verrouiller la suite avec `needs`. Relier les secteurs de chaque tour à leur propre ligne dans l’ordre réel des contrôles. Vérifier que `rush` ne saute aucun tour. Pour un retour après transformation du décor, décrire les accès et actions effectivement disponibles avant et après le changement. Éviter de dupliquer des noms sans règle vérifiable.
+
 ## Lire les résultats
 
 Consulter `fast_travel_normal_actions_s` pour savoir combien de temps prendrait le même trajet principal à vitesse rapide, avec les actions de découverte inchangées. Ce scénario permet de tester l’effet d’un dash ou d’un véhicule utilisé dès que possible. Régler `rush_speed` sur chaque liaison selon l’équipement réellement accessible.
@@ -43,6 +59,7 @@ Lancer `python scripts/audit.py PLAN.json` depuis le dossier du skill. Ajouter `
 | `NO_EXIT`, `SOFTLOCK`, `LOCKED_EDGE`, `UNREACHABLE` | Chercher la première transition impossible, la chute sans retour ou la clé derrière son verrou. Vérifier le chargement et la reprise. |
 | `BYPASS`, `INVALID_ROUTE`, `OPTIONAL_IN_MAIN` | Confronter les déclencheurs réels à l’intention. Rejouer l’itinéraire rapide et les variantes signalées. |
 | `SHORT`, `LONG`, `RUSH`, `SMALL` | Décomposer les écarts par séquence, comparer vitesses, transitions et activité utile. |
+| `REPEAT` | Rejouer les traversées répétées qui ajoutent du temps actif ou de la distance. Confirmer les changements d’état, proposer un raccourci de retour ou déplacer les détours facultatifs vers `explore`. |
 | `CLUSTER`, `CLOSE` | Vérifier les interactions possibles depuis une seule position, les angles et le sens des secteurs. |
 | `QUIET`, `WAIT` | Localiser le tronçon, vérifier s’il apporte anticipation ou décision. Isoler les attentes techniques. |
 

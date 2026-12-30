@@ -1,0 +1,30 @@
+{
+  "plan": "Les vannes du port • révision",
+  "build": "exemple-fictif-01",
+  "source": "synthetic",
+  "runs": [
+    {
+      "id": "reprise-vigie",
+      "events": [
+        {"at_s": 0, "type": "node", "node": "quai"},
+        {"at_s": 95, "type": "node", "node": "vigie"},
+        {"at_s": 95, "type": "save", "slot": "phare"},
+        {"at_s": 265, "type": "node", "node": "rive"},
+        {"at_s": 475, "type": "node", "node": "courant"},
+        {"at_s": 480, "type": "pause"},
+        {"at_s": 500, "type": "resume"},
+        {"at_s": 500, "type": "reload", "slot": "phare", "node": "vigie", "milestones": []},
+        {"at_s": 670, "type": "node", "node": "rive"},
+        {"at_s": 880, "type": "node", "node": "courant"},
+        {"at_s": 1030, "type": "node", "node": "grue"},
+        {"at_s": 1230, "type": "node", "node": "vanne"},
+        {"at_s": 1350, "type": "node", "node": "canal"},
+        {"at_s": 1565, "type": "node", "node": "radio"},
+        {"at_s": 1760, "type": "node", "node": "jetee"},
+        {"at_s": 1830, "type": "pause"},
+        {"at_s": 1838, "type": "resume"},
+        {"at_s": 1853, "type": "node", "node": "bac"}
+      ]
+    }
+  ]
+}

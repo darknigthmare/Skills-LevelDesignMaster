@@ -106,13 +106,17 @@ def durations(plan, edge, fast):
             edge.get("rush_play_s" if fast else "play_s", 0))
 
 
+def progress_markers(edges, objectives):
+    """Seules les premières validations changent l'état de progression du modèle."""
+    return objectives | {n for edge in edges.values() for n in edge.get("needs", [])}
+
+
 def search(plan, edges, objectives, report):
     """États (lieu, jalons validés). Chercher la fin la plus rapide et les états sans issue."""
     outgoing = defaultdict(list)
-    tracked = set(objectives)
+    tracked = progress_markers(edges, objectives)
     for (a, b), e in edges.items():
         outgoing[a].append((b, e))
-        tracked.update(e.get("needs", []))
     start = plan["start"]
     initial = (start, frozenset({start} & tracked))
     counter = itertools.count()
@@ -215,6 +219,37 @@ def measure(plan, edges, key, path, report):
                 longest_quiet_s=longest, stretch=stretch, gaps=gaps, segments=segments)
 
 
+def repetitions(plan, edges, objectives, route):
+    """Mesurer les passages supplémentaires à progression identique sur le parcours principal."""
+    pending = progress_markers(edges, objectives)
+    pending.discard(plan["start"])
+    first, passages = {}, []
+    kept_move = kept_play = kept_distance = 0
+    move = play = distance = 0
+    for i, segment in enumerate(route["segments"], 1):
+        pair = segment["from"], segment["to"]
+        length = edges[pair]["distance"]
+        if pair in first and (length or segment["active_s"]):
+            passages.append({"segment": i, "first_segment": first[pair],
+                             "from": pair[0], "to": pair[1]})
+            move += segment["travel_s"]
+            play += segment["play_s"]
+            distance += length
+        else:
+            first[pair] = i
+            kept_move += segment["travel_s"]
+            kept_play += segment["play_s"]
+            kept_distance += length
+        # Les validations sont permanentes. Dès qu'une nouvelle est acquise à
+        # l'arrivée, l'état de départ précédent ne peut plus se reproduire.
+        if pair[1] in pending:
+            pending.remove(pair[1])
+            first.clear()
+    return dict(passages=passages, travel_s=move, play_s=play, active_s=move + play,
+                distance=distance, remaining_active_s=kept_move + kept_play,
+                remaining_distance=kept_distance)
+
+
 def audit(plan):
     edges = validate(plan)
     issues, routes = [], {}
@@ -238,12 +273,23 @@ def audit(plan):
         routes[key] = data
         sec = data["active_s"]
         if key == "main":
-            if sec < t["main_min_s"]:
-                report("SHORT", f"Il manque {t['main_min_s'] - sec:.1f} s de jeu principal")
+            repeat = data["repetition"] = repetitions(plan, edges, objectives, data)
+            active, length = repeat["remaining_active_s"], repeat["remaining_distance"]
+            qualifier = ""
+            if repeat["passages"]:
+                example = repeat["passages"][0]
+                qualifier = " hors répétitions"
+                report("REPEAT", f"{len(repeat['passages'])} passage(s) répété(s) sans nouveau jalon "
+                       f"• {example['from']} → {example['to']} (segments {example['first_segment']} "
+                       f"et {example['segment']}) • {repeat['active_s']:.1f} s actives et "
+                       f"{repeat['distance']:g} {plan['unit']} • restent {active:.1f} s et "
+                       f"{length:g} {plan['unit']}")
+            if active < t["main_min_s"]:
+                report("SHORT", f"Il manque {t['main_min_s'] - active:.1f} s de jeu principal{qualifier}")
             if sec > t["main_max_s"]:
                 report("LONG", f"Dépassement de {sec - t['main_max_s']:.1f} s sur le parcours principal")
-            if data["distance"] < t.get("min_distance", 0):
-                report("SMALL", f"Trajet de {data['distance']:g} {plan['unit']} sur {t['min_distance']:g} visés")
+            if length < t.get("min_distance", 0):
+                report("SMALL", f"Trajet de {length:g} {plan['unit']}{qualifier} sur {t['min_distance']:g} visés")
         if key == "rush" and sec < t["rush_min_s"]:
             report("RUSH", f"Fin possible en {sec:.1f} s actives sur {t['rush_min_s']:g} visées")
         if key in ("main", "rush"):

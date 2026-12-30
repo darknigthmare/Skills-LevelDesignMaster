@@ -1,0 +1,70 @@
+# Rejouer une revue complète
+
+Utiliser cette revue pour comparer deux révisions d’un niveau, tester plusieurs scénarios ou conserver un rapport après correction. Pour un contrôle ponctuel, lancer directement l’outil concerné.
+
+## Démarrer
+
+Depuis le dossier du skill, conserver ensemble les fichiers de `scripts/` et lancer une des commandes suivantes avec Python 3.9 ou plus récent.
+
+```sh
+python scripts/review.py assets/review.json --html revue-demo.html
+python scripts/review.py assets/review-failure.json --json
+```
+
+Le [premier manifeste](../assets/review.json) regroupe sept études fictives. Son code attendu est 0, avec des réserves sur les essais humains. Le [second](../assets/review-failure.json) doit renvoyer 1. Il simule un retour au prototype du port et le choix d’une maison avant la scierie. Une suite de construction réussit et une autre bloque la partie.
+
+Dans le projet, partir du plus petit manifeste utile. Remplacer les exemples par les exports de la scène, des règles et des sessions réelles. Un cas correspond à une version, une difficulté et un périmètre voués à rester comparables. Conserver les données de l’ancienne version avant les modifications. Ne pas additionner les temps d’itinéraires alternatifs ou de variantes d’une même mission.
+
+```json
+{
+  "name": "Canal • révision 38",
+  "mode": "project",
+  "cases": [
+    {
+      "id": "Traversée à pied • normal",
+      "plan": "r38/plan.json",
+      "before": "r37/plan.json",
+      "max_drop_pct": 12,
+      "grid": "r38/quai.json",
+      "population": "r38/placements.json",
+      "encounters": "r38/renforts.json",
+      "traces": "r38/transitions.json",
+      "runs": {"file": "r38/parties.json", "source": "game", "build": "38"},
+      "min_discoveries": 3
+    },
+    {"id": "Marché • ouverture difficile", "choices": "r38/marche.json"}
+  ]
+}
+```
+
+Dans cet exemple, la tolérance de 12 % et les trois découvertes sont des décisions d’équipe à adapter. Elles n’établissent aucun seuil universel. Le contrôle utilise les fichiers JSON locaux indiqués relativement au dossier du manifeste. Les sous-dossiers sont admis. Les chemins absolus, les sorties de ce dossier et les clés en double sont refusés. Aucun script du jeu n’est lancé. Garder les relevés anonymes et le rapport dans le projet.
+
+## Choisir les contrôles
+
+`name`, `mode` et une liste non vide `cases` sont requis. Utiliser `example` pour les exercices et `project` pour les projets. Donner à chaque cas un `id` unique et au moins un contrôle indépendant. Omettre les autres clés.
+
+| Clé | Source et périmètre |
+| --- | --- |
+| `scope` | [Dimensionnement préalable](dimensionnement.md) par phases et vitesses. Avec `plan`, mêmes objectifs de temps et même unité. |
+| `plan` | [Graphe du niveau](audit.md) avec découverte, fin rapide et exploration éventuelle. |
+| `grid` | [Grille locale](grille.md) avec gabarit, mobilier, portes et sortie. |
+| `population` | [Implantation](population.md) dans les volumes de la zone. |
+| `encounters` | [Signaux, vagues et réponses](rencontres.md) pour une position de départ. |
+| `racing` | [Circuit ou route ouverte](course.md) avec profil de vitesse. |
+| `economy` | [Suite d’actions](economie.md) enregistrée ou proposée. |
+| `choices` | [Choix possibles](choix.md) et réponses adverses sur un état initial. |
+| `before` | Ancien graphe, avec `plan`. Garder unité et cibles identiques, y compris les bornes facultatives. |
+| `runs` | [Relevés de parties](playtest.md) avec `plan`. Indiquer `file`, `build` et `source`, soit `game` ou `synthetic`. |
+| `traces` | [Événements de partie](traces.md) avec `plan`. Fournir la même version et la même provenance que `runs` si présent. |
+
+Les contrôles utilisent leurs modèles respectifs. Une salle de la grille ne devient pas automatiquement un nœud du graphe. Documenter le secteur, l’état des portes, la caméra, le gabarit et les unités de chaque export. Faire un autre cas pour une deuxième rencontre ou une autre graine. Sur un monde ouvert, échantillonner aussi un départ en limite de cellule et un passage entre modes de transport.
+
+## Lire les résultats
+
+- `before` calcule les écarts actuels moins anciens en unités de trajet, secondes actives et secondes d’attente par route commune. Les codes apparus, récurrents et disparus comparent les **familles** de problèmes du graphe. Un code récurrent peut changer de lieu. Le verdict courant ignore les défauts de l’ancienne version.
+- `max_drop_pct` entre 0 et 100 avec `before` alerte si la découverte ou le direct perd davantage que ce pourcentage, même si les deux durées passent les seuils habituels. La découverte utilise le temps hors répétitions identifiées. Une durée de référence nulle n’a pas de baisse calculable. Les écarts bruts restent disponibles. La disparition de l’exploration déclarée déclenche `LOST_ROUTE`.
+- `min_discoveries` avec `plan` exige un nombre de tentatives terminées en découverte par de nouveaux joueurs. Seuls `mode=project`, `source=game` dans le manifeste et `source=new_player` sur chaque ligne peuvent compter. Sans seuil, le rapport mentionne l’absence d’essais. La provenance est déclarative et un identifiant unique de partie ne prouve pas l’identité du joueur.
+- Si une partie et une trace portent le même identifiant, `RUN_MISMATCH` signale un désaccord sur la fin, le temps total, le hors-jeu, les reprises ou le temps conservé (principal plus facultatif), à 1 ms près. Le calcul demande une horloge et des catégories communes. Un temps inconnu reste inconnu. Les tentatives sans paire ne servent pas à ce rapprochement.
+- `first_check` propose une manipulation prioritaire pour chaque cas en échec. Conserver le témoin ou la graine en échec. Corriger la cause dans le jeu, exporter la nouvelle version, relancer les mêmes cas et un cas voisin.
+
+La sortie texte donne le bilan. `--json` conserve aussi les données par segment, les chemins et les témoins. `--html nouveau.html` écrit une page autonome avec tableaux, sections dépliables et tracé de la grille jusqu’à 80 × 80 cases. Choisir un nouveau nom à chaque export. Les deux options fonctionnent ensemble. La revue termine avec 0 pour les contrôles dans les bornes déclarées, 1 pour les écarts ou recherches incomplètes, 2 pour une erreur de données ou de fichier. Aucun de ces codes ne mesure le plaisir ou la qualité artistique.

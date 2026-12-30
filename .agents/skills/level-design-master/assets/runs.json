@@ -18,5 +18,9 @@
   {
     "id": "demo-a4", "profile": "exploration", "source": "author", "outcome": "completed",
     "main_s": 1350, "optional_s": 620, "replay_s": 75, "nonplay_s": 55, "elapsed_s": 2100
+  },
+  {
+    "id": "reprise-vigie", "profile": "discovery", "source": "bot", "outcome": "completed",
+    "main_s": 1440, "optional_s": 0, "replay_s": 385, "nonplay_s": 28, "elapsed_s": 1853
   }
 ]

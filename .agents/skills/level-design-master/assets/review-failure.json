@@ -1,0 +1,8 @@
+{
+  "name": "Deux défauts à reproduire",
+  "mode": "example",
+  "cases": [
+    {"id": "Port condensé", "plan": "before.json", "before": "after.json", "max_drop_pct": 10},
+    {"id": "Chantier sans recours", "economy": "builder.json", "choices": "builder.json"}
+  ]
+}

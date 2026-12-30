@@ -1,0 +1,293 @@
+"""Rejouer les contrôles d'un projet et comparer ses révisions. Python 3.9+."""
+
+import argparse
+import json
+import sys
+from pathlib import Path, PureWindowsPath
+
+import audit
+import choices
+import economy
+import encounters
+import grid
+import playtests
+import population
+import racing
+import scope
+import traces
+from audit import check, fields, named, number, unique
+
+TOOLS = {"plan": audit.audit, "scope": scope.audit, "grid": grid.audit, "population": population.audit,
+         "encounters": encounters.audit, "racing": racing.audit,
+         "economy": economy.simulate, "choices": choices.audit}
+LABELS = {"plan": "Parcours", "scope": "Dimensions", "grid": "Passages", "population": "Implantation",
+          "encounters": "Menaces", "racing": "Conduite", "economy": "Économie",
+          "choices": "Décisions", "runs": "Parties", "traces": "Transitions",
+          "comparison": "Régression"}
+ROUTES = {"main": "Découverte", "rush": "Direct", "explore": "Exploration"}
+
+# Une première manipulation à tenter. Conserver tous les diagnostics avec leur contexte.
+TRIAGE = [
+    ("RUN_MISMATCH TRACE_MISMATCH UNKNOWN_SAVE RESTORE",
+     "Rejouer la reprise. Comparer les stocks, les objectifs et les temps avant et après le chargement."),
+    ("SEARCH_LIMIT", "Isoler la phase coûteuse et vérifier ses états d’entrée avant de relancer la recherche."),
+    ("MAIN_SHORT LOW_SHORT RUSH_SHORT MAIN_TOO_LONG",
+     "Revoir le partage des phases, le raccourci et les actions fixes. Vérifier les cibles aux deux vitesses."),
+    ("NARROW PROP_BLOCK EXIT_BLOCKED SPAWN_BLOCKED DISCONNECTED FORBIDDEN RETREAT RETREAT_END NO_ACCESS",
+     "Tester le gabarit réel à l’angle et dans le passage. Déplacer un obstacle à la fois et vérifier le retour."),
+    ("TRAP UNWINNABLE NO_MOVE GOAL_MISSED NO_GUARANTEE",
+     "Rejouer la première décision du témoin. Tester un recours accessible avec les ressources restantes."),
+    ("NO_EXIT SOFTLOCK NO_LEGAL_ROUTE LOCKED_EDGE UNKNOWN_EDGE UNKNOWN_NODE NO_MODEL_EXIT INVALID_ROUTE",
+     "Partir du dernier état accessible. Vérifier la connexion, ses conditions et la sortie depuis cet état."),
+    ("BYPASS MISSED_OBJECTIVE MISSING_NEEDS FAST_RUN FAST_EDGE",
+     "Rejouer le raccourci sans valider le premier jalon manquant. Contrôler le déclencheur réel de sortie."),
+    ("WIDTH PASS BRAKING REACTION ENTRY_BRAKE",
+     "Prendre le secteur à vitesse de course. Avancer le repère ou modifier la trajectoire puis retester le freinage."),
+    ("BLOCKED NO_ANSWER NO_CUE PRESSURE RECOVERY ENERGY REST CONFLICT SHORT_CUE UNSAFE WAVE",
+     "Rejouer le premier conflit avec la réserve minimale et les survivants. Vérifier les réponses encore possibles."),
+    ("ANCHOR BUDGET NO_BUDGET NO_COMBAT_BUDGET OUTSIDE CONTEXT",
+     "Revoir le rôle et le support des objets, la quantité utile et les accès de la zone concernée."),
+    ("TIME_DROP REPEAT SHORT SMALL QUIET CLUSTER CLOSE RUSH WAIT OPTIONAL_IN_MAIN",
+     "Localiser le temps manquant ou répété. Redistribuer les décisions et tester la route rapide avant tout habillage."),
+    ("SAMPLE PLAYTEST UNFINISHED", "Observer une nouvelle partie à l’aveugle et noter le premier point d’hésitation."),
+]
+
+
+def first_check(issues):
+    if not issues:
+        return None
+    for codes, action in TRIAGE:
+        match = next((i for i in issues if i["code"] in codes.split()), None)
+        if match:
+            if match["tool"] == "racing" and match["code"] == "SHORT":
+                action = "Comparer le tour lancé aux temps visés et ajouter un secteur avec une décision de pilotage."
+            elif match["tool"] == "economy" and match["code"] == "BLOCKED":
+                action = "Recalculer le coût et les prérequis à la première action refusée."
+            return f"{match['code']} — {action}"
+    return f"{issues[0]['code']} — Reproduire le premier écart en jeu avant de modifier les règles."
+
+
+def read(path):
+    def invalid(value):
+        raise ValueError(f"Nombre JSON invalide • {value}")
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique,
+                          parse_constant=invalid)
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"{path.name} • {exc}") from exc
+
+
+def load(root, key):
+    check(named(key) and not PureWindowsPath(key).anchor and ":" not in key,
+          "Chemin relatif attendu")
+    rel = Path(key)
+    check(not rel.is_absolute() and ".." not in rel.parts and rel.suffix.lower() == ".json",
+          f"Fichier JSON local attendu • {key}")
+    target = (root / rel).resolve()
+    check(root in target.parents and target.is_file(), f"Fichier absent ou hors du dossier • {key}")
+    return read(target)
+
+
+def compare(old, current, limit):
+    rows, issues = {}, []
+    for key in ROUTES:
+        left, right = (r["routes"].get(key) for r in (old, current))
+        if left is None or right is None:
+            if left and key == "explore":
+                issues.append(dict(code="LOST_ROUTE", detail="Parcours d’exploration absent ou invalide"))
+            continue
+        row = rows[key] = {m: right[m] - left[m] for m in ("distance", "active_s", "wait_s")}
+        base = left["active_s"]
+        if base > 0 and limit is not None and key != "explore":
+            kept = right.get("repetition", {}).get("remaining_active_s", right["active_s"])
+            reference = left.get("repetition", {}).get("remaining_active_s", base)
+            lost = (reference - kept) / reference * 100 if reference > kept else 0
+            if lost > limit + 1e-9:
+                issues.append(dict(code="TIME_DROP", detail=f"{ROUTES[key]} • baisse de "
+                                   f"{lost:.1f} % pour {limit:g} % admis"))
+    a, b = ({issue["code"] for issue in r["issues"]} for r in (old, current))
+    return dict(delta=rows, new_codes=sorted(b-a), resolved_codes=sorted(a-b),
+                recurring_codes=sorted(a & b), issues=issues)
+
+
+def reconcile(runs, log, issues):
+    """Comparer deux exports de la même session, sans déduire le facultatif du trajet."""
+    indexed = {r["id"]: r for r in runs}
+    pairs = 0
+    for trace in log["runs"]:
+        run = indexed.get(trace["id"])
+        if not run:
+            continue
+        pairs += 1
+        mismatches = []
+        if trace["completed"] != (run["outcome"] == "completed"):
+            mismatches.append("issue de la partie")
+        for field, measured in (("elapsed_s", run["elapsed_s"]), ("pause_s", run["nonplay_s"]),
+                                ("progress_s", run["main_s"] + run["optional_s"]),
+                                ("replay_s", run["replay_s"])):
+            if trace[field] is not None and abs(trace[field] - measured) > 0.001:
+                mismatches.append(field)
+        if mismatches:
+            issues.append(dict(tool="traces", code="RUN_MISMATCH",
+                               detail=trace["id"] + " • " + ", ".join(mismatches)))
+    return pairs
+
+
+def check_case(root, case, mode):
+    fields(case, "id", " ".join(TOOLS) + " before runs traces min_discoveries max_drop_pct", "Cas")
+    check(any(k in case for k in TOOLS), "Au moins un contrôle requis")
+    if set(case) & {"before", "runs", "traces", "min_discoveries"}:
+        check("plan" in case, "Un plan courant est requis")
+    if "max_drop_pct" in case:
+        check("before" in case and number(case["max_drop_pct"], "max_drop_pct") <= 100,
+              "max_drop_pct exige before et un pourcentage entre 0 et 100")
+    minimum = case.get("min_discoveries", 0)
+    check(type(minimum) is int and minimum >= 0, "min_discoveries doit être un entier positif ou nul")
+    results, issues, notes = {}, [], []
+    row = {"id": case["id"], "results": results, "issues": issues, "notes": notes}
+
+    def include(key, report):
+        results[key] = report
+        for issue in report["issues"]:
+            if isinstance(issue, str):
+                issue = dict(code="PLAYTEST", detail=issue)
+            issues.append(dict(tool=key, **issue))
+
+    for key, run in TOOLS.items():
+        if key not in case:
+            continue
+        data = load(root, case[key])
+        include(key, run(data))
+        if key == "grid":
+            row["geometry"] = {"rows": data["rows"], "body": data["body"]}
+        if key == "scope" and "plan" in case:
+            check(plan["unit"] == data["unit"] and
+                  all(plan["targets"].get(k) == v for k, v in data["targets"].items()),
+                  "Dimensions et plan doivent partager unité et objectifs de temps")
+        if key == "plan":
+            plan = data
+            row["targets"] = plan["targets"]
+            sensitivity = results["plan"]["sensitivity"]
+            if sensitivity and sensitivity["margin_s"] >= 0 and (
+                    sensitivity["half_action_time_s"] < plan["targets"]["main_min_s"]):
+                notes.append("Des actions deux fois plus rapides font passer la découverte sous "
+                             "la cible. Chronométrer les interactions les plus longues.")
+    if "before" in case:
+        old = load(root, case["before"])
+        row["before"] = audit.audit(old)
+        check(old["unit"] == plan["unit"] and old["targets"] == plan["targets"],
+              "Comparer à unité et cibles identiques")
+        include("comparison", compare(row["before"], results["plan"], case.get("max_drop_pct")))
+    discoveries = 0
+    if "runs" in case:
+        meta = case["runs"]
+        fields(meta, "file build source", "", "Parties")
+        check(named(meta["build"]) and meta["source"] in ("game", "synthetic"),
+              "Version et provenance des parties requises")
+        runs = load(root, meta["file"])
+        report = playtests.analyze(plan, runs)
+        report.update(build=meta["build"], source=meta["source"])
+        include("runs", report)
+        if mode == "project" and meta["source"] == "game":
+            discoveries = report["new_player_discoveries"]
+        abandoned = sum(s["abandoned"] for s in report["groups"])
+        if abandoned:
+            notes.append(f"Abandons à examiner séparément des durées des réussites — {abandoned}.")
+    if "traces" in case:
+        log = traces.analyze(plan, load(root, case["traces"]))
+        include("traces", log)
+        if "runs" in case:
+            check(log["build"] == meta["build"] and log["source"] == meta["source"],
+                  "Versions ou provenances différentes pour parties et traces")
+            row["matched_runs"] = reconcile(runs, log, issues)
+            if not row["matched_runs"]:
+                notes.append("Parties et traces sans identifiant commun. Aucun temps recoupé.")
+    if "plan" in case:
+        row["discoveries"] = discoveries
+        if not discoveries:
+            notes.append("Aucun essai en jeu ne documente une première partie terminée par un nouveau joueur.")
+        if minimum > discoveries:
+            issues.append(dict(tool="runs", code="SAMPLE", detail=f"{discoveries} découverte(s) "
+                               f"terminée(s) en jeu sur {minimum} demandée(s)"))
+    row["status"] = "review" if issues else "within_model"
+    row["first_check"] = first_check(issues)
+    return row
+
+
+def review(path):
+    path = Path(path).resolve()
+    spec = read(path)
+    fields(spec, "name mode cases", "", "Revue")
+    check(named(spec["name"]) and spec["mode"] in ("example", "project"), "Nom ou mode invalide")
+    check(isinstance(spec["cases"], list) and spec["cases"], "Liste de cas vide ou invalide")
+    seen, cases = set(), []
+    for case in spec["cases"]:
+        check(isinstance(case, dict) and named(case.get("id")), "Identifiant de cas requis")
+        key = case["id"].strip().casefold()
+        check(key not in seen, f"Cas en double • {case['id']}")
+        seen.add(key)
+        try:
+            cases.append(check_case(path.parent, case, spec["mode"]))
+        except ValueError as exc:
+            raise ValueError(f"{case['id']} • {exc}") from exc
+    amount = sum(len(c["issues"]) for c in cases)
+    return dict(name=spec["name"], mode=spec["mode"], cases=cases, issues_count=amount,
+                status="review" if amount else "within_model")
+
+
+def describe(issue):
+    parts = [LABELS[issue["tool"]], issue["code"]]
+    parts.extend(str(issue[k]) for k in ("zone", "step", "action", "run") if k in issue)
+    detail = issue["detail"]
+    parts.append(", ".join(detail) if isinstance(detail, list) else detail)
+    return " • ".join(parts)
+
+
+def render(result):
+    tag = "Exemples fictifs" if result["mode"] == "example" else "Projet"
+    lines = [f"{tag} — {result['name']} — {result['issues_count']} écart(s)"]
+    for row in result["cases"]:
+        lines.append(f"\n{row['id']} — " + ", ".join(LABELS[k] for k in row["results"]))
+        if row["first_check"]:
+            lines.append("  En priorité • " + row["first_check"])
+        sizing = row["results"].get("scope")
+        if sizing and not sizing["issues"]:
+            lines.append(f"  Longueur • {sizing['minimum']['distance']:g} à "
+                         f"{sizing['maximum']['distance']:g} {sizing['unit']}")
+        for key, route in row["results"].get("plan", {}).get("routes", {}).items():
+            old = row.get("before", {}).get("routes", {}).get(key)
+            before = f"{old['active_s']:g} → " if old else ""
+            lines.append(f"  {ROUTES[key]} • {before}{route['active_s']:g} s actives")
+        lines.extend("  ! " + describe(item) for item in row["issues"])
+        lines.extend("  · " + item for item in row["notes"])
+    lines.append("\nCes contrôles portent sur les données fournies. Confirmer le résultat dans le jeu.")
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("--json", action="store_true", help="Inclure les rapports détaillés")
+    parser.add_argument("--html", type=Path, help="Créer un nouveau rapport HTML hors ligne")
+    args = parser.parse_args()
+    try:
+        result = review(args.manifest)
+        output = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) if args.json else render(result)
+        if args.html:
+            from review_html import page
+            check(args.html.suffix.lower() == ".html", "Le rapport doit porter l’extension .html")
+            content = page(result, LABELS, ROUTES, describe)
+            with args.html.open("x", encoding="utf-8") as file:
+                file.write(content)
+        print(output)
+        return int(bool(result["issues_count"]))
+    except (ValueError, OSError, ArithmeticError, RuntimeError) as exc:
+        print(f"Erreur de revue • {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    sys.exit(main())

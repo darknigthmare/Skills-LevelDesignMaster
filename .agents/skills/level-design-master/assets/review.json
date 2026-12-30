@@ -1,0 +1,23 @@
+{
+  "name": "Le port et ses variantes",
+  "mode": "example",
+  "cases": [
+    {
+      "id": "Les vannes du port",
+      "plan": "after.json",
+      "before": "before.json",
+      "max_drop_pct": 10,
+      "runs": {"file": "runs.json", "source": "synthetic", "build": "exemple-fictif-01"},
+      "traces": "traces.json",
+      "population": "population.json",
+      "grid": "grid.json",
+      "encounters": "encounters.json"
+    },
+    {"id": "À pied et en vedette", "scope": "scope.json"},
+    {"id": "Metroidvania", "plan": "metroidvania.json"},
+    {"id": "Puzzle VR", "plan": "vr.json"},
+    {"id": "Course", "racing": "racing.json"},
+    {"id": "Chantier de la colonie", "economy": "builder.json"},
+    {"id": "Duel de cartes", "choices": "choices.json"}
+  ]
+}

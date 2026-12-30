@@ -37,6 +37,8 @@ Privilégier la demande, les contraintes établies et les relevés de niveaux co
 3. Calculer par mode `distance praticable = secondes de déplacement seul × vitesse effective`. Additionner les segments. Comparer à la longueur suivie au sol ou sur les plateformes. Pour une surface imposée, travailler les transitions, interactions et changements d’état. Préserver les coordonnées du 1:1.
 4. Si les actions n’existent pas dans le jeu, les réserver au prévisionnel. Vérifier la marge si les actions prennent la moitié du temps, si la plus longue est évitée et si un débutant utilise le moyen de déplacement le plus rapide dès son acquisition. Refaire le calcul pour chaque alternative importante en la plaçant dans `main`. Ne jamais gonfler les temps ou baisser la cible pour valider un niveau trop court. Suivre le [cas chiffré du port](references/port.md) pour passer du budget à un tracé.
 
+Avant de figer les volumes, calculer une **fourchette de longueur par phase** avec le [dimensionnement](references/dimensionnement.md) et [l’exemple à pied et en vedette](assets/scope.json). Faire varier la durée des actions et la fraction coupée par les raccourcis. Si aucune longueur ne convient, revoir l’enchaînement. Vérifier les marges sur un tracé provisoire avant de produire le décor. Le nombre de mètres de parcours ne fixe ni la surface du monde ni sa qualité.
+
 ## 4. Composer le lieu ou la partie
 
 - Avant de placer un élément, définir sa fonction, sa position ou condition d’apparition, sa quantité utile et sa durée de présence. Renseigner un minimum, une cible et un plafond justifiés par zone et par phase. Distinguer quantité placée, visible, simultanément active et accessible. Consigner ce qui doit rester vide ou calme.
@@ -44,10 +46,12 @@ Privilégier la demande, les contraintes établies et les relevés de niveaux co
 - Pour les rencontres, déterminer l’intention du groupe, ses rôles, son accès à l’information, le premier danger lisible, la réponse disponible et l’issue. Dimensionner le pic simultané en simulant les survivants de la vague précédente. Contrôler bruit, lignes de tir, renforts, recouvrement des attaques et sécurité du retour. Distinguer les populations simulées au loin des acteurs au contact.
 - Pour les [parties et réseaux économiques](references/economie.md), construire un scénario complet avec les règles du projet. Examiner la première action viable, le coût de la mauvaise décision, les conditions adverses, la récupération et la fin. Tester la pire ouverture légale. Modifier une variable à la fois et vérifier les effets indirects sur les autres stratégies.
 
+Quand les actions se chevauchent, vérifier une **suite complète de réponses**. Une esquive possible isolément peut être incompatible avec la récupération de la parade précédente. Pour les choix par tours, reproduire aussi une ouverture légale qui compromet la suite. Décider si cette conséquence est annoncée, récupérable ou volontairement terminale.
+
 ## 5. Construire l’expérience complète
 
 - Organiser l’entrée, la découverte d’une règle, un choix, son approfondissement, une rupture, une combinaison exigeante et une résolution. Adapter cet ordre au jeu. Donner à chaque secteur une silhouette, une fonction et un effet sur la suite. Ménager des respirations lisibles.
-- Esquisser les connexions et les vues en plan et en hauteur. À chaque seuil, définir ce qui attire, ce qui bloque et ce que le joueur peut tenter. Montrer une destination lointaine sans exposer toutes les solutions. Distinguer le passage risqué, le détour utile et la simple répétition.
+- Dans un espace navigable, esquisser les connexions et les vues en plan et en hauteur. À chaque seuil, définir ce qui attire, ce qui bloque et ce que le joueur peut tenter. Montrer une destination lointaine sans exposer toutes les solutions. Pour les systèmes de jeu, construire à la place une partie jouable de la mise en place jusqu’à la résolution avec changements de ressources et sauvegarde si prévue.
 - Pour une demande de réalisation, modifier les scènes, données ou règles de génération réellement utilisées. Construire d’abord **tout le parcours jouable** avec volumes simples, accès, objectifs, transitions, reprises et sortie fonctionnelle. Lancer depuis l’entrée normale du jeu. Si seule une étude est demandée, fournir le tracé coté, les états, les durées et les essais prévus.
 - Si l’espace manque, ajouter une phase qui change la façon de jouer, redistribuer les actions et reconnecter les secteurs. Si une portion est vide, la raccourcir ou y installer une lecture de terrain, un choix ou une anticipation. Éviter les couloirs rallongés, la marche ralentie, les ennemis plus résistants, les vagues copiées et les portes à minuterie pour gagner des minutes.
 - Vérifier les dimensions locales avec caméra, ennemis et alliés avant de détailler matériaux, lumière, son, décors et effets. Préserver les repères et les voies de circulation. Si la production doit être découpée, conserver le plan complet et distinguer ce qui est jouable, provisoire et absent.
@@ -57,14 +61,27 @@ Privilégier la demande, les contraintes établies et les relevés de niveaux co
 
 Choisir les contrôles applicables. Pour les parcours à départ et fin, utiliser le [contrat des plans](references/audit.md) avec le [prototype](assets/before.json), la [mission remaniée](assets/after.json), le [metroidvania avec dash](assets/metroidvania.json) ou le [puzzle VR](assets/vr.json). Pour les volumes et quantités, voir le [plan du quai](assets/population.json). Pour les coûts et prérequis, examiner la [colonie](assets/builder.json) ou le [duel de cartes](assets/cards.json). Produire les données du projet à partir des sources réelles disponibles. Garder les exemples intacts. Résoudre les chemins depuis ce dossier de skill et passer les fichiers du jeu par chemin absolu.
 
+Avec Python 3.9+, lancer `python scripts/OUTIL.py FICHIER.json --json` depuis ce dossier. Conserver les modules voisins à la même révision. Si Python manque, appliquer le contrôle pertinent à la main en précisant ses limites.
+
+| Question | Outil et entrées | Preuve recherchée |
+| --- | --- | --- |
+| Quelle longueur prévoir ? | `scope` | Fourchette par phase aux vitesses du jeu |
+| Le niveau est-il comprimé ou artificiellement long ? | `audit` | Sortie rapide, branche bloquée, objectifs groupés, trajets répétés sans nouveau jalon |
+| La voie reste-t-elle praticable ? | [`grid`](references/grille.md) · [pompes](assets/grid.json) | Comparer le gabarit réel à un petit gabarit et essayer sans mobilier en cas de blocage |
+| Les quantités et implantations sont-elles justifiées ? | `population` | Emprises 2D ou 3D, supports, accès, pics actifs et replis |
+| Peut-on répondre aux attaques ? | [`encounters`](references/rencontres.md) · [quai](assets/encounters.json) | Vérifier signal, énergie et récupération sur toute la séquence |
+| Le circuit est-il lisible à pleine vitesse ? | [`racing`](references/course.md) · [anneau](assets/racing.json) | Chrono, freinage, annonce et largeur de dépassement |
+| Peut-on progresser après un autre achat ou une riposte ? | `economy` puis [`choices`](references/choix.md) · [parade](assets/choices.json) | Comparer partie de référence, impasses et réponses adverses |
+| Que s’est-il réellement passé ? | [`playtests PLAN.json PARTIES.json`](references/playtest.md) · [parties](assets/runs.json) | Découverte, trajet direct et détours séparés par source, y compris les abandons |
+| Le plan correspond-il au moteur ? | [`traces PLAN.json TRACES.json`](references/traces.md) · [reprise](assets/traces.json) | Repérer raccourcis inconnus, jalons oubliés, temps annulé ou état mal restauré |
+
+Pour une refonte, plusieurs contrôles ou plusieurs graines, suivre la [revue de projet](references/revue.md). Partir du [manifeste](assets/review.json) et ne garder que les cas pertinents. Consigner les mesures initiales, fixer les cibles puis relancer après correction. Comparer les temps du même parcours, du même mode et de la même difficulté. Pour un jeu sans fin unique, mesurer des séquences représentatives.
+
 ```sh
-python scripts/audit.py PLAN.json --json
-python scripts/playtests.py PLAN.json PARTIES.json --json
-python scripts/population.py PLACEMENTS.json --json
-python scripts/economy.py SCENARIO.json --json
+python scripts/review.py REVUE.json --json --html rapport.html
 ```
 
-Utiliser Python 3.9+ ou refaire les calculs à la main. Exécuter la seconde commande seulement avec des relevés. Consulter le [protocole de test](references/playtest.md) et le [format d’exemple fictif](assets/runs.json). Pour les jeux sans fin unique, mesurer des parcours représentatifs et tester séparément les règles du mode.
+Le code 0 s’applique aux contrôles demandés, 1 aux points à examiner et 2 aux entrées invalides ou limites techniques. Si une recherche s’interrompt, garder son résultat incertain. Reproduire le premier écart en jeu. Garder les parties synthétiques séparées des captures de la version jouable.
 
 Corriger en priorité les impossibilités de finir, raccourcis involontaires et reprises cassées. Traiter ensuite compression, rythme, orientation, difficulté, accessibilité et performances. Refaire le même parcours et un trajet voisin après chaque correction significative. Ne jamais déduire une qualité commerciale d’un calcul de distance ou d’un code de sortie.
 

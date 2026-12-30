@@ -17,6 +17,31 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 L’[audit de population](.agents/skills/level-design-master/references/population.md) contrôle les fourchettes de quantités, emprises, voisinages, conflits, itinéraires et pics d’ennemis déclarés. Le [test économique](.agents/skills/level-design-master/references/economie.md) rejoue les choix d’une partie de cartes ou d’un chantier. Les quantités dépendent des usages, des contraintes et des tests du projet.
 
+## Préparer puis vérifier une mission
+
+1. **Avant de tracer**, [dimensionner le parcours](.agents/skills/level-design-master/references/dimensionnement.md) par phases. Dans l’exemple du delta, une mission de 20 à 25 minutes avec une coupe en vedette et une écluse de 120 m conduit à prévoir de 3 684 à 4 476 m cumulés. Ces bornes dépendent des vitesses et du contenu de cette mission.
+2. **Pendant la construction**, comparer la route rapide et le parcours prévu. L’audit signale les tronçons répétés sans nouvelle progression et retire leur contribution pour tester les durées et distances minimales. [La grille](.agents/skills/level-design-master/references/grille.md) localise les contournements et vérifie les passages avec le gabarit et le mobilier.
+3. **Pendant les essais**, confronter le plan aux [événements du jeu](.agents/skills/level-design-master/references/traces.md). Repérer la liaison inconnue, la reprise qui oublie un objectif ou le temps perdu après un échec.
+4. **Après correction**, relancer la [revue de projet](.agents/skills/level-design-master/references/revue.md) avec les mêmes cibles. Elle rassemble les écarts, propose un premier test et produit un rapport HTML autonome ou un résultat JSON pour les tests automatisés.
+
+| Si le problème concerne… | Contrôle à lancer |
+| --- | --- |
+| Des ennemis qui attaquent ensemble | [Rencontres](.agents/skills/level-design-master/references/rencontres.md) pour croiser accès aux réponses, énergie, survivants, temps de réaction et récupération |
+| Une piste trop courte ou un virage illisible | [Course](.agents/skills/level-design-master/references/course.md) pour simuler un tour lancé, vérifier le freinage et localiser les fenêtres de dépassement |
+| Une partie de cartes ou un chantier qui se bloque | [Choix](.agents/skills/level-design-master/references/choix.md) pour explorer les suites possibles, rejouer l’impasse et distinguer victoire possible et stratégie garantie |
+
+### Générer le rapport de démonstration
+
+Depuis la racine du dépôt, avec Python 3.9 ou plus récent, lancer les commandes ci-dessous. Le premier fichier contient sept cas fictifs. Le second reproduit volontairement un port condensé et un chantier sans recours. La dernière commande doit donc renvoyer le code 1.
+
+```sh
+cd .agents/skills/level-design-master
+python scripts/review.py assets/review.json --html revue-demo.html
+python scripts/review.py assets/review-failure.json --json
+```
+
+Pour son jeu, copier le [manifeste](.agents/skills/level-design-master/assets/review.json) dans le projet, choisir `project`, garder les contrôles utiles et remplacer les données fictives par les exports correspondants. On peut définir une baisse de durée tolérée et un nombre minimal d’essais de découverte. Le rapport sépare les modèles, les tentatives synthétiques et les parties déclarées en jeu.
+
 ## Mettre à jour tous les projets liés
 
 Modifier le [dossier canonique](.agents/skills/level-design-master/) puis publier la révision sur `main` après validation. Chaque jeu lié contient seulement [ce point d’entrée](distribution/level-design-master/SKILL.md) dans chacun des deux dossiers d’agents. La prochaine tâche qui active le skill demande à l’agent de résoudre `main` et de lire le guide et ses ressources à la même révision. Demander le SHA lu pour vérifier quelle version il utilise.
@@ -43,6 +68,8 @@ Par défaut, l’installateur pose les deux renvois. Ajouter `--agent codex` ou 
 L’activation implicite dépend de la configuration de l’agent. Un éventuel skill `level-design` déjà présent dans le jeu est conservé.
 
 ## Demandes prêtes à utiliser
+
+> $level-design-master Avant de produire le décor, dimensionne ma mission selon les vitesses du jeu, le budget d’actions et les raccourcis. Construis toutes ses étapes, teste la traversée rapide et montre les passages répétés sans changement. Compare la version précédente et la nouvelle dans une revue HTML avec les hypothèses restant à chronométrer.
 
 > $level-design-master Évalue les accessoires, les PNJ, les couverts, les ressources et les ennemis secteur par secteur. Justifie les quantités, simule la deuxième vague si la première survit, adapte les placements au lieu et rejoue les accès et les replis.
 
@@ -90,6 +117,13 @@ python scripts/population.py assets/population.json
 python scripts/economy.py assets/builder.json
 python scripts/economy.py assets/cards.json
 python scripts/playtests.py assets/after.json assets/runs.json
+python scripts/scope.py assets/scope.json
+python scripts/grid.py assets/grid.json
+python scripts/encounters.py assets/encounters.json
+python scripts/racing.py assets/racing.json
+python scripts/choices.py assets/choices.json
+python scripts/traces.py assets/after.json assets/traces.json
+python scripts/review.py assets/review.json --json
 ```
 
 Pour observer un échec attendu, lancer `python scripts/audit.py assets/before.json`. Le code de sortie est 1. Ajouter `--json` aux commandes d’analyse pour obtenir le détail par segment ou par profil.

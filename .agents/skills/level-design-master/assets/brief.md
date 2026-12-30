@@ -56,4 +56,15 @@ Relever aussi les acteurs encore présents lors du changement de phase. Pour les
 | Blocages, raccourcis, mort et reprise | | | | | |
 | Lisibilité, accessibilité et performance | | | | | |
 
-Lister les fichiers modifiés et distinguer le jouable, les volumes provisoires et les séquences encore à produire.
+## Reproduction du défaut
+
+| Donnée | Valeur |
+| --- | --- |
+| Version, source de l’export, mode, difficulté et graine | |
+| Identifiant anonyme de la tentative, trajet ou suite d’actions | |
+| Premier état divergent, instant et manière de l’atteindre | |
+| Dernier checkpoint, jalons et ressources après reprise | |
+| Action corrective, résultat du même essai et du cas voisin | |
+| Contrôles sans données, hypothèses restantes et test suivant | |
+
+Comparer les versions à cibles identiques. Pour un parcours, préciser la marge aux deux vitesses, la longueur par mode, le temps annulé après reprise et les répétitions à progression inchangée. Pour un jeu à choix, donner une suite gagnante et un témoin de l’erreur étudiée. Lister les fichiers modifiés et distinguer le jouable, les volumes provisoires et les séquences encore à produire.

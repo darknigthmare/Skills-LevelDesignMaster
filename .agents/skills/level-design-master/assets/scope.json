@@ -1,0 +1,23 @@
+{
+  "name": "Le delta • mission à pied et en vedette",
+  "unit": "m",
+  "distribution": "time",
+  "targets": {"main_min_s": 1200, "main_max_s": 1500, "rush_min_s": 540},
+  "phases": [
+    {
+      "name": "À pied • isoler les pompes",
+      "speed": 3, "rush_speed": 6, "weight": 3,
+      "play_s": 300, "low_play_s": 240, "rush_play_s": 110
+    },
+    {
+      "name": "Vedette • franchir les barrages",
+      "speed": 12, "rush_speed": 18, "weight": 2, "rush_fraction": 0.75,
+      "play_s": 330, "low_play_s": 270, "rush_play_s": 90
+    },
+    {
+      "name": "Écluse existante • rétablir le courant",
+      "speed": 2, "rush_speed": 4, "distance": 120,
+      "play_s": 150, "low_play_s": 120, "rush_play_s": 40
+    }
+  ]
+}

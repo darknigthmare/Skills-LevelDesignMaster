@@ -1,0 +1,15 @@
+{
+  "name": "Poste des pompes — contrôle de la circulation",
+  "body": [1, 1],
+  "rows": [
+    "#############",
+    "#S....A...BE#",
+    "#.##X.#.##.##",
+    "#a....#..b..#",
+    "#############"
+  ],
+  "doors": {"A": ["a"], "B": ["b"]},
+  "objectives": ["a", "b"],
+  "exit_needs": ["a", "b"],
+  "min_steps": 18
+}

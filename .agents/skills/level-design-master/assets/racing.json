@@ -1,0 +1,22 @@
+{
+  "name": "Anneau des écluses • exemple fictif",
+  "loop": true,
+  "accel": 8,
+  "brake": 12,
+  "lateral_accel": 10,
+  "reaction_s": 0.6,
+  "vehicle_width": 2,
+  "clearance": 0.5,
+  "min_pass_s": 5,
+  "min_lap_s": 36,
+  "max_lap_s": 50,
+  "sectors": [
+    {"id": "épingle", "length": 108, "speed_cap": 60, "width": 4, "radius": 40, "sight": 195},
+    {"id": "digue", "length": 350, "speed_cap": 60, "width": 6, "overtake": true, "sight": 0},
+    {"id": "courbe humide", "length": 180, "speed_cap": 60, "width": 5, "radius": 125, "grip": 0.72, "sight": 175},
+    {"id": "chicane", "length": 64, "speed_cap": 60, "width": 4, "radius": 22.5, "sight": 62},
+    {"id": "quais", "length": 260, "speed_cap": 48, "width": 6, "overtake": true, "sight": 0},
+    {"id": "canal", "length": 300, "speed_cap": 60, "width": 8, "accel": 12, "overtake": true, "sight": 0},
+    {"id": "pont", "length": 62, "speed_cap": 60, "width": 4, "sight": 0}
+  ]
+}
