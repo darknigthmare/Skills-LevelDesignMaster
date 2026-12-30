@@ -1,0 +1,84 @@
+{
+  "name": "Loge d’entretien du téléphérique",
+  "grid": [
+    "###############",
+    "#......=......#",
+    "#......=......#",
+    "#......=......#",
+    "#......=......#",
+    "D=============D",
+    "#......=......#",
+    "#......=......#",
+    "#......=......#",
+    "#......=......#",
+    "#######D#######"
+  ],
+  "min_gap": 4,
+  "seed": 17,
+  "recipes": {
+    "entretien": {
+      "quota": [1, 1, 2],
+      "wall": true,
+      "use_x": 1,
+      "props": {
+        "base": {
+          "kind": "établi",
+          "at": [0, 0],
+          "size": [3, 1]
+        },
+        "étau": {
+          "kind": "étau",
+          "at": [0, 0],
+          "size": [1, 1],
+          "on": "base",
+          "yaw_deg": 270
+        },
+        "outil": {
+          "kind": "clé plate",
+          "at": [1, 0],
+          "size": [1, 1],
+          "on": "base"
+        },
+        "caisse": {
+          "kind": "bac de pièces",
+          "at": [3, 0],
+          "size": [1, 1]
+        }
+      }
+    },
+    "rangement": {
+      "quota": [1, 2, 3],
+      "wall": true,
+      "props": {
+        "base": {
+          "kind": "rayonnage",
+          "at": [0, 0],
+          "size": [2, 1]
+        },
+        "boîte": {
+          "kind": "boîte de fusibles",
+          "at": [1, 0],
+          "size": [1, 1],
+          "on": "base"
+        }
+      }
+    },
+    "contrôle": {
+      "quota": [1, 1, 1],
+      "wall": true,
+      "props": {
+        "base": {
+          "kind": "pupitre",
+          "at": [0, 0],
+          "size": [2, 1]
+        },
+        "radio": {
+          "kind": "radio",
+          "at": [0, 0],
+          "size": [1, 1],
+          "on": "base"
+        }
+      }
+    }
+  }
+}

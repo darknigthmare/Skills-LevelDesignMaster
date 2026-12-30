@@ -1,0 +1,568 @@
+{
+  "name": "Écluse 07 • La dernière marée",
+  "size": [
+    17,
+    13
+  ],
+  "cell_m": 1.25,
+  "seed": 45,
+  "targets": {
+    "step_ms": 500,
+    "rush_step_ms": 300,
+    "min_ms": 96000,
+    "rush_min_ms": 55000,
+    "min_steps": 165,
+    "max_repeat_pct": 18,
+    "stealth": true
+  },
+  "start": "digue",
+  "exit": "bac",
+  "rooms": {
+    "digue": {
+      "pos": [
+        0,
+        2
+      ],
+      "label": "Digue",
+      "purpose": "Rejoins la cabine au nord. Elle indique le secteur à remettre sous tension.",
+      "shape": "cut",
+      "style": "magasin"
+    },
+    "cabine": {
+      "pos": [
+        0,
+        1
+      ],
+      "label": "Cabine",
+      "purpose": "Passe la porte est pour gagner le triage, puis monte à l’atelier.",
+      "shape": "bays",
+      "style": "cabine"
+    },
+    "tri": {
+      "pos": [
+        1,
+        1
+      ],
+      "label": "Triage",
+      "purpose": "La passerelle est surveillée. Le quai au sud permet de contourner les guetteurs.",
+      "shape": "pillars",
+      "style": "magasin"
+    },
+    "atelier": {
+      "pos": [
+        1,
+        0
+      ],
+      "label": "Atelier",
+      "purpose": "Remets le courant au tableau ouest pour ouvrir les deux itinéraires du triage.",
+      "shape": "hall",
+      "style": "machines"
+    },
+    "estacade": {
+      "pos": [
+        2,
+        1
+      ],
+      "label": "Estacade",
+      "purpose": "Évite les guetteurs ou traverse rapidement. La sortie est au nord.",
+      "shape": "cut",
+      "style": "magasin",
+      "watch": {
+        "from": "tri",
+        "to": "cales",
+        "squad": "port"
+      }
+    },
+    "quai": {
+      "pos": [
+        1,
+        2
+      ],
+      "label": "Quai",
+      "purpose": "Longe les quais pour éviter la traversée directe de l’estacade.",
+      "shape": "bays",
+      "style": "magasin"
+    },
+    "bureau": {
+      "pos": [
+        2,
+        2
+      ],
+      "label": "Bureau de quai",
+      "purpose": "Prends le passage ouest au retour ou rejoins le nord de l’estacade.",
+      "shape": "cross",
+      "style": "bureau"
+    },
+    "cales": {
+      "pos": [
+        2,
+        0
+      ],
+      "label": "Cales",
+      "purpose": "Suis les engrenages vers la salle du treuil à l’est.",
+      "shape": "pillars",
+      "style": "machines"
+    },
+    "grue": {
+      "pos": [
+        3,
+        0
+      ],
+      "label": "Grue",
+      "purpose": "Active le treuil près de la paroi nord-est pour débloquer la tour.",
+      "shape": "cut",
+      "style": "cabine"
+    },
+    "tour": {
+      "pos": [
+        4,
+        0
+      ],
+      "label": "Tour de contrôle",
+      "purpose": "La galerie sud donne sur le poste des vannes.",
+      "shape": "bays",
+      "style": "bureau"
+    },
+    "galerie": {
+      "pos": [
+        4,
+        1
+      ],
+      "label": "Galerie",
+      "purpose": "Passe les sentinelles et bifurque à l’ouest.",
+      "shape": "hall",
+      "style": "magasin",
+      "watch": {
+        "from": "tour",
+        "to": "vannes",
+        "squad": "port"
+      }
+    },
+    "vannes": {
+      "pos": [
+        3,
+        1
+      ],
+      "label": "Vannes",
+      "purpose": "Commande la vanne nord avant de descendre au sas.",
+      "shape": "cross",
+      "style": "machines"
+    },
+    "sas": {
+      "pos": [
+        3,
+        2
+      ],
+      "label": "Sas",
+      "purpose": "Gagne le bac par la porte est.",
+      "shape": "pillars",
+      "style": "cabine",
+      "watch": {
+        "from": "vannes",
+        "to": "bac",
+        "squad": "port"
+      }
+    },
+    "bac": {
+      "pos": [
+        4,
+        2
+      ],
+      "label": "Bac",
+      "purpose": "Rejoins le centre de la salle pour quitter le port.",
+      "shape": "cut",
+      "style": "magasin"
+    }
+  },
+  "links": [
+    {
+      "a": "digue",
+      "b": "cabine"
+    },
+    {
+      "a": "cabine",
+      "b": "tri"
+    },
+    {
+      "a": "tri",
+      "b": "atelier"
+    },
+    {
+      "a": "tri",
+      "b": "estacade",
+      "needs": [
+        "Courant"
+      ],
+      "alternative": true
+    },
+    {
+      "a": "tri",
+      "b": "quai",
+      "needs": [
+        "Courant"
+      ]
+    },
+    {
+      "a": "quai",
+      "b": "bureau"
+    },
+    {
+      "a": "bureau",
+      "b": "estacade"
+    },
+    {
+      "a": "estacade",
+      "b": "cales"
+    },
+    {
+      "a": "cales",
+      "b": "grue"
+    },
+    {
+      "a": "grue",
+      "b": "tour",
+      "needs": [
+        "Treuil"
+      ]
+    },
+    {
+      "a": "tour",
+      "b": "galerie"
+    },
+    {
+      "a": "galerie",
+      "b": "vannes"
+    },
+    {
+      "a": "vannes",
+      "b": "sas",
+      "needs": [
+        "Vanne"
+      ]
+    },
+    {
+      "a": "sas",
+      "b": "bac"
+    }
+  ],
+  "goals": {
+    "Courant": {
+      "room": "atelier",
+      "at": [
+        2,
+        6
+      ],
+      "use_ms": 3800
+    },
+    "Treuil": {
+      "room": "grue",
+      "at": [
+        13,
+        3
+      ],
+      "use_ms": 5000
+    },
+    "Vanne": {
+      "room": "vannes",
+      "at": [
+        8,
+        2
+      ],
+      "use_ms": 4200
+    }
+  },
+  "required": [
+    "Courant",
+    "Treuil",
+    "Vanne"
+  ],
+  "styles": {
+    "machines": {
+      "recipes": {
+        "entretien": {
+          "quota": [
+            1,
+            1,
+            2
+          ],
+          "wall": true,
+          "use_x": 1,
+          "props": {
+            "base": {
+              "kind": "établi",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                3,
+                1
+              ]
+            },
+            "étau": {
+              "kind": "étau",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "on": "base",
+              "yaw_deg": 270
+            },
+            "outil": {
+              "kind": "clé plate",
+              "at": [
+                1,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "on": "base"
+            },
+            "caisse": {
+              "kind": "bac de pièces",
+              "at": [
+                3,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        "rangement": {
+          "quota": [
+            1,
+            2,
+            3
+          ],
+          "wall": true,
+          "props": {
+            "base": {
+              "kind": "rayonnage",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                2,
+                1
+              ]
+            },
+            "boîte": {
+              "kind": "boîte de fusibles",
+              "at": [
+                1,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "on": "base"
+            }
+          }
+        }
+      },
+      "min_gap": 4
+    },
+    "cabine": {
+      "recipes": {
+        "contrôle": {
+          "quota": [
+            1,
+            1,
+            1
+          ],
+          "wall": true,
+          "props": {
+            "base": {
+              "kind": "pupitre",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                2,
+                1
+              ]
+            },
+            "radio": {
+              "kind": "radio",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "on": "base"
+            }
+          }
+        }
+      },
+      "min_gap": 4
+    },
+    "magasin": {
+      "recipes": {
+        "rangement": {
+          "quota": [
+            1,
+            2,
+            3
+          ],
+          "wall": true,
+          "props": {
+            "base": {
+              "kind": "rayonnage",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                2,
+                1
+              ]
+            },
+            "boîte": {
+              "kind": "boîte de fusibles",
+              "at": [
+                1,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "on": "base"
+            }
+          }
+        }
+      },
+      "min_gap": 4
+    },
+    "bureau": {
+      "recipes": {
+        "rangement": {
+          "quota": [
+            1,
+            2,
+            3
+          ],
+          "wall": true,
+          "props": {
+            "base": {
+              "kind": "rayonnage",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                2,
+                1
+              ]
+            },
+            "boîte": {
+              "kind": "boîte de fusibles",
+              "at": [
+                1,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "on": "base"
+            }
+          }
+        },
+        "contrôle": {
+          "quota": [
+            1,
+            1,
+            1
+          ],
+          "wall": true,
+          "props": {
+            "base": {
+              "kind": "pupitre",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                2,
+                1
+              ]
+            },
+            "radio": {
+              "kind": "radio",
+              "at": [
+                0,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "on": "base"
+            }
+          }
+        }
+      },
+      "min_gap": 4
+    }
+  },
+  "squads": {
+    "port": {
+      "budget": 5,
+      "max_pressure": 3,
+      "safe_steps": 3,
+      "min_spacing": 3,
+      "min_first_gap": 3,
+      "min_exposed": 5,
+      "roles": {
+        "guetteur": {
+          "count": [
+            1,
+            1,
+            2
+          ],
+          "cost": 2,
+          "weight": 1,
+          "range": 4,
+          "fov_deg": 65,
+          "first_pct": [
+            20,
+            45
+          ],
+          "hold_steps": 2
+        },
+        "garde": {
+          "count": [
+            1,
+            1,
+            1
+          ],
+          "cost": 3,
+          "weight": 2,
+          "range": 4,
+          "fov_deg": 65,
+          "first_pct": [
+            55,
+            78
+          ],
+          "hold_steps": 2
+        }
+      }
+    }
+  }
+}

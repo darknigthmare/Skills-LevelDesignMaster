@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Maquette jouable</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1923;color:#edf6f5;font:15px/1.5 system-ui,sans-serif;--lime:#a7f9cc;--gold:#ffd37d;--edge:#2a4553}
+main{max-width:1420px;margin:auto;padding:3vw}header,.line,.controls,.legend,.score{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,3.3vw,3rem);letter-spacing:-.045em;line-height:1.16;margin:8px 0 15px}h2{font-size:1.35rem;letter-spacing:-.02em}
+small,.over,.chip,.legend{font:650 12px/1.45 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.over{color:var(--lime)}.chip{display:inline-block;border:1px solid #447068;color:#a3f7da;border-radius:20px;padding:7px 12px}
+p,.legend,small{color:#aac4cb}p{font-size:.91rem}button,select{font:600 14px system-ui,sans-serif;cursor:pointer;border-radius:8px;border:1px solid #3b5969;color:#edf6f5;background:#1c3645;padding:10px 13px}
+button:hover,select:hover{background:#2c4a59}button:disabled{opacity:.45;cursor:default}button.active,#use{background:var(--lime);color:#0b2a2d;border-color:var(--lime)}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,25%);gap:16px;margin-top:12px}
+.board,aside,details{border:1px solid var(--edge);border-radius:15px;background:#112632;overflow:hidden}
+.controls{justify-content:flex-start;padding:14px;gap:8px}select{flex:1;min-width:115px}canvas{background:#0b1d28;display:block;width:100%;touch-action:manipulation;cursor:crosshair;outline-offset:-4px!important}
+.legend{padding:12px 16px;justify-content:flex-start;gap:8px 19px;font-size:11px;letter-spacing:.035em}.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
+aside{padding:20px;display:flex;flex-direction:column;gap:12px}aside h2{margin-top:4px}aside p{margin-top:6px}
+#tasks{display:grid;gap:6px}#tasks button{display:flex;text-align:left;align-items:center;gap:10px;padding:8px 10px;background:#182f3e;overflow-wrap:anywhere}
+#tasks b{border-radius:50%;display:grid;place-items:center;flex-shrink:0;width:22px;height:22px;background:var(--gold);color:#182f3e}#tasks .got b{background:var(--lime)}
+#tasks .got{color:var(--lime);border-color:#427660}.score{border-block:1px solid var(--edge);padding:12px 0;gap:4px}
+.score strong{display:block;font-size:1.28rem;font-weight:650;font-variant-numeric:tabular-nums}.score small{font-size:10px}.score>div:last-child strong{color:#ffa397}
+#info{min-height:2.8em;color:#ecf4ee}#use{flex-grow:1}.pad{display:grid;grid-template-columns:repeat(3,42px);gap:3px;justify-content:center}.pad button{font-size:20px;padding:4px}
+.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}.pad{margin:0 auto}
+#choice{padding:12px 16px;background:#19303c;color:#c1d9df;border-block:1px solid var(--edge)}
+details{margin-top:15px;padding:15px 20px}summary{cursor:pointer;font-weight:650}details p{margin:10px 0}
+footer{padding:15px 3px;color:#95acb4;font-size:.84rem}h1,h2,p,summary,button{overflow-wrap:anywhere}
+@media(max-width:920px){.columns{grid-template-columns:1fr}header .chip{font-size:10px}aside{padding:15px}.legend{font-size:10px}.controls{padding:10px}button,select{font-size:13px;padding:9px}.pad button{height:38px}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}aside>div:first-child,.score,#info{grid-column:1/-1}.line{justify-content:center}#tasks{grid-row:3/5}.pad{grid-column:2}#info{grid-row:5;min-height:1.6em}.score{justify-content:space-around}#tasks button{font-size:12px}.score strong{font-size:1.18rem}}
+</style></head>
+<body><main>
+<header><div><div class="over">Level Design Master &nbsp; / &nbsp; Maquette jouable</div><h1 id="title"></h1></div><div class="chip" id="stats"></div></header>
+<div class="columns"><div class="board">
+<div class="controls">
+<select id="routes" aria-label="Itinéraire affiché"></select>
+<button id="play">Rejouer le trajet</button><button id="sight" aria-pressed="true" class="active">Visibilité</button><button id="zoom" aria-pressed="false">Zoom</button>
+</div>
+<p id="choice"></p>
+<canvas tabindex="0" aria-label="Plan jouable. Flèches pour se déplacer, E pour agir." id="map"></canvas>
+<div class="legend"><span><i style="background:#acffcb"></i>Joueur</span><span><i style="background:#ffd37d"></i>Objectif</span><span><i style="background:#d48f61"></i>Mobilier</span><span><i style="background:#ff7970"></i>Garde</span><span><i style="background:#47dcdd"></i>Trajet</span><span><i style="background:white"></i>Sortie</span></div>
+</div><aside>
+<div><small>Position actuelle</small><h2 id="room"></h2><p id="hint"></p></div>
+<div class="score"><div><small>Pas</small><strong id="steps"></strong></div><div><small>Modèle</small><strong id="time"></strong></div><div><small>Pas exposés</small><strong id="seen"></strong></div></div>
+<div id="tasks"></div>
+<div class="line"><button id="use">Activer</button><button id="restart">Repartir</button></div>
+<div class="pad" aria-label="Déplacement"><button aria-label="Haut">↑</button><button aria-label="Gauche">←</button><button aria-label="Bas">↓</button><button aria-label="Droite">→</button></div>
+<p id="info" role="status"></p>
+</aside></div>
+<details><summary>Comment jouer et lire les résultats</summary>
+<p>Choisis une case sur la carte, une commande numérotée ou utilise les flèches, ZQSD ou WASD. Sur un objectif, active-le avec E ou le bouton Activer. Les portes jaunes exigent certaines commandes. Le drapeau blanc marque la sortie. Les zones rouges indiquent les postes fixes et leurs lignes de vue.</p>
+<p>Le tracé sert de guide. Pour suivre un trajet automatiquement, lance la relecture accélérée. Tu peux l’interrompre et reprendre la main. Sélectionne « Sans guide » pour tester l’orientation. La visibilité et le zoom ne changent pas les règles.</p>
+<p>Le compteur additionne les durées de déplacement et d’action définies dans le plan. La relecture utilise le profil normal. Le profil rapide réduit les actions de moitié. Chaque arrivée sur une case observée compte une seule fois, même sous plusieurs regards. Les gardes restent franchissables et signalent une exposition, sans combat simulé.</p>
+<p id="assumptions"></p></details>
+<footer>Modèle sur grille • Confirmer en jeu la liberté de mouvement, la durée de découverte et le comportement des ennemis.</footer>
+</main>
+<script id="data" type="application/json">__LAYOUT_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), text=(id,value)=>$(id).textContent=value
+const r=JSON.parse($('data').textContent), canvas=$('map'), ctx=canvas.getContext('2d')
+const H=r.grid.length,W=r.grid[0].length,[rw,rh]=r.size, sections=Object.values(r.sections)
+const eq=(a,b)=>a[0]===b[0] && a[1]===b[1], number=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:3})
+const goals=Object.entries(r.keys), danger=new Set(r.enemies.flatMap(e=>[e.at,...e.visible]).map(String))
+const choices=[['Trajet court',r.fastest]]
+if(r.enemies.length && r.stealth) choices.push(['À couvert',r.stealth])
+for (const a of r.alternatives) if(a.route) choices.push(['Sans '+a.link.join(' ↔ '),a.route])
+choices.push(['Sans guide',null])
+choices.forEach(([label],i)=>$('routes').add(new Option(label,i)))
+const guide=()=>choices[$('routes').selectedIndex][1]
+let pos,visited,got,seen,ms,done,task,auto,held=false,watch=true,zoom=false,tick=0,view
+const here=()=>sections.find(s=>eq(s.pos,[Math.floor(pos[0]/rw),Math.floor(pos[1]/rh)]))
+const available=()=>goals.find(([id,key])=>eq(key.at,pos)&&!got.has(id))
+const lockAt=p=>r.locks.find(l=>eq(l.at,p)&&l.needs.some(k=>!got.has(k)))
+const open=p=>'.=D'.includes(r.grid[p[1]]?.[p[0]]||'!')&&!lockAt(p)
+function stop(){
+  clearInterval(tick); task=null; auto=false; held=false
+  text('play','Rejouer le trajet')
+}
+function reset(){
+  stop(); pos=r.start; visited=[pos]; got=new Set(); ms=seen=0; done=false
+  refresh('Choisis une case ou un objectif pour avancer.')
+}
+function refresh(note){
+  const room=here()
+  text('room',done?'Sortie atteinte':room.label);text('hint',room.purpose)
+  text('time',number(ms/1000)+' s');text('seen',seen);text('steps',visited.length-1)
+  $('use').disabled=done||!available()
+  Array.from($('tasks').children).forEach((b,i)=>{
+    const checked=got.has(goals[i][0])
+    b.classList.toggle('got',checked); b.firstChild.textContent=checked?'✓':i+1
+    b.disabled=done||checked
+  })
+  text('info',done?'Parcours terminé • '+number((visited.length-1)*r.cell_m)+' m':available()?'Active la commande '+available()[0]+'.':note||'')
+  draw()
+}
+function use(){
+  const v=available()
+  if(done||!v) return
+  got.add(v[0]); ms+=v[1].use_ms
+  refresh(v[0]+' activé.')
+}
+function move(p){
+  if(done) return false
+  if(!open(p)||Math.abs(pos[0]-p[0])+Math.abs(pos[1]-p[1])!==1){
+    const l=lockAt(p);stop()
+    refresh(l?'Accès fermé • '+l.needs.filter(k=>!got.has(k)).join(', '):'Passage occupé.')
+    return false
+  }
+  pos=p; visited.push(p); ms+=r.targets.step_ms
+  const exposed=danger.has(String(p))
+  if(exposed) seen++
+  if(eq(pos,r.exit)){done=true;stop()}
+  refresh(exposed?'Position exposée.':'')
+  return true
+}
+function follow(route, replay){
+  stop(); if(done) return
+  task=route.path;auto=replay
+  const actions=new Map((route.actions||[]).map(a=>[a.step,a.id]))
+  let index=0
+  function step(){
+    if(!task||held)return
+    if(actions.has(index) && available()?.[0]===actions.get(index)) use()
+    if(index+1>=task.length){stop();return}
+    move(task[++index])
+  }
+  text('play','Pause');tick=setInterval(step,replay?38:55)
+}
+function walk(p){
+  stop(); if(done)return
+  const todo=[pos], parent=new Map([[String(pos),null]])
+  for(let i=0;i<todo.length;i++){
+    const step=todo[i], [x,y]=step
+    if(eq(p,step)){
+      const path=[]
+      for(let ptr=p;ptr;ptr=parent.get(String(ptr)))path.push(ptr)
+      follow({path:path.reverse()},false);return
+    }
+    if(eq(step,r.exit))continue
+    for(const q of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){
+      if(open(q)&&!parent.has(String(q))){parent.set(String(q),step);todo.push(q)}
+    }
+  }
+  const lock=lockAt(p), object=r.props.find(item=>item.cells.some(c=>eq(c,p)))
+  refresh(lock?'Accès fermé • '+lock.needs.join(', '):object?'Mobilier • '+object.kind:'Destination inaccessible. Vérifie les portes et le mobilier.')
+}
+function draw(){
+  const room=here(), space=zoom?2:0
+  const x0=zoom?room.pos[0]*rw-space:0, y0=zoom?room.pos[1]*rh-space:0
+  const w=zoom?rw+2*space:W,h=zoom?rh+2*space:H
+  view=[x0,y0,w,h]
+  const scale=Math.min(60,2300/Math.max(w,h))
+  const cw=Math.round(w*scale),ch=Math.round(h*scale)
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+  ctx.setTransform(cw/w,0,0,ch/h,-x0*cw/w,-y0*ch/h)
+  const rect=(x,y,a,b,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,a,b)}
+  const dot=(p,radius,color)=>{ctx.beginPath();ctx.arc(p[0]+.5,p[1]+.5,radius,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
+  const line=(path,color,weight)=>{
+    ctx.beginPath();ctx.lineCap='round';ctx.lineJoin='round'
+    path.forEach(([x,y],i)=>i?ctx.lineTo(x+.5,y+.5):ctx.moveTo(x+.5,y+.5))
+    ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.stroke()
+  }
+  rect(x0,y0,w,h,'#091923')
+  for(const s of sections){
+    const [x,y]=s.pos, a=x*rw,b=y*rh
+    rect(a+.04,b+.04,rw-.08,rh-.08,s===room?'#43737a':'#304c5d')
+  }
+  for(let y=Math.max(0,y0);y<Math.min(H,y0+h);y++){
+    for(let x=Math.max(0,x0);x<Math.min(W,x0+w);x++){
+      const c=r.grid[y][x]
+      if(c==='#')continue
+      const isDoor=c==='D'
+      rect(x,y,1,1,'#102430')
+      rect(x+.02,y+.02,.96,.96,isDoor?'#427880':'#173341')
+      if(c==='F'){rect(x+.04,y+.12,.92,.89,'#5e4636');rect(x+.05,y+.03,.9,.77,'#c48c61')}
+      if(watch&&danger.has(x+','+y))rect(x+.03,y+.03,.94,.94,'#913f45')
+    }
+  }
+  for(const p of r.props)if(p.on)dot(p.at,.24,'#ffedca')
+  if(guide()){
+    line(guide().path,'#0b2229',.54);line(guide().path,'#46d2d4',.21)
+  }
+  line(visited,'#a7f9cc',.29)
+  for(const lock of r.locks)if(lockAt(lock.at)){
+    const [x,y]=lock.at
+    dot(lock.at,.64,'#352d20');rect(x-.03,y+.19,1.06,.85,'#ffd06f')
+    ctx.beginPath();ctx.arc(x+.5,y+.26,.29,Math.PI,2*Math.PI)
+    ctx.strokeStyle='#ffd06f';ctx.lineWidth=.18;ctx.stroke()
+  }
+  for(const s of sections){
+    const [x,y]=s.pos
+    const width=Math.min(rw-1, s.label.length*.56+1.1)
+    rect(x*rw+.43,y*rh+.35,width,1.44,'#0c1f2aff')
+    ctx.fillStyle=s===room?'#a7f9cc':'#c3d6d9';ctx.textBaseline='middle';ctx.textAlign='left'
+    ctx.font='600 .89px system-ui';ctx.fillText(s.label,x*rw+.83,y*rh+1.04,width-.7)
+  }
+  for(const e of r.enemies){
+    ctx.save();ctx.translate(e.at[0]+.5,e.at[1]+.5);ctx.rotate(e.yaw_deg*Math.PI/180)
+    ctx.beginPath();ctx.moveTo(.81,0);ctx.lineTo(-.55,.59);ctx.lineTo(-.32,0);ctx.lineTo(-.55,-.59);ctx.closePath()
+    ctx.fillStyle='#ff786c';ctx.strokeStyle='#3a2020';ctx.lineWidth=.09;ctx.fill();ctx.stroke();ctx.restore()
+  }
+  goals.forEach(([k,g],i)=>{
+    dot(g.at,1.04,'#102430');dot(g.at,.86,got.has(k)?'#9ef5bf':'#ffd076')
+    ctx.textAlign='center';ctx.fillStyle='#192a30';ctx.font='bold 1.13px system-ui'
+    ctx.fillText(got.has(k)?'✓':String(i+1),g.at[0]+.5,g.at[1]+.51)
+  })
+  const [ex,ey]=r.exit
+  rect(ex+.14,ey-.46,.16,1.82,'white');rect(ex+.26,ey-.46,1.14,.77,'white')
+  dot(pos,.77,'#061e25');dot(pos,.58,'#9cfdc6');dot(pos,.23,'#12372f')
+}
+function select(){
+  stop()
+  const q=guide()
+  $('play').disabled=!q
+  text('choice',q? q.steps+' pas   ·   '+number(q.steps*r.cell_m)+' m   ·   '+number(q.time_ms/1000)+' s estimées   ·   '+q.exposed_steps+' pas exposés':'Trouve le chemin sans tracé. Active les commandes au fil du parcours.')
+  draw()
+}
+function arrow(dx,dy){stop();move([pos[0]+dx,pos[1]+dy])}
+const directions=[[0,-1],[-1,0],[0,1],[1,0]]
+Array.from(document.querySelectorAll('.pad button')).forEach((b,i)=>b.onclick=()=>arrow(...directions[i]))
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT') return
+  const key=e.key.toLowerCase()
+  const i=[['z','w','arrowup'],['q','a','arrowleft'],['s','arrowdown'],['d','arrowright']].findIndex(a=>a.includes(key))
+  if(i>=0){e.preventDefault();arrow(...directions[i])}
+  else if(key==='e'){stop();use()}
+})
+$('sight').onclick=()=>{watch=!watch;$('sight').classList.toggle('active',watch);$('sight').setAttribute('aria-pressed',String(watch));draw()}
+$('zoom').onclick=()=>{zoom=!zoom;$('zoom').classList.toggle('active',zoom);$('zoom').setAttribute('aria-pressed',String(zoom));draw()}
+$('routes').onchange=select
+$('use').onclick=()=>{stop();use()}
+$('restart').onclick=reset
+$('play').onclick=()=>{
+  if(task){held=!held;text('play',held?'Reprendre':'Pause');return}
+  if(guide()){reset();follow(guide(),true)}
+}
+canvas.onclick=e=>{
+  const box=canvas.getBoundingClientRect(),[x,y,w,h]=view
+  walk([x+Math.floor((e.clientX-box.left)*w/box.width),y+Math.floor((e.clientY-box.top)*h/box.height)])
+}
+goals.forEach(([id,g],i)=>{
+  const b=document.createElement('button')
+  b.append(document.createElement('b'),document.createTextNode(id))
+  b.title='Rejoindre '+id
+  b.onclick=()=>walk(g.at);$('tasks').append(b)
+})
+document.title=r.name
+text('title',r.name)
+text('stats',sections.length+' salles  /  '+r.props.length+' objets  /  '+r.enemies.length+' gardes')
+text('assumptions','Une case mesure '+number(r.cell_m)+' m. Durée d’un pas normal '+r.targets.step_ms+' ms. Durée d’un pas rapide '+r.targets.rush_step_ms+' ms. La meilleure durée du modèle rapide est de '+number(r.rush.time_ms/1000)+' s.')
+reset();select()
+</script></body></html>

@@ -149,6 +149,9 @@ def rhythm(data):
 
 
 def details(key, data, row, labels):
+    if key in ("blockout", "furniture", "defenders", "lockroute", "detours"):
+        import layout_html
+        return layout_html.details(key, data)
     if key in ("sessions", "benchmarks", "objectives", "framing", "traffic",
                "waves", "shifts", "coop", "reach", "rhythm"):
         import field_html

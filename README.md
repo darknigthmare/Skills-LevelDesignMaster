@@ -6,6 +6,22 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 [Instructions du skill](.agents/skills/level-design-master/SKILL.md) · [Fiche de niveau](.agents/skills/level-design-master/assets/brief.md) · [Protocole de test](.agents/skills/level-design-master/references/playtest.md)
 
+## Générer une maquette jouable
+
+Depuis `.agents/skills/level-design-master` avec Python 3.9 ou plus récent, lancer les commandes suivantes. Le dossier de sortie doit être neuf.
+
+```sh
+python scripts/blockout.py assets/blockout.json
+python scripts/export_blockout.py assets/blockout.json essai-port
+python scripts/review.py assets/review-layout.json --html controle-port.html
+```
+
+Ouvrir `essai-port/play.html` pour parcourir [Écluse 07](.agents/skills/level-design-master/assets/blockout.json). La maquette assemble 14 salles, 66 objets et 6 gardes. Trois commandes modifient les portes. Le trajet court fait 206 pas dont 14 exposés. Huit pas supplémentaires permettent de traverser sans entrer dans les champs de vision modélisés. En fermant la liaison directe vers l’estacade, la voie de secours passe à 232 pas.
+
+Le [guide de la maquette](.agents/skills/level-design-master/references/maquette.md) explique comment remplacer les paramètres par ceux du projet. Le dossier exporté contient aussi le tracé SVG, le plan JSON, les volumes JSON et une scène OBJ importable. Ces résultats testent un secteur en vue de dessus avant sa reprise dans le moteur.
+
+Pour produire une scène éditable avec vérification des dimensions et collections par rôle, suivre le [guide Blender 5](.agents/skills/level-design-master/references/geometrie.md). La génération des autres formats fonctionne avec Python seul.
+
 ## Choisir selon les actions du joueur
 
 | Famille | Questions de conception |
@@ -209,6 +225,7 @@ python scripts/review.py assets/review.json --json
 python scripts/review.py assets/review-ten.json --json
 python scripts/review.py assets/review-production.json --json
 python scripts/review.py assets/review-field.json --json
+python scripts/review.py assets/review-layout.json --json
 ```
 
 Pour observer un échec attendu, lancer `python scripts/audit.py assets/before.json`. Le code de sortie est 1. Ajouter `--json` aux commandes d’analyse pour obtenir le détail par segment ou par profil.

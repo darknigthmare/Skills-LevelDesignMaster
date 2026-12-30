@@ -7,6 +7,11 @@ import sys
 from pathlib import Path, PureWindowsPath
 
 import audit
+import blockout
+import defenders
+import detours
+import furniture
+import lockroute
 import benchmarks
 import coop
 import framing
@@ -73,7 +78,17 @@ FIELD = {"sessions": sessions,
          "reach": reach,
          "rhythm": rhythm}
 PRODUCTION.update(FIELD)
+PRODUCTION.update({"blockout": blockout,
+                   "furniture": furniture,
+                   "defenders": defenders,
+                   "lockroute": lockroute,
+                   "detours": detours})
 GUIDANCE = {
+    "blockout": "Examiner la première salle inaccessible ou l’hypothèse de vitesse. Vérifier les conditions des deux côtés de chaque porte.",
+    "furniture": "Vérifier le support, les passages réservés et chaque point d’usage avant de réduire les quantités.",
+    "defenders": "Rejouer la première exposition. Réexaminer angles, couvertures et quotas depuis les deux entrées.",
+    "lockroute": "Rejouer le premier trajet qui contourne un objectif et examiner les pouvoirs acquis avant chaque verrou.",
+    "detours": "Tester un autre support pour la commande et contrôler la part de trajet répétée après déplacement.",
     "sessions": "Rejouer les commandes consécutives sur la même cible. Vérifier si une autre décision est réellement nécessaire.",
     "benchmarks": "Vérifier la comparabilité des niveaux et observer les fins les plus courtes avant de changer la durée.",
     "objectives": "Déplacer le premier objectif trop proche sur un support disponible sur toutes les routes, puis les chronométrer de nouveau.",
@@ -133,6 +148,11 @@ LABELS.update({"sessions": "Sessions",
                "coop": "Coopération",
                "reach": "Gestes et portée",
                "rhythm": "Cadence des commandes"})
+LABELS.update({"blockout": "Maquette complète",
+               "furniture": "Mobilier",
+               "defenders": "Postes de défense",
+               "lockroute": "Parcours verrouillé",
+               "detours": "Détours des objectifs"})
 ROUTES = {"main": "Découverte", "rush": "Direct", "explore": "Exploration"}
 
 # Une première manipulation à tenter. Conserver tous les diagnostics avec leur contexte.

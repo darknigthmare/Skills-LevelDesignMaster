@@ -45,6 +45,8 @@ Si `match_route` figure dans `pacing` ou `checkpoints`, le cas doit fournir `pla
 
 ## Choisir les contrôles
 
+Le [lot de maquettes](../assets/review-layout.json) présente le plan assemblé, puis quatre exemples indépendants pour le mobilier, les gardes, les verrous et les détours. Dans un projet, `blockout` seul suffit pour assembler ses propres salles et tester les deux vitesses. Suivre le [guide de génération](maquette.md) pour produire la version jouable et les volumes 3D.
+
 Le [lot des essais en jeu](../assets/review-field.json) réunit dix contrôles sur neuf cas. Voir le [guide des mesures](terrain.md) pour passer du premier signalement à une correction vérifiable.
 
 Le [lot de production](../assets/review-production.json) associe agrandissement, tracé, instantané de scène et campagne. La clé facultative `link` vérifie leurs raccords. Voir la [méthode complète](production.md) et le format des liaisons. Les six autres scénarios sont indépendants.
@@ -53,6 +55,11 @@ Le [lot de production](../assets/review-production.json) associe agrandissement,
 
 | Clé | Source et périmètre |
 | --- | --- |
+| `blockout` | [Maquette complète](maquette.md) · Générer les pièces et leurs accès. Comparer les itinéraires normal, rapide, détourné et discret. |
+| `furniture` | [Mobilier](mobilier.md) · Distribuer les ensembles et leurs accessoires avec un poste d’utilisation accessible. |
+| `defenders` | [Postes de défense](defenseurs.md) · Répartir les rôles, les cônes de vision et la pression le long d’un passage. |
+| `lockroute` | [Parcours verrouillé](chemin-verrouille.md) · Mesurer la fin la plus rapide avec pouvoirs, verrous et prises facultatives. |
+| `detours` | [Détours des objectifs](detours.md) · Comparer le trajet direct au chemin optimal passant par tous les objectifs. |
 | `sessions` | [Sessions](sessions.md) · Séparer le temps principal, les détours, les attentes et les reprises. Repérer une sortie obtenue par une commande répétée. |
 | `benchmarks` | [Niveaux de référence](references-jeu.md) · Comparer la durée principale à celle de niveaux de même fonction, profil et difficulté. |
 | `objectives` | [Répartition des objectifs](objectifs.md) · Choisir un minimum de déplacements d’objectifs compatible avec plusieurs trajets et vitesses. |

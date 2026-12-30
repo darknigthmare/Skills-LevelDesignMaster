@@ -1,0 +1,26 @@
+{
+  "name": "Du plan à la maquette jouable",
+  "mode": "example",
+  "cases": [
+    {
+      "id": "Maquette complète",
+      "blockout": "blockout.json"
+    },
+    {
+      "id": "Mobilier",
+      "furniture": "furniture.json"
+    },
+    {
+      "id": "Postes de défense",
+      "defenders": "defenders.json"
+    },
+    {
+      "id": "Parcours verrouillé",
+      "lockroute": "lockroute.json"
+    },
+    {
+      "id": "Détours des objectifs",
+      "detours": "detours.json"
+    }
+  ]
+}
