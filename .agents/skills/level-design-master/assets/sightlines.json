@@ -1,0 +1,55 @@
+{
+  "name": "Poste des pompes — sortie de l’abri",
+  "unit": "m",
+  "dimensions": 3,
+  "max_readable": 1,
+  "max_usable": 1,
+  "blocks": {
+    "cloison": {"box": [[6, -0.5, 0], [6.5, 0.5, 2.4]]},
+    "parapet": {"box": [[9, -2, 0], [9.2, 2, 0.9]]}
+  },
+  "targets": {
+    "phare": {"kind": "landmark", "points": [[14, 0, 8]]},
+    "feu_rouge": {"kind": "signal", "points": [[5.5, 0.8, 2]], "read_range": 7},
+    "pompe": {
+      "kind": "objective", "points": [[5, 0.5, 1.5], [5, 0.5, 1.15]], "min_points": 2,
+      "use": {"at": [5, 0.5, 1.25], "range": 1.5}
+    },
+    "vanne": {
+      "kind": "objective", "points": [[13, 0, 1.6], [13, 0, 1.1]], "min_points": 2,
+      "use": {"at": [13, 0, 1.2], "range": 1.5}
+    }
+  },
+  "posts": {
+    "abri": {
+      "at": [0, 0, 1.6], "facing": [1, 0, 0], "fov_deg": 100, "range": 40,
+      "safe": true, "must_see": ["phare", "feu_rouge"], "must_hide": ["vanne"]
+    },
+    "console": {
+      "at": [4, 0, 1.6], "hand": [4, 0, 1.2], "facing": [1, 0, 0], "fov_deg": 100, "range": 40,
+      "safe": true, "must_use": ["pompe"], "must_hide": ["vanne"]
+    },
+    "sortie": {
+      "at": [8, 0, 1.6], "hit": [8, 0, 1.15], "facing": [1, 0, 0], "fov_deg": 100, "range": 40,
+      "must_see": ["vanne"]
+    },
+    "passerelle": {
+      "at": [12, 0, 1.6], "hand": [12, 0, 1.2], "facing": [1, 0, 0], "fov_deg": 100, "range": 40,
+      "must_use": ["vanne"]
+    }
+  },
+  "threats": {
+    "tourelle": {
+      "at": [18, 0, 1.4], "facing": [-1, 0, 0], "fov_deg": 35, "range": 25,
+      "signal": "feu_rouge", "warning_s": 2
+    }
+  },
+  "routes": {
+    "principal": [
+      {"post": "abri", "at_s": 0},
+      {"post": "console", "at_s": 2},
+      {"post": "sortie", "at_s": 6},
+      {"post": "passerelle", "at_s": 8}
+    ]
+  }
+}

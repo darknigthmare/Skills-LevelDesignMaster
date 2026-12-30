@@ -30,9 +30,28 @@ L’[audit de population](.agents/skills/level-design-master/references/populati
 | Une piste trop courte ou un virage illisible | [Course](.agents/skills/level-design-master/references/course.md) pour simuler un tour lancé, vérifier le freinage et localiser les fenêtres de dépassement |
 | Une partie de cartes ou un chantier qui se bloque | [Choix](.agents/skills/level-design-master/references/choix.md) pour explorer les suites possibles, rejouer l’impasse et distinguer victoire possible et stratégie garantie |
 
+## Vérifier si tout est concentré autour du départ
+
+| Échelle | Contrôle | Décision à prendre |
+| --- | --- | --- |
+| Poste de jeu | [Visibilité et accès en 2D et 3D](.agents/skills/level-design-master/references/visibilite.md) | Distinguer une destination visible au loin d’une commande déjà activable. Vérifier la première exposition au danger. |
+| Zone | [Carte des temps d’accès](.agents/skills/level-design-master/references/couverture.md) | Comparer les endroits bien et mal desservis, déplacer un objet existant et mesurer le coût local du changement. |
+| Région | [Monde ouvert](.agents/skills/level-design-master/references/monde.md) | Examiner les intervalles entre les activités, les refuges, les liaisons sans retour et les solutions de rechange. |
+| Séquence | [Approvisionnement](.agents/skills/level-design-master/references/ressources.md) | Déterminer le minimum de prises à placer avant chaque dépense selon les réserves et les capacités disponibles. |
+
+Le [module d’export JavaScript](.agents/skills/level-design-master/assets/sample-ground.mjs) peut interroger la fonction de collision du projet sur une scène de test figée. Pour comparer deux implantations, lancer depuis le dossier du skill la commande suivante.
+
+```sh
+python scripts/compare_coverage.py assets/coverage-before.json assets/coverage.json --group Ravitaillement --html acces.html
+```
+
+Le rapport interactif fonctionne hors connexion. Changer le délai, comparer un point sur les deux cartes et vérifier les emplacements qui perdent du temps. Le déplacement des réserves du dépôt fictif fait passer la couverture à deux secondes de 43 à 47 positions sur 71 en conservant les trois réserves.
+
+> $level-design-master Repère ce que je peux déjà voir et utiliser depuis le départ. Cartographie les temps vers le ravitaillement avec les collisions réelles. Compare deux répartitions à quantité égale puis teste le trajet sans le butin optionnel. Conserve les temps de respiration voulus, corrige les blocages et reteste le secteur qui perd le plus.
+
 ### Générer le rapport de démonstration
 
-Depuis la racine du dépôt, avec Python 3.9 ou plus récent, lancer les commandes ci-dessous. Le premier fichier contient sept cas fictifs. Le second reproduit volontairement un port condensé et un chantier sans recours. La dernière commande doit donc renvoyer le code 1.
+Depuis la racine du dépôt, avec Python 3.9 ou plus récent, lancer les commandes ci-dessous. Le premier fichier contient neuf cas fictifs. Le second reproduit volontairement un port condensé, un chantier sans recours et des pénuries. La dernière commande doit donc renvoyer le code 1.
 
 ```sh
 cd .agents/skills/level-design-master
@@ -119,6 +138,10 @@ python scripts/economy.py assets/cards.json
 python scripts/playtests.py assets/after.json assets/runs.json
 python scripts/scope.py assets/scope.json
 python scripts/grid.py assets/grid.json
+python scripts/sightlines.py assets/sightlines.json
+python scripts/world.py assets/world.json
+python scripts/coverage_map.py assets/coverage.json
+python scripts/supplies.py assets/supplies-after.json
 python scripts/encounters.py assets/encounters.json
 python scripts/racing.py assets/racing.json
 python scripts/choices.py assets/choices.json

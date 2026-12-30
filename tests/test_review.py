@@ -37,7 +37,10 @@ class Review(unittest.TestCase):
 
     def test_examples(self):
         data = review.review(self.root / "review.json")
-        self.assertEqual(len(data["cases"]), 7)
+        self.assertEqual(len(data["cases"]), 9)
+        self.assertIn("sightlines", data["cases"][0]["results"])
+        self.assertEqual(data["cases"][-2]["results"]["world"]["coverage_pct"], 100)
+        self.assertEqual(data["cases"][-1]["results"]["supplies"]["routes"]["poor"]["minimum_extra"], 0)
         self.assertEqual(data["cases"][1]["results"]["scope"]["minimum"]["distance"], 3684)
         self.assertEqual(data["issues_count"], 0)
         first = data["cases"][0]
@@ -52,7 +55,8 @@ class Review(unittest.TestCase):
 
     def test_failure_does_not_mask_next_case(self):
         data = review.review(self.root / "review-failure.json")
-        port, city = data["cases"]
+        port, city, stock = data["cases"]
+        self.assertEqual({i["code"] for i in stock["issues"]}, {"SPARSE", "FRAGILE", "OPTIONAL_DEPENDENCY"})
         self.assertEqual(data["status"], "review")
         self.assertTrue({"LOST_ROUTE", "TIME_DROP", "BYPASS"} <= {i["code"] for i in port["issues"]})
         self.assertFalse(city["results"]["economy"]["issues"])

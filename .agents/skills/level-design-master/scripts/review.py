@@ -7,6 +7,7 @@ from pathlib import Path, PureWindowsPath
 
 import audit
 import choices
+import coverage_map
 import economy
 import encounters
 import grid
@@ -14,16 +15,21 @@ import playtests
 import population
 import racing
 import scope
+import sightlines
+import supplies
 import traces
+import world
 from audit import check, fields, named, number, unique
 
 TOOLS = {"plan": audit.audit, "scope": scope.audit, "grid": grid.audit, "population": population.audit,
          "encounters": encounters.audit, "racing": racing.audit,
-         "economy": economy.simulate, "choices": choices.audit}
+         "economy": economy.simulate, "choices": choices.audit, "sightlines": sightlines.audit,
+         "world": world.audit, "coverage": coverage_map.audit, "supplies": supplies.audit}
 LABELS = {"plan": "Parcours", "scope": "Dimensions", "grid": "Passages", "population": "Implantation",
           "encounters": "Menaces", "racing": "Conduite", "economy": "Économie",
           "choices": "Décisions", "runs": "Parties", "traces": "Transitions",
-          "comparison": "Régression"}
+          "comparison": "Régression", "sightlines": "Visibilité", "world": "Réseau d’activités",
+          "coverage": "Couverture du sol", "supplies": "Approvisionnement"}
 ROUTES = {"main": "Découverte", "rush": "Direct", "explore": "Exploration"}
 
 # Une première manipulation à tenter. Conserver tous les diagnostics avec leur contexte.
@@ -33,6 +39,13 @@ TRIAGE = [
     ("SEARCH_LIMIT", "Isoler la phase coûteuse et vérifier ses états d’entrée avant de relancer la recherche."),
     ("MAIN_SHORT LOW_SHORT RUSH_SHORT MAIN_TOO_LONG",
      "Revoir le partage des phases, le raccourci et les actions fixes. Vérifier les cibles aux deux vitesses."),
+    ("CAPACITY NO_PLACEMENT", "Vérifier la capacité et les emplacements disponibles avant la première rupture."),
+    ("FRAGILE SHORTAGE OPTIONAL_DEPENDENCY",
+     "Rejouer sans le détour. Placer les prises nécessaires avant la dépense et tester une réserve faible."),
+    ("INSIDE EXPOSED MISSING_VIEW EARLY_REVEAL VISIBLE_CLUSTER USE_CLUSTER NO_USE",
+     "Reprendre la caméra et la portée du joueur à ce poste. Tester séparément l’indice, l’interaction et le danger."),
+    ("ISOLATED TRIPS GAP REFUGE CROWD VARIETY SHORTCUT SPARSE CUT_OFF EMPTY STACKED",
+     "Rejouer depuis le secteur en défaut. Déplacer un point redondant puis vérifier le trajet et le retour."),
     ("NARROW PROP_BLOCK EXIT_BLOCKED SPAWN_BLOCKED DISCONNECTED FORBIDDEN RETREAT RETREAT_END NO_ACCESS",
      "Tester le gabarit réel à l’angle et dans le passage. Déplacer un obstacle à la fois et vérifier le retour."),
     ("TRAP UNWINNABLE NO_MOVE GOAL_MISSED NO_GUARANTEE",
@@ -59,7 +72,9 @@ def first_check(issues):
     for codes, action in TRIAGE:
         match = next((i for i in issues if i["code"] in codes.split()), None)
         if match:
-            if match["tool"] == "racing" and match["code"] == "SHORT":
+            if match["tool"] == "sightlines" and match["code"] in ("NO_CUE", "SHORT_CUE"):
+                action = "Avancer le signal ou retarder l’exposition. Vérifier la marge depuis chaque accès."
+            elif match["tool"] == "racing" and match["code"] == "SHORT":
                 action = "Comparer le tour lancé aux temps visés et ajouter un secteur avec une décision de pilotage."
             elif match["tool"] == "economy" and match["code"] == "BLOCKED":
                 action = "Recalculer le coût et les prérequis à la première action refusée."
@@ -258,6 +273,15 @@ def render(result):
             old = row.get("before", {}).get("routes", {}).get(key)
             before = f"{old['active_s']:g} → " if old else ""
             lines.append(f"  {ROUTES[key]} • {before}{route['active_s']:g} s actives")
+        if "world" in row["results"]:
+            lines.append(f"  Axes desservis • {row['results']['world']['coverage_pct']:.2f} %")
+        for key, g in row["results"].get("coverage", {}).get("groups", {}).items():
+            lines.append(f"  {key} • {g['coverage_pct']:.2f} % du sol en {g['within_s']:g} s")
+        for key, post in row["results"].get("sightlines", {}).get("posts", {}).items():
+            lines.append(f"  {key} • points lisibles {len(post['readable'])}, utilisables {len(post['usable'])}")
+        for key, item in row["results"].get("supplies", {}).get("routes", {}).get("poor", {}).get("resources", {}).items():
+            for place in item["placements"]:
+                lines.append(f"  {key} • variante pauvre • +{place['count']} avant {place['stage']}")
         lines.extend("  ! " + describe(item) for item in row["issues"])
         lines.extend("  · " + item for item in row["notes"])
     lines.append("\nCes contrôles portent sur les données fournies. Confirmer le résultat dans le jeu.")

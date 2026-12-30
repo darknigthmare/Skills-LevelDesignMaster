@@ -48,6 +48,8 @@ Avant de figer les volumes, calculer une **fourchette de longueur par phase** av
 
 Quand les actions se chevauchent, vérifier une **suite complète de réponses**. Une esquive possible isolément peut être incompatible avec la récupération de la parade précédente. Pour les choix par tours, reproduire aussi une ouverture légale qui compromet la suite. Décider si cette conséquence est annoncée, récupérable ou volontairement terminale.
 
+Quand tout paraît condensé, échantillonner le départ, les carrefours, les deux côtés des portes et les reprises. Distinguer ce que le joueur aperçoit, comprend et peut déjà utiliser. Comparer à quantité égale deux placements de ressources sur le sol praticable. Vérifier la zone qui perd le plus de temps et les stocks avant l’obstacle suivant. Dans un monde ouvert, examiner aussi le milieu des liaisons et le retour depuis les activités. Réserver les longues respirations aux endroits qui en ont besoin.
+
 ## 5. Construire l’expérience complète
 
 - Organiser l’entrée, la découverte d’une règle, un choix, son approfondissement, une rupture, une combinaison exigeante et une résolution. Adapter cet ordre au jeu. Donner à chaque secteur une silhouette, une fonction et un effet sur la suite. Ménager des respirations lisibles.
@@ -69,11 +71,15 @@ Avec Python 3.9+, lancer `python scripts/OUTIL.py FICHIER.json --json` depuis ce
 | Le niveau est-il comprimé ou artificiellement long ? | `audit` | Sortie rapide, branche bloquée, objectifs groupés, trajets répétés sans nouveau jalon |
 | La voie reste-t-elle praticable ? | [`grid`](references/grille.md) · [pompes](assets/grid.json) | Comparer le gabarit réel à un petit gabarit et essayer sans mobilier en cas de blocage |
 | Les quantités et implantations sont-elles justifiées ? | `population` | Emprises 2D ou 3D, supports, accès, pics actifs et replis |
+| Peut-on tout activer depuis le même abri ? | [`sightlines`](references/visibilite.md) · [postes](assets/sightlines.json) | Distinguer lecture, interaction, occultation et première exposition au danger |
+| Les ressources se concentrent-elles au départ ? | [`coverage_map`](references/couverture.md) · [implantation](assets/coverage.json) | Mesurer depuis le sol praticable et comparer deux variantes avec `compare_coverage.py` |
+| Le monde reste-t-il intéressant entre deux lieux ? | [`world`](references/monde.md) · [vergers](assets/world.json) | Détecter les intervalles vides, les refuges trop éloignés et les sorties sans retour |
+| Le joueur peut-il finir sans un détour censé être facultatif ? | [`supplies`](references/ressources.md) · [marais](assets/supplies.json) | Rejouer avec réserve basse, chiffrer les prises utiles et leurs emplacements |
 | Peut-on répondre aux attaques ? | [`encounters`](references/rencontres.md) · [quai](assets/encounters.json) | Vérifier signal, énergie et récupération sur toute la séquence |
 | Le circuit est-il lisible à pleine vitesse ? | [`racing`](references/course.md) · [anneau](assets/racing.json) | Chrono, freinage, annonce et largeur de dépassement |
 | Peut-on progresser après un autre achat ou une riposte ? | `economy` puis [`choices`](references/choix.md) · [parade](assets/choices.json) | Comparer partie de référence, impasses et réponses adverses |
-| Que s’est-il réellement passé ? | [`playtests PLAN.json PARTIES.json`](references/playtest.md) · [parties](assets/runs.json) | Découverte, trajet direct et détours séparés par source, y compris les abandons |
-| Le plan correspond-il au moteur ? | [`traces PLAN.json TRACES.json`](references/traces.md) · [reprise](assets/traces.json) | Repérer raccourcis inconnus, jalons oubliés, temps annulé ou état mal restauré |
+| Que s’est-il réellement passé ? | [`playtests.py PLAN.json PARTIES.json`](references/playtest.md) · [parties](assets/runs.json) | Découverte, trajet direct et détours séparés par source, y compris les abandons |
+| Le plan correspond-il au moteur ? | [`traces.py PLAN.json TRACES.json`](references/traces.md) · [reprise](assets/traces.json) | Repérer raccourcis inconnus, jalons oubliés, temps annulé ou état mal restauré |
 
 Pour une refonte, plusieurs contrôles ou plusieurs graines, suivre la [revue de projet](references/revue.md). Partir du [manifeste](assets/review.json) et ne garder que les cas pertinents. Consigner les mesures initiales, fixer les cibles puis relancer après correction. Comparer les temps du même parcours, du même mode et de la même difficulté. Pour un jeu sans fin unique, mesurer des séquences représentatives.
 

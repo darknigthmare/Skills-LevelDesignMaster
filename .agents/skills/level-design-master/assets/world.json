@@ -1,0 +1,35 @@
+{
+  "name": "Le delta des vergers • exemple fictif à pied",
+  "roles": {
+    "bourg": {"reach_s": 65, "min_sites": 2, "max_sites": 3, "min_kinds": 2, "refuge_s": 65},
+    "sentier": {"reach_s": 50, "min_sites": 1, "max_sites": 3, "min_kinds": 1, "refuge_s": 190}
+  },
+  "nodes": {
+    "Port": {"zone": "Docks", "role": "bourg", "refuge": true},
+    "Halle": {"zone": "Docks", "role": "bourg", "activity": "artisanat"},
+    "Grue": {"zone": "Docks", "role": "bourg", "activity": "sauvetage"},
+    "Verger": {"zone": "Plaine", "role": "sentier", "activity": "récolte"},
+    "Col": {"zone": "Crêtes", "role": "sentier"},
+    "Ruines": {"zone": "Crêtes", "role": "sentier", "activity": "énigme"},
+    "Relais": {"zone": "Crêtes", "role": "bourg", "refuge": true},
+    "Cascade": {"zone": "Plaine", "role": "sentier", "activity": "plongée"}
+  },
+  "links": [
+    {"from": "Port", "to": "Halle", "s": 24, "both": true, "role": "bourg"},
+    {"from": "Port", "to": "Grue", "s": 36, "both": true, "role": "bourg"},
+    {"from": "Halle", "to": "Verger", "s": 92, "both": true, "role": "sentier"},
+    {"from": "Verger", "to": "Col", "s": 44, "both": true, "role": "sentier"},
+    {"from": "Col", "to": "Ruines", "s": 52, "both": true, "role": "sentier"},
+    {"from": "Ruines", "to": "Relais", "s": 42, "both": true, "role": "sentier"},
+    {"from": "Relais", "to": "Cascade", "s": 27, "both": true, "role": "sentier"},
+    {"from": "Cascade", "to": "Verger", "s": 48, "role": "sentier"}
+  ],
+  "origins": {
+    "Port": {"trip_s": 200, "min_trips": 2},
+    "Relais": {"trip_s": 230, "min_trips": 3}
+  },
+  "routes": {
+    "Montée": {"path": ["Port", "Halle", "Verger", "Col", "Ruines", "Relais"], "max_gap_s": 100, "min_gap_s": 35, "min_fastest_s": 220},
+    "Descente": {"path": ["Relais", "Cascade", "Verger", "Halle", "Port"], "max_gap_s": 100, "min_gap_s": 35, "min_fastest_s": 170}
+  }
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Couverture • Level Design Master</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b25;color:#eff4f5;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94%);margin:0 auto;padding:36px 0}h1,h2,p{margin:0}h1{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:10px 0}
+h2{font-size:1.28rem;letter-spacing:-.025em}p{color:#c3d1db}b{color:#fff}header{margin-bottom:24px}header b,small{font:700 .77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#9be6d6}
+h1,h2,p,td,th,span,button{overflow-wrap:anywhere}button,input{cursor:pointer}input{accent-color:#7be0cd;width:min(400px,100%);margin:0;min-height:32px}
+button{color:#eafcf8;background:#28404e;font:inherit;border:1px solid #496675;border-radius:8px;padding:7px 12px}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #ffc37a;outline-offset:3px}button:hover{background:#386071}button[hidden]{display:none}
+.tool,.legend,.chips,.readout,.heading{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.tool{background:#213443;border-radius:12px;padding:12px 18px;margin:12px 0}.tool button{margin-left:auto}
+output{color:#9beddb;font-weight:750}.legend{font-size:.87rem;color:#c4d4de;margin:16px 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}.swatch{display:inline-block;width:12px;height:12px;border-radius:3px}
+.plans,.detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:#192b38;padding:18px;border:1px solid #304554;border-radius:16px}
+.heading{justify-content:space-between;margin-bottom:12px;gap:6px}.heading strong{color:#96ebd4;font-size:1.8rem;font-weight:660;letter-spacing:-.04em}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;outline:1px solid #48616c;border-radius:5px;background:#0d1922}
+.readout{justify-content:space-between;margin:16px 0}.readout p{font-size:.96rem}
+.detail{margin:14px 0}table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}td,th{text-align:right;border-bottom:1px solid #314954;padding:8px 0 8px 5px}
+th{color:#b4cad7;font-weight:500}th:first-child,td:first-child{text-align:left;padding-left:0}tr:last-child td{border-bottom:0}
+.source{border-left:3px solid #83e3c9;padding:2px 16px;margin:22px 0;white-space:pre-line}.muted{font-size:.88rem;color:#b8cbd3;margin-top:8px}
+#delta{font-weight:700;color:#9eebd8}#delta.down{color:#ffb08d}
+@media(max-width:720px){.plans,.detail{grid-template-columns:1fr}main{padding-top:18px}article{padding:12px}.tool button{margin-left:0}.tool{gap:4px 12px}.heading strong{font-size:1.45rem}.readout{gap:6px}.chips{gap:6px}table{font-size:.84rem}}
+</style></head>
+<body><main>
+<header><b>Level Design Master &nbsp; / &nbsp; Simulation de répartition</b>
+<h1 id="title"></h1><p id="subtitle"></p></header>
+<div class="tool"><label for="time">Accès en <output id="seconds"></output> ou moins</label>
+<input id="time" type="range" min="0" step="any"><span id="delta" aria-live="polite"></span><button id="reset">Réinitialiser</button></div>
+<div class="legend" id="legend"></div>
+<div class="plans">
+<article><div class="heading"><div><small>01 &nbsp; / &nbsp; Avant</small><h2 id="leftTitle"></h2></div><strong id="rateA"></strong></div>
+<canvas id="left" tabindex="0" aria-label="Avant. Déplacer le point de mesure avec les flèches."></canvas><p class="muted" id="infoA"></p></article>
+<article><div class="heading"><div><small>02 &nbsp; / &nbsp; Après</small><h2 id="rightTitle"></h2></div><strong id="rateB"></strong></div>
+<canvas id="right" tabindex="0" aria-label="Après. Déplacer le point de mesure avec les flèches."></canvas><p class="muted" id="infoB"></p></article>
+</div>
+<div class="readout"><p id="point" aria-live="polite"></p><div class="chips">
+<button id="best">Gain maximal</button><button id="worst">Perte maximale</button></div></div>
+<p class="muted">Cliquer sur un point ou utiliser les flèches sur une carte pour comparer le même emplacement. Chaque durée mène au site le plus proche. Les sites sont évalués séparément depuis chaque position.</p>
+<div class="detail">
+<article><h2>Temps d’accès</h2><table id="distribution"></table><p id="effect" class="muted"></p></article>
+<article><h2>Implantations modifiées</h2><table id="moved"></table><p id="starts" class="muted"></p></article>
+</div>
+<p class="source" id="note"></p>
+<p id="method" class="muted"></p>
+<p class="muted">La couverture représente la part des positions praticables ayant accès à un site dans le délai choisi. Les centiles et le maximum portent sur les positions reliées à un site. Le calcul ignore l’animation, les adversaires, les files d’attente, les interactions et les changements d’état. Confirmer dans le jeu.</p>
+<noscript>Activer JavaScript pour afficher les deux cartes locales.</noscript>
+<script type="application/json" id="data">__REPORT_DATA__</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const put=(key,text)=>$(key).textContent=text;
+const n=(x,p=1)=>x.toLocaleString("fr-FR",{maximumFractionDigits:p});
+const fmt=t=>t===null?"sans accès":n(t,2)+" s";
+const loc=p=>p?"("+p.map(v=>n(v,3)).join(" / ")+")":"—";
+const a=d.before,b=d.after,w=d.width,h=d.height;
+const coords=p=>p.map((v,i)=>Math.round((v-d.origin[i])/d.step));
+const colors=["#69d6bb","#208980","#526587","#343754","#bd5551","#0a141e"];
+const initial=d.before.within_s;
+const maxTime=Math.max(initial,a.max_s||0,b.max_s||0);
+let focus=coords(Object.values(d.starts)[0]);
+document.title=d.group+" • "+a.name;
+put("title",d.group+" · temps d’accès");
+put("subtitle",a.name+"   /   "+n(d.cells)+" positions praticables");
+const siteCount=v=>Object.keys(v.sites).length+" site"+(Object.keys(v.sites).length>1?"s":"");
+put("leftTitle",siteCount(a)+" de référence");
+put("rightTitle",siteCount(b)+" dans la variante");
+put("note",d.note||"");$("note").hidden=!d.note;
+put("method","Simulation sur "+w+" × "+h+" cases. Pas de "+n(d.step,3)+" "+d.unit+", vitesse de "+n(d.speed,3)+" "+d.unit+"/s, rayon d’accès de "+n(d.radius,3)+" "+d.unit+" et "+d.moves+" directions. La deuxième coordonnée augmente vers le bas.");
+$("time").max=String(Math.ceil(maxTime*10)/10);
+$("time").step=Number.isInteger(initial*10)?"0.1":"any";
+$("time").value=String(initial);
+function legend(t){
+  const tags=["≤ "+fmt(t/2),fmt(t/2)+" à "+fmt(t),fmt(t)+" à "+fmt(2*t),"au-delà","sans accès","obstacle","site","départ"];
+  $("legend").replaceChildren();
+  tags.forEach((v,i)=>{
+    const el=document.createElement("span"),sw=document.createElement("i");
+    sw.className="swatch";sw.style.background=colors[i]||["#fff","#ffb33f"][i-6];
+    if(i===6)sw.style.borderRadius="50%";
+    el.append(sw,document.createTextNode(v));$("legend").append(el);
+  });
+}
+function tab(id,head,rows){
+ const table=$(id);table.replaceChildren();
+ [head,...rows].forEach((line,i)=>{
+   const tr=document.createElement("tr");
+   line.forEach(value=>{const cell=document.createElement(i?"td":"th");cell.textContent=value;tr.append(cell)});
+   table.append(tr);
+ });
+}
+function setup(id,v,side){
+ const canvas=$(id),ctx=canvas.getContext("2d");
+ const scale=Math.min(1050/Math.max(w,h),Math.max(1,Math.floor(1050/Math.max(w,h))));
+ canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+ const dx=canvas.width/w,dy=canvas.height/h;
+ const base=document.createElement("canvas");base.width=canvas.width;base.height=canvas.height;
+ const g=base.getContext("2d");
+ function marker(p,center,size,square){
+   const [x,y]=coords(p),cx=(x+.5)*dx,cy=(y+.5)*dy;
+   g.fillStyle=center;g.lineWidth=3;g.strokeStyle="#10212a";g.beginPath();
+   if(square)g.rect(cx-size,cy-size,2*size,2*size);else g.arc(cx,cy,size,0,Math.PI*2);
+   g.fill();g.stroke();
+ }
+ function rebuild(t){
+   let count=0;
+   v.times.forEach((value,i)=>{
+     const x=i%w,y=Math.floor(i/w),wall=d.rows[y][x]==="#";
+     if(value!==null&&value<=t+1e-9)count++;
+     const band=wall?5:value===null?4:value<=t/2+1e-9?0:value<=t+1e-9?1:value<=2*t+1e-9?2:3;
+     g.fillStyle=colors[band];g.fillRect(Math.floor(x*dx),Math.floor(y*dy),Math.ceil(dx)+1,Math.ceil(dy)+1);
+   });
+   for(const p of Object.values(v.sites))marker(p,"#fff",9,false);
+   for(const p of Object.values(d.starts))marker(p,"#ffb33f",8,true);
+   const rate=count*100/d.cells;
+   put("rate"+side,n(rate,2)+" %");
+   put("info"+side,n(count)+" positions desservies sur "+n(d.cells)+".");
+   return rate;
+ }
+ function overlay(){
+   ctx.drawImage(base,0,0);
+   const x=(focus[0]+.5)*dx,y=(focus[1]+.5)*dy;
+   for(const [color,line] of [["#111c2a",7],["#fff",3]]){
+     ctx.beginPath();ctx.arc(x,y,16,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=line;ctx.stroke();
+   }
+ }
+ canvas.addEventListener("click",ev=>{
+   const r=canvas.getBoundingClientRect();
+   select(Math.floor((ev.clientX-r.left)*w/r.width),Math.floor((ev.clientY-r.top)*h/r.height));
+ });
+ canvas.addEventListener("keydown",ev=>{
+   const arrow={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];
+   if(arrow){ev.preventDefault();select(focus[0]+arrow[0],focus[1]+arrow[1])}
+ });
+ return {rebuild,overlay};
+}
+const left=setup("left",a,"A"),right=setup("right",b,"B");
+function select(x,y){
+  x=Math.max(0,Math.min(x,w-1));y=Math.max(0,Math.min(y,h-1));focus=[x,y];
+  const i=x+y*w,anchor=[d.origin[0]+x*d.step,d.origin[1]+y*d.step];
+  const t1=a.times[i],t2=b.times[i];
+  let text=d.rows[y][x]==="#"?"Obstacle":fmt(t1)+" → "+fmt(t2);
+  if(t1!==null&&t2!==null&&Math.abs(t2-t1)>1e-9)text+="  ·  "+(t2>t1?"+":"−")+fmt(Math.abs(t2-t1));
+  put("point","Position "+loc(anchor)+"   /   "+text);
+  left.overlay();right.overlay();
+}
+function update(){
+ const t=Number($("time").value);
+ put("seconds",fmt(t));legend(t);
+ const x=left.rebuild(t),y=right.rebuild(t);
+ put("delta",(y>x?"+":"")+n(y-x,2)+" points de couverture");
+ $("delta").classList.toggle("down",y<x);
+ const lines=Object.keys(d.starts).map(label=>{
+  const count=v=>Object.values(v.starts[label].seconds).filter(time=>time!==null&&time<=t+1e-9).length;
+  return label+" · sites à portée en "+fmt(t)+" — "+count(a)+" → "+count(b);
+ });
+ put("starts",lines.join("   /   "));select(...focus);
+}
+for(const k of ["best","worst"]){
+ $(k).hidden=!d[k];
+ $(k).onclick=()=>select(...coords(d[k].at));
+}
+tab("distribution",["Mesure","Avant","Après"],[
+ ["Médiane",fmt(a.p50_s),fmt(b.p50_s)],
+ ["90e centile",fmt(a.p90_s),fmt(b.p90_s)],
+ ["Maximum",fmt(a.max_s),fmt(b.max_s)],
+ ["Sans accès",n(a.unreachable),n(b.unreachable)]
+]);
+tab("moved",["Site","Avant","Après"],d.moved.map(m=>[m.id,loc(m.before),loc(m.after)]));
+const c=d.changes;
+put("effect","Accès plus rapide depuis "+n(c.faster)+" positions, inchangé depuis "+n(c.same)+" et plus lent depuis "+n(c.slower)+". Accès gagné pour "+n(c.gained)+" positions et perdu pour "+n(c.lost)+".");
+$("time").oninput=update;
+$("reset").onclick=()=>{$("time").value=String(initial);focus=coords(Object.values(d.starts)[0]);update()};
+update();
+</script></main></body></html>

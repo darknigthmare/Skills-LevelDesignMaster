@@ -124,6 +124,36 @@ def map_svg(geometry, result):
 def details(key, data, row, labels):
     if key == "plan":
         return chart(row, labels)
+    if key == "sightlines":
+        return table(("Poste", "Lisibles", "Utilisables", "Menaces directes"),
+                     [(k, *(", ".join(p[v]) or "—" for v in ("readable", "usable", "exposed")))
+                      for k, p in data["posts"].items()])
+    if key == "world":
+        out = (f"<p>Part des axes atteignant le minimum de sites, pondérée par durée — {data['coverage_pct']:.2f} %.</p>" +
+               table(("Origine", "Allers-retours", "Sans retour", "Hors d’atteinte"),
+                     [(n, len(o["trips_s"]), len(o["no_return"]), len(o["unreachable"]))
+                      for n, o in data["origins"].items()]))
+        if data["routes"]:
+            out += table(("Traversée", "Itinéraire", "Plus court", "Sans nouveau site au maximum"),
+                         [(n, fmt(r["time_s"]), fmt(r["fastest_s"]), fmt(r["max_gap_s"]))
+                          for n, r in data["routes"].items()])
+        return out
+    if key == "coverage":
+        return (f"<p>{data['cells']} positions praticables. Temps vers le site le plus proche. "
+                "Les centiles excluent les positions sans accès.</p>" +
+                table(("Groupe", "Délai", "Couverture", "Médiane", "90e centile", "Sans accès"),
+                      [(n, fmt(g["within_s"]), f"{g['coverage_pct']:.2f} %", fmt(g["p50_s"]),
+                        fmt(g["p90_s"]), g["unreachable"]) for n, g in data["groups"].items()]))
+    if key == "supplies":
+        names = {"main": "Principal", "rich": "Avec détour", "poor": "Réserve basse"}
+        out = table(("Variante", "Première rupture", "Prises à ajouter"),
+                    [(names[n], r["first_break"] or "Aucune",
+                      r["minimum_extra"] if r["minimum_extra"] is not None else "Impossible")
+                     for n, r in data["routes"].items()])
+        for resource, item in data["routes"]["poor"]["resources"].items():
+            for place in item["placements"]:
+                out += f"<p>Réserve basse • {e(resource)} • +{place['count']} avant {e(place['stage'])}.</p>"
+        return out
     if key == "scope":
         if data["issues"]:
             return "<p>Aucune fourchette ne satisfait toutes les contraintes de durée.</p>"

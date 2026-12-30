@@ -1,0 +1,33 @@
+{
+  "name": "La station des marais • réserves au poste de mesure",
+  "resources": {
+    "charges": {"initial": 8, "capacity": 10, "per_pickup": 4},
+    "filtres": {"initial": 5, "capacity": 6, "per_pickup": 3}
+  },
+  "stages": [
+    {
+      "name": "Embarcadère • scanner les berges",
+      "cost": {"charges": 4, "filtres": 2},
+      "waste": {"charges": 1}
+    },
+    {
+      "name": "Poste de mesure • franchir la roselière",
+      "pickups": {"charges": 2, "filtres": 2},
+      "optional": {"charges": 1},
+      "missed": {"filtres": 1},
+      "slots": {"charges": 0, "filtres": 0},
+      "cost": {"charges": 5, "filtres": 2},
+      "waste": {"charges": 1, "filtres": 1}
+    },
+    {
+      "name": "Grotte • analyser les dépôts",
+      "cost": {"charges": 4, "filtres": 1}
+    },
+    {
+      "name": "Refuge • purifier les échantillons",
+      "refill": ["charges"],
+      "recover": {"filtres": 2},
+      "cost": {"charges": 7, "filtres": 2}
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Dépôt des canaux",
+  "unit": "m",
+  "origin": [
+    -4,
+    -3
+  ],
+  "step": 1,
+  "speed": 2,
+  "moves": 8,
+  "rows": [
+    ".................",
+    ".###.###.###.###.",
+    ".###.###.###.###.",
+    ".................",
+    ".###.###.###.###.",
+    ".###.###.###.###.",
+    "................."
+  ],
+  "starts": {
+    "Porte ouest": [
+      -4,
+      0
+    ],
+    "Porte est": [
+      12,
+      0
+    ]
+  },
+  "groups": {
+    "Ravitaillement": {
+      "within_s": 2,
+      "min_pct": 65,
+      "max_near_start": 1,
+      "sites": {
+        "Réserve ouest": [
+          0,
+          0
+        ],
+        "Réserve centrale": [
+          4,
+          0
+        ],
+        "Réserve est": [
+          8,
+          0
+        ]
+      }
+    }
+  }
+}

@@ -1,8 +1,9 @@
 {
-  "name": "Deux défauts à reproduire",
+  "name": "Trois situations à reproduire",
   "mode": "example",
   "cases": [
     {"id": "Port condensé", "plan": "before.json", "before": "after.json", "max_drop_pct": 10},
-    {"id": "Chantier sans recours", "economy": "builder.json", "choices": "builder.json"}
+    {"id": "Chantier sans recours", "economy": "builder.json", "choices": "builder.json"},
+    {"id": "Ravitaillement insuffisant", "coverage": "coverage-before.json", "supplies": "supplies.json"}
   ]
 }

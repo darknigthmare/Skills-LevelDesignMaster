@@ -11,7 +11,7 @@ python scripts/review.py assets/review.json --html revue-demo.html
 python scripts/review.py assets/review-failure.json --json
 ```
 
-Le [premier manifeste](../assets/review.json) regroupe sept études fictives. Son code attendu est 0, avec des réserves sur les essais humains. Le [second](../assets/review-failure.json) doit renvoyer 1. Il simule un retour au prototype du port et le choix d’une maison avant la scierie. Une suite de construction réussit et une autre bloque la partie.
+Le [premier manifeste](../assets/review.json) regroupe neuf études fictives. Son code attendu est 0, avec des réserves sur les essais humains. Le [second](../assets/review-failure.json) doit renvoyer 1. Il reproduit la compression du port, le blocage d’un chantier après un autre achat et les pénuries d’un itinéraire sans détour.
 
 Dans le projet, partir du plus petit manifeste utile. Remplacer les exemples par les exports de la scène, des règles et des sessions réelles. Un cas correspond à une version, une difficulté et un périmètre voués à rester comparables. Conserver les données de l’ancienne version avant les modifications. Ne pas additionner les temps d’itinéraires alternatifs ou de variantes d’une même mission.
 
@@ -49,6 +49,10 @@ Dans cet exemple, la tolérance de 12 % et les trois découvertes sont des déci
 | `plan` | [Graphe du niveau](audit.md) avec découverte, fin rapide et exploration éventuelle. |
 | `grid` | [Grille locale](grille.md) avec gabarit, mobilier, portes et sortie. |
 | `population` | [Implantation](population.md) dans les volumes de la zone. |
+| `sightlines` | [Visibilité](visibilite.md) depuis chaque poste et délai avant exposition. |
+| `coverage` | [Couverture de la surface](couverture.md) en tenant compte des obstacles. |
+| `world` | [Réseau du monde](monde.md), diversité, excursions et temps sans nouveau site. |
+| `supplies` | [Approvisionnement](ressources.md), point de rupture et prises à prévoir avant un obstacle. |
 | `encounters` | [Signaux, vagues et réponses](rencontres.md) pour une position de départ. |
 | `racing` | [Circuit ou route ouverte](course.md) avec profil de vitesse. |
 | `economy` | [Suite d’actions](economie.md) enregistrée ou proposée. |
