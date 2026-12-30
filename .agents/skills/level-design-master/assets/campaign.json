@@ -1,0 +1,73 @@
+{
+  "name": "Les îlots • choix de la traversée",
+  "min_s": 2100,
+  "max_s": 2700,
+  "chapters": [
+    {
+      "id": "Premiers pas",
+      "routes": [
+        {
+          "id": "Les îlots",
+          "active_s": 670
+        }
+      ]
+    },
+    {
+      "id": "Accord",
+      "routes": [
+        {
+          "id": "Chantier naval",
+          "active_s": 410,
+          "grants": [
+            "laissez-passer"
+          ]
+        },
+        {
+          "id": "Balise des pilotes",
+          "active_s": 530,
+          "grants": [
+            "code"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Contrepartie",
+      "routes": [
+        {
+          "id": "Entrer par les quais",
+          "needs": [
+            "laissez-passer"
+          ],
+          "active_s": 555
+        },
+        {
+          "id": "Naviguer dans la brume",
+          "needs": [
+            "code"
+          ],
+          "active_s": 630
+        }
+      ]
+    },
+    {
+      "id": "Final",
+      "routes": [
+        {
+          "id": "Désamorcer la crue",
+          "active_s": 520
+        }
+      ]
+    }
+  ],
+  "side": [
+    {
+      "id": "Retrouver les scaphandriers",
+      "active_s": 310
+    },
+    {
+      "id": "Réparer la lanterne",
+      "active_s": 240
+    }
+  ]
+}

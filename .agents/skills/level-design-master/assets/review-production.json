@@ -1,0 +1,47 @@
+{
+  "name": "De la taille du niveau à la partie jouable",
+  "mode": "example",
+  "cases": [
+    {
+      "id": "Agrandir les îlots et vérifier la scène",
+      "extensions": "extensions.json",
+      "footprint": "footprint.json",
+      "scene": "scene.json",
+      "campaign": "campaign.json",
+      "link": {
+        "distance_tolerance": 1,
+        "anchors": {
+          "quai": 0,
+          "écluse": 3,
+          "tour": 6,
+          "bac": 7
+        },
+        "campaign_route": "Les îlots"
+      }
+    },
+    {
+      "id": "Traverser la verrerie",
+      "cover": "cover.json"
+    },
+    {
+      "id": "Éviter les rondes",
+      "patrols": "patrols.json"
+    },
+    {
+      "id": "Revenir au port à grande vitesse",
+      "streaming": "streaming.json"
+    },
+    {
+      "id": "Valider un tour de piste",
+      "gates": "gates.json"
+    },
+    {
+      "id": "Préserver le terrain de la halle",
+      "parcels": "parcels.json"
+    },
+    {
+      "id": "Jouer les trois premiers tours",
+      "cardturns": "cardturns.json"
+    }
+  ]
+}

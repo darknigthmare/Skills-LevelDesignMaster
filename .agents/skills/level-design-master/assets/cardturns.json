@@ -1,0 +1,23 @@
+{
+  "name": "Duel fluvial • protéger la traversée",
+  "deck": {
+    "éclaireur": {"count": 6, "cost": 1},
+    "outil": {"count": 4, "cost": 1},
+    "réponse": {"count": 8, "cost": 2},
+    "renfort": {"count": 12, "cost": 4}
+  },
+  "hand": {"éclaireur": 1, "outil": 1, "réponse": 1, "renfort": 2},
+  "initial": {"alliés": 0, "barques": 0, "menaces": 0, "parades": 0},
+  "limits": {"alliés": 3, "barques": 1},
+  "rules": {
+    "éclaireur": {"gain": {"alliés": 1}},
+    "outil": {"needs": {"alliés": 1}, "gain": {"barques": 1}, "max_per_turn": 1},
+    "réponse": {"needs": {"alliés": 1}, "cost": {"menaces": 1}, "gain": {"parades": 1}},
+    "renfort": {"needs": {"barques": 1}, "gain": {"alliés": 2}}
+  },
+  "turns": [
+    {"mana": 1, "min_plays": 1},
+    {"mana": 3, "draw": {"réponse": 1}, "set": {"menaces": 1}, "goal": {"parades": 1, "barques": 1}},
+    {"mana": 4, "draw": {"outil": 1}, "goal": {"alliés": 3, "parades": 1}}
+  ]
+}

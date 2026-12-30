@@ -45,10 +45,22 @@ Si `match_route` figure dans `pacing` ou `checkpoints`, le cas doit fournir `pla
 
 ## Choisir les contrôles
 
+Le [lot de production](../assets/review-production.json) associe agrandissement, tracé, instantané de scène et campagne. La clé facultative `link` vérifie leurs raccords. Voir la [méthode complète](production.md) et le format des liaisons. Les six autres scénarios sont indépendants.
+
 `name`, `mode` et une liste non vide `cases` sont requis. Utiliser `example` pour les exercices et `project` pour les projets. Donner à chaque cas un `id` unique et au moins un contrôle indépendant. Omettre les autres clés.
 
 | Clé | Source et périmètre |
 | --- | --- |
+| `extensions` | [Agrandissement](extensions.md) · Insérer des séquences jouables en préservant les raccourcis et les cibles de durée. |
+| `footprint` | [Espace parcouru](empreinte.md) · Distinguer terrain nouveau et retours dans les mêmes cellules en 2D et 3D. |
+| `scene` | [Scène chargée](scene.md) · Comparer repères, échelle, accessoires et populations actives à un instantané du moteur. |
+| `campaign` | [Campagne](campagne.md) · Estimer la durée des branches compatibles et repérer les prérequis impossibles. |
+| `cover` | [Abris](abris.md) · Comparer le trajet le plus court et l’exposition continue entre deux abris. |
+| `patrols` | [Patrouilles](patrouilles.md) · Mesurer le créneau de passage entre les rondes et la marge d’erreur. |
+| `streaming` | [Chargement du monde](chargement.md) · Anticiper les cellules à charger à pleine vitesse et chiffrer le pic mémoire. |
+| `gates` | [Portes de course](portes.md) · Vérifier l’ordre des portes, le sens et les raccourcis sur un tour enregistré. |
+| `parcels` | [Parcelles](parcelles.md) · Tester les empreintes des bâtiments, les accès et la place pour une extension. |
+| `cardturns` | [Tours de cartes](tours.md) · Distinguer les cartes abordables des actions légales et vérifier une suite de tours. |
 | `scope` | [Dimensionnement préalable](dimensionnement.md) par phases et vitesses. Avec `plan`, mêmes objectifs de temps et même unité. |
 | `plan` | [Graphe du niveau](audit.md) avec découverte, fin rapide et exploration éventuelle. |
 | `grid` | [Grille locale](grille.md) avec gabarit, mobilier, portes et sortie. |

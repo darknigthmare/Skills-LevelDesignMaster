@@ -1,0 +1,171 @@
+{
+  "name": "Les îlots • étendre le prototype",
+  "budget": 8,
+  "min_half_s": 430,
+  "base": {
+    "name": "Les îlots • prototype",
+    "unit": "m",
+    "speed": 3,
+    "rush_speed": 6,
+    "start": "quai",
+    "exit": "bac",
+    "targets": {
+      "main_min_s": 600,
+      "main_max_s": 800,
+      "rush_min_s": 260,
+      "min_distance": 650,
+      "min_objective_gap": 180,
+      "max_quiet_s": 75,
+      "max_wait_s": 15
+    },
+    "nodes": {
+      "quai": {
+        "zone": "quai"
+      },
+      "écluse": {
+        "zone": "écluse",
+        "objective": true
+      },
+      "tour": {
+        "zone": "tour",
+        "objective": true
+      },
+      "bac": {
+        "zone": "bac"
+      }
+    },
+    "main": [
+      "quai",
+      "écluse",
+      "tour",
+      "bac"
+    ],
+    "edges": [
+      {
+        "from": "quai",
+        "to": "écluse",
+        "distance": 40,
+        "action": "Fermer le sas",
+        "play_s": 30,
+        "rush_play_s": 10
+      },
+      {
+        "from": "écluse",
+        "to": "tour",
+        "distance": 40,
+        "action": "Régler la fréquence",
+        "play_s": 30,
+        "rush_play_s": 10
+      },
+      {
+        "from": "tour",
+        "to": "bac",
+        "distance": 40,
+        "action": "Fixer la rampe",
+        "play_s": 30,
+        "rush_play_s": 10
+      }
+    ]
+  },
+  "options": {
+    "Darse": {
+      "edge": [
+        "quai",
+        "écluse"
+      ],
+      "cost": 3,
+      "steps": [
+        {
+          "id": "atelier",
+          "zone": "Darse",
+          "choice": "Réparer le câble ou déplacer la grue",
+          "effect": "La charge libère la cale choisie",
+          "distance": 150,
+          "play_s": 80,
+          "rush_play_s": 40
+        },
+        {
+          "id": "cale",
+          "zone": "Darse",
+          "choice": "Sécuriser le quai ou détourner la patrouille",
+          "effect": "La rive opposée change de garde",
+          "distance": 150,
+          "play_s": 80,
+          "rush_play_s": 40
+        }
+      ]
+    },
+    "Digue": {
+      "edge": [
+        "écluse",
+        "tour"
+      ],
+      "cost": 4,
+      "steps": [
+        {
+          "id": "pompe",
+          "zone": "Digue",
+          "choice": "Inonder la chaussée ou le canal",
+          "effect": "Une des deux approches devient navigable",
+          "distance": 150,
+          "play_s": 90,
+          "rush_play_s": 35
+        },
+        {
+          "id": "ponton",
+          "zone": "Digue",
+          "choice": "Choisir un passage selon le niveau d’eau",
+          "effect": "Le contrepoids découvre l’échelle de la tour",
+          "distance": 150,
+          "play_s": 90,
+          "rush_play_s": 35
+        }
+      ]
+    },
+    "Corniche": {
+      "edge": [
+        "écluse",
+        "tour"
+      ],
+      "cost": 1,
+      "steps": [
+        {
+          "id": "cordage",
+          "zone": "Corniche",
+          "choice": "Faire coulisser le treuil ou couper le filet",
+          "effect": "Le filet modifie la ligne de vue",
+          "distance": 160,
+          "play_s": 40,
+          "rush_play_s": 20
+        }
+      ]
+    },
+    "Marais": {
+      "edge": [
+        "tour",
+        "bac"
+      ],
+      "cost": 5,
+      "steps": [
+        {
+          "id": "roseaux",
+          "zone": "Marais",
+          "choice": "Sonder le fond ou suivre les bouées",
+          "effect": "Un chenal est balisé",
+          "distance": 130,
+          "play_s": 80,
+          "rush_play_s": 30
+        },
+        {
+          "id": "barge",
+          "zone": "Marais",
+          "choice": "Remorquer la barge ou vider la cale",
+          "effect": "La barge peut accoster",
+          "distance": 130,
+          "play_s": 80,
+          "rush_play_s": 30
+        }
+      ]
+    }
+  }
+}

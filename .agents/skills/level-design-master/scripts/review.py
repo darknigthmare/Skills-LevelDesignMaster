@@ -2,10 +2,21 @@
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path, PureWindowsPath
 
 import audit
+import campaign
+import cardturns
+import cover
+import extensions
+import footprint
+import gates
+import parcels
+import patrols
+import scene
+import streaming
 import checkpoints
 import choices
 import clearance
@@ -31,6 +42,28 @@ import traces
 import world
 from audit import check, fields, named, number, unique
 
+PRODUCTION = {"extensions": extensions,
+              "footprint": footprint,
+              "scene": scene,
+              "campaign": campaign,
+              "cover": cover,
+              "patrols": patrols,
+              "streaming": streaming,
+              "gates": gates,
+              "parcels": parcels,
+              "cardturns": cardturns}
+GUIDANCE = {
+    "extensions": "Comparer les contraintes sans solution et les coûts. Retester en priorité le trajet direct.",
+    "footprint": "Suivre le tracé à pied. Vérifier la concentration des décisions et l’utilité de chaque retour.",
+    "scene": "Vérifier la scène chargée, les coordonnées monde et les déclencheurs avant de déplacer les objets.",
+    "campaign": "Reprendre la branche courte et le premier prérequis bloqué. Exclure les quêtes annexes.",
+    "cover": "Tester la posture à l’arrivée et la continuité de la protection jusqu’à l’abri suivant.",
+    "patrols": "Rejouer les limites des créneaux. Vérifier le refuge et la durée d’attente avant le prochain passage.",
+    "streaming": "Avancer le chargement du secteur tardif, puis vérifier le chevauchement en mémoire sur le retour.",
+    "gates": "Rejouer la première porte en défaut avec des relevés plus fréquents, puis tester le virage coupé.",
+    "parcels": "Déplacer le premier bâtiment et essayer une autre orientation en conservant les accès.",
+    "cardturns": "Vérifier le premier tour sans action légale, les cibles, le coût et les effets encore possibles.",
+}
 TOOLS = {"plan": audit.audit, "scope": scope.audit, "grid": grid.audit, "population": population.audit,
          "encounters": encounters.audit, "racing": racing.audit,
          "economy": economy.simulate, "choices": choices.audit, "sightlines": sightlines.audit,
@@ -39,6 +72,7 @@ TOOLS = {"plan": audit.audit, "scope": scope.audit, "grid": grid.audit, "populat
          "openings": openings.audit, "jumps": jumps.audit, "clearance": clearance.audit,
          "staging": staging.audit, "spawns": spawns.audit, "extraction": extraction.audit,
          "logistics": logistics.audit}
+TOOLS.update({key: module.audit for key, module in PRODUCTION.items()})
 LABELS = {"plan": "Parcours", "scope": "Dimensions", "grid": "Passages", "population": "Implantation",
           "encounters": "Menaces", "racing": "Conduite", "economy": "Économie",
           "choices": "Décisions", "runs": "Parties", "traces": "Transitions",
@@ -48,6 +82,16 @@ LABELS = {"plan": "Parcours", "scope": "Dimensions", "grid": "Passages", "popula
           "openings": "Main de départ", "jumps": "Sauts", "clearance": "Déplacement 3D",
           "staging": "Placement", "spawns": "Départs multijoueurs",
           "extraction": "Extraction", "logistics": "Logistique"}
+LABELS.update({"extensions": "Agrandissement",
+               "footprint": "Espace parcouru",
+               "scene": "Scène chargée",
+               "campaign": "Campagne",
+               "cover": "Abris",
+               "patrols": "Patrouilles",
+               "streaming": "Chargement du monde",
+               "gates": "Portes de course",
+               "parcels": "Parcelles",
+               "cardturns": "Tours de cartes"})
 ROUTES = {"main": "Découverte", "rush": "Direct", "explore": "Exploration"}
 
 # Une première manipulation à tenter. Conserver tous les diagnostics avec leur contexte.
@@ -106,6 +150,12 @@ TRIAGE = [
 def first_check(issues):
     if not issues:
         return None
+    for i in issues:
+        if i["code"] in ("CHAPTER_TRAP", "CAMPAIGN_BLOCKED", "WRONG_SCENE", "MISSING_ANCHOR",
+                          "PATH_ANCHOR", "CHAPTER_TIME", "PATH_LENGTH", "SHRUNK"):
+            return f"{i['code']} — {GUIDANCE[i['tool']]}"
+    if issues[0]["tool"] in GUIDANCE:
+        return f"{issues[0]['code']} — {GUIDANCE[issues[0]['tool']]}"
     for codes, action in TRIAGE:
         match = next((i for i in issues if i["code"] in codes.split()), None)
         if match:
@@ -191,8 +241,43 @@ def reconcile(runs, log, issues):
     return pairs
 
 
+def link_case(link, inputs, reports, issues):
+    """Recouper le même parcours en conception, en géométrie et dans la scène."""
+    fields(link, "distance_tolerance anchors campaign_route", "", "Raccords")
+    keys = {"extensions", "footprint", "scene", "campaign"}
+    check(keys <= reports.keys(), "Le raccord demande extensions, footprint, scene et campaign")
+    tolerance = number(link["distance_tolerance"], "distance_tolerance")
+    anchors, route = link["anchors"], link["campaign_route"]
+    check(isinstance(anchors, dict) and len(anchors) >= 2 and named(route), "Raccords incomplets")
+    shape, live = reports["footprint"], reports["scene"]
+    check(shape["unit"] == live["unit"] == reports["extensions"]["unit"] and
+          len(shape["path"][0]) == inputs["scene"]["dimensions"], "Dimensions ou unités incompatibles")
+    routes = {r["id"]: r["active_s"] for c in inputs["campaign"]["chapters"] for r in c["routes"]}
+    check(route in routes, "Branche de campagne inconnue")
+    proposed = reports["extensions"]["proposal"]
+    base = proposed["plan"] if proposed else inputs["extensions"]["base"]
+    ordered = []
+    for key, index in anchors.items():
+        check(key in inputs["scene"]["anchors"] and key in base["main"] and
+              type(index) is int and 0 <= index < len(shape["path"]), f"Raccord inconnu • {key}")
+        ordered.append((base["main"].index(key), index))
+        match = live["matches"].get(key)
+        if match and math.dist(match["actual"], shape["path"][index]) > match["tolerance"] + 1e-8:
+            issues.append(dict(tool="scene", code="PATH_ANCHOR", detail=f"{key} • hors du sommet {index} du trajet"))
+    indices = [index for _, index in sorted(ordered)]
+    check(indices == sorted(set(indices)), "Respecter l’ordre des repères sur le trajet")
+    if proposed:
+        after = proposed["after"]
+        if abs(after["distance"] - shape["distance"]) > tolerance + 1e-8:
+            issues.append(dict(tool="footprint", code="PATH_LENGTH",
+                               detail=f"Tracé de {shape['distance']:.2f} {shape['unit']} pour {after['distance']:g} prévus"))
+        if routes[route] is None or abs(after["main_s"] - routes[route]) > .5:
+            issues.append(dict(tool="campaign", code="CHAPTER_TIME",
+                               detail=f"{route} • reprendre les {after['main_s']:g} s actives de la proposition"))
+
+
 def check_case(root, case, mode):
-    fields(case, "id", " ".join(TOOLS) + " before runs traces min_discoveries max_drop_pct", "Cas")
+    fields(case, "id", " ".join(TOOLS) + " before runs traces min_discoveries max_drop_pct link", "Cas")
     check(any(k in case for k in TOOLS), "Au moins un contrôle requis")
     if set(case) & {"before", "runs", "traces", "min_discoveries"}:
         check("plan" in case, "Un plan courant est requis")
@@ -211,11 +296,17 @@ def check_case(root, case, mode):
                 issue = dict(code="PLAYTEST", detail=issue)
             issues.append(dict(tool=key, **issue))
 
+    inputs = {}
     for key, run in TOOLS.items():
         if key not in case:
             continue
         data = load(root, case[key])
+        inputs[key] = data
         include(key, run(data))
+        if key == "scene" and results[key]["source"] == "synthetic":
+            notes.append("Capture simulée. Contrôler les positions et les quantités après le chargement en jeu.")
+        if key == "extensions":
+            notes.append("La proposition est un plan de travail. Mesurer les choix et les deux vitesses dans la scène.")
         if key in ("pacing", "checkpoints") and "match_route" in data:
             check("plan" in case, "match_route exige un plan dans le même cas")
             ref = data["match_route"]
@@ -246,6 +337,8 @@ def check_case(root, case, mode):
                     sensitivity["half_action_time_s"] < plan["targets"]["main_min_s"]):
                 notes.append("Des actions deux fois plus rapides font passer la découverte sous "
                              "la cible. Chronométrer les interactions les plus longues.")
+    if "link" in case:
+        link_case(case["link"], inputs, results, issues)
     if "before" in case:
         old = load(root, case["before"])
         row["before"] = audit.audit(old)
@@ -342,7 +435,9 @@ def render(result):
             for place in item["placements"]:
                 lines.append(f"  {key} • variante pauvre • +{place['count']} avant {place['stage']}")
         for key, data in row["results"].items():
-            if key in ("pacing", "checkpoints", "seeds", "openings"):
+            if key in PRODUCTION:
+                lines.extend("  " + s for s in PRODUCTION[key].render(data).splitlines())
+            elif key in ("pacing", "checkpoints", "seeds", "openings"):
                 show = {"pacing": pacing, "checkpoints": checkpoints, "seeds": seeds, "openings": openings}[key]
                 lines.extend("  " + s for s in show.render(data).splitlines())
             elif key == "jumps":

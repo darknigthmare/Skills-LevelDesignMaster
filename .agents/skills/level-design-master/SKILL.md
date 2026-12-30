@@ -30,6 +30,8 @@ Pour un genre absent, décrire une séquence réelle en cinq points. Que sait le
 
 ## 3. Fixer la durée et en déduire l’espace
 
+Si une mission est trop courte ou condensée, suivre la [méthode d’agrandissement et de vérification](references/production.md). À partir du niveau existant, comparer plusieurs séquences jouables, exporter la proposition retenue et l’implémenter dans la source du jeu. Relever ensuite le vrai tracé, les repères et les populations après chargement. Vérifier la durée de la branche la plus courte sans additionner les variantes ni les quêtes annexes. Conserver les contraintes du projet, en particulier les lieux à l’échelle réelle.
+
 Privilégier la demande, les contraintes établies et les relevés de niveaux comparables du projet. Si rien ne fixe l’échelle, choisir et annoncer une hypothèse révisable pour avancer. Pour une **mission complète d’action solo à pied** sans autre indication, essayer 20 à 28 minutes actives en découverte et vérifier tout passage direct sous 9 minutes. Réserver ce point de départ à ce cas. Le remplacer dès qu’une meilleure indication existe. Respecter les séquences brèves voulues et les itinéraires experts intentionnels.
 
 1. Budgéter séparément le parcours principal en découverte, la traversée rapide autorisée et l’exploration avec ses détours et retours. Isoler attente, cinématique, chargement, mort et répétition. Compter une course sous le feu une seule fois.
@@ -60,6 +62,8 @@ Quand tout paraît condensé, échantillonner le départ, les carrefours, les de
 - Pour du procédural, générer d’abord le chemin critique et ses dépendances, puis les branches et l’habillage. Mesurer plusieurs graines fixes et des cas extrêmes. Conserver les graines en échec, corriger la règle et vérifier les raccords entre zones chargées.
 
 ## 6. Tester, corriger et rejouer
+
+Selon la mécanique, ouvrir les contrôles d’[abris](references/abris.md), de [rondes](references/patrouilles.md), de [chargement à grande vitesse](references/chargement.md), de [portes de circuit](references/portes.md), de [parcelles constructibles](references/parcelles.md) ou de [tours de cartes](references/tours.md). Pour comparer un projet au jeu chargé, voir la [capture depuis le moteur](references/scene.md) et le [cas des îlots](assets/review-production.json).
 
 Choisir les contrôles applicables. Pour les parcours à départ et fin, utiliser le [contrat des plans](references/audit.md) avec le [prototype](assets/before.json), la [mission remaniée](assets/after.json), le [metroidvania avec dash](assets/metroidvania.json) ou le [puzzle VR](assets/vr.json). Pour les volumes et quantités, voir le [plan du quai](assets/population.json). Pour les coûts et prérequis, examiner la [colonie](assets/builder.json) ou le [duel de cartes](assets/cards.json). Produire les données du projet à partir des sources réelles disponibles. Garder les exemples intacts. Résoudre les chemins depuis ce dossier de skill et passer les fichiers du jeu par chemin absolu.
 

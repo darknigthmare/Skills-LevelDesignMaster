@@ -1,0 +1,172 @@
+{
+  "name": "Les îlots • chargement du chenal",
+  "scene": "îlots",
+  "phase": "pompe amorcée",
+  "unit": "m",
+  "dimensions": 2,
+  "tolerance": 1,
+  "min_span_pct": 95,
+  "anchors": {
+    "quai": {
+      "role": "départ",
+      "at": [
+        12,
+        12
+      ],
+      "active": true
+    },
+    "écluse": {
+      "role": "commande",
+      "at": [
+        202,
+        162
+      ],
+      "active": true
+    },
+    "tour": {
+      "role": "commande",
+      "at": [
+        352,
+        352
+      ],
+      "active": true
+    },
+    "bac": {
+      "role": "sortie",
+      "at": [
+        392,
+        352
+      ],
+      "active": true
+    },
+    "treuil": {
+      "role": "décor",
+      "at": [
+        164,
+        10
+      ],
+      "active": true
+    }
+  },
+  "limits": {
+    "commande": {
+      "loaded": [
+        2,
+        2
+      ],
+      "active": [
+        2,
+        2
+      ]
+    },
+    "décor": {
+      "loaded": [
+        2,
+        4
+      ],
+      "active": [
+        2,
+        4
+      ]
+    },
+    "ennemi": {
+      "loaded": [
+        2,
+        3
+      ],
+      "active": [
+        1,
+        1
+      ]
+    }
+  },
+  "capture": {
+    "scene": "îlots",
+    "phase": "pompe amorcée",
+    "unit": "m",
+    "build": "simulation-03",
+    "source": "synthetic",
+    "entities": [
+      {
+        "id": "quai",
+        "role": "départ",
+        "at": [
+          12,
+          12
+        ],
+        "active": true,
+        "placeholder": false
+      },
+      {
+        "id": "écluse",
+        "role": "commande",
+        "at": [
+          202,
+          162
+        ],
+        "active": true,
+        "placeholder": false
+      },
+      {
+        "id": "tour",
+        "role": "commande",
+        "at": [
+          352,
+          352
+        ],
+        "active": true,
+        "placeholder": false
+      },
+      {
+        "id": "bac",
+        "role": "sortie",
+        "at": [
+          392,
+          352
+        ],
+        "active": true,
+        "placeholder": false
+      },
+      {
+        "id": "treuil",
+        "role": "décor",
+        "at": [
+          164,
+          10
+        ],
+        "active": true,
+        "placeholder": false
+      },
+      {
+        "id": "bouée",
+        "role": "décor",
+        "at": [
+          190,
+          226
+        ],
+        "active": true,
+        "placeholder": false
+      },
+      {
+        "id": "guetteur",
+        "role": "ennemi",
+        "at": [
+          182,
+          268
+        ],
+        "active": true,
+        "placeholder": false
+      },
+      {
+        "id": "renfort",
+        "role": "ennemi",
+        "at": [
+          233,
+          301
+        ],
+        "active": false,
+        "placeholder": false
+      }
+    ]
+  }
+}

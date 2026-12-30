@@ -1,0 +1,28 @@
+{
+  "name": "Marché des salines • réserver la future halle",
+  "rows": [
+    "#######",
+    "#...###",
+    "#...###",
+    "S=====#",
+    "##..###",
+    "##..###",
+    "#######"
+  ],
+  "access": {"embarcadère": [5, 3]},
+  "build": {
+    "fournil": {
+      "size": [2, 2],
+      "entrances": [[0, 2]],
+      "rotations": [0, 180]
+    }
+  },
+  "expand": {
+    "halle": {
+      "size": [2, 3],
+      "entrances": [[2, 2], [2, 1]],
+      "rotations": [0, 90]
+    }
+  },
+  "max_steps": 6
+}

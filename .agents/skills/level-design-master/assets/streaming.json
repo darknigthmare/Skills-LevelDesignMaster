@@ -1,0 +1,33 @@
+{
+  "name": "Navette des falaises • accélération et retour au port",
+  "budget_mib": 640,
+  "rate_mib_s": 64,
+  "warmup_ms": 2400,
+  "route": [[0, 0], [200, 10000], [600, 20000], [900, 30000]],
+  "zones": [
+    {
+      "id": "port",
+      "transfer_mib": 128, "resident_mib": 180, "latency_ms": 100,
+      "lead_m": 100, "hold_m": 50,
+      "visits": [[0, 200], [800, 900]]
+    },
+    {
+      "id": "carrière",
+      "transfer_mib": 192, "resident_mib": 210, "latency_ms": 100,
+      "lead_m": 100,
+      "visits": [[180, 430]]
+    },
+    {
+      "id": "tunnel",
+      "transfer_mib": 192, "resident_mib": 240, "latency_ms": 250,
+      "lead_m": 160,
+      "visits": [[400, 680]]
+    },
+    {
+      "id": "viaduc",
+      "transfer_mib": 96, "resident_mib": 160,
+      "lead_m": 120,
+      "visits": [[650, 770]]
+    }
+  ]
+}

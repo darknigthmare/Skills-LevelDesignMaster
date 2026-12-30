@@ -49,6 +49,33 @@ Le rapport interactif fonctionne hors connexion. Changer le délai, comparer un 
 
 > $level-design-master Repère ce que je peux déjà voir et utiliser depuis le départ. Cartographie les temps vers le ravitaillement avec les collisions réelles. Compare deux répartitions à quantité égale puis teste le trajet sans le butin optionnel. Conserve les temps de respiration voulus, corrige les blocages et reteste le secteur qui perd le plus.
 
+## Agrandir un niveau puis vérifier ce que le jeu charge
+
+Sur le prototype fictif des îlots, [le lot de production](.agents/skills/level-design-master/assets/review-production.json) compare douze combinaisons de séquences jouables. Le plan proposé passe de **2 min 10 à 11 min 10** en découverte. La voie directe prend **5 min**. La cible de ce scénario correspond à une courte mission. Les durées et les coûts restent des hypothèses jusqu’à la réalisation et aux essais.
+
+Depuis `.agents/skills/level-design-master`, utiliser Python 3.9 ou plus récent. La première commande produit un rapport hors ligne. La deuxième crée un nouveau plan uniquement si une proposition respecte les contraintes et le budget. La troisième le vérifie à nouveau.
+
+```sh
+python scripts/review.py assets/review-production.json --html production.html
+python scripts/export_plan.py assets/extensions.json proposition.json
+python scripts/audit.py proposition.json
+```
+
+| Contrôle | Application |
+|---|---|
+| [Agrandissement](.agents/skills/level-design-master/references/extensions.md) | Insérer des séquences jouables en préservant les raccourcis et les cibles de durée. |
+| [Espace parcouru](.agents/skills/level-design-master/references/empreinte.md) | Distinguer terrain nouveau et retours dans les mêmes cellules en 2D et 3D. |
+| [Scène chargée](.agents/skills/level-design-master/references/scene.md) | Comparer repères, échelle, accessoires et populations actives à un instantané du moteur. |
+| [Campagne](.agents/skills/level-design-master/references/campagne.md) | Estimer la durée des branches compatibles et repérer les prérequis impossibles. |
+| [Abris](.agents/skills/level-design-master/references/abris.md) | Comparer le trajet le plus court et l’exposition continue entre deux abris. |
+| [Patrouilles](.agents/skills/level-design-master/references/patrouilles.md) | Mesurer le créneau de passage entre les rondes et la marge d’erreur. |
+| [Chargement du monde](.agents/skills/level-design-master/references/chargement.md) | Anticiper les cellules à charger à pleine vitesse et chiffrer le pic mémoire. |
+| [Portes de course](.agents/skills/level-design-master/references/portes.md) | Vérifier l’ordre des portes, le sens et les raccourcis sur un tour enregistré. |
+| [Parcelles](.agents/skills/level-design-master/references/parcelles.md) | Tester les empreintes des bâtiments, les accès et la place pour une extension. |
+| [Tours de cartes](.agents/skills/level-design-master/references/tours.md) | Distinguer les cartes abordables des actions légales et vérifier une suite de tours. |
+
+La [méthode de production](.agents/skills/level-design-master/references/production.md) explique comment passer du plan au moteur. L’[adaptateur JavaScript](.agents/skills/level-design-master/scripts/capture.mjs) aide à relever les positions et les quantités réelles. En C#, GDScript ou C++, exporter le même format JSON. Le rapport recoupe les mesures et indique où intervenir. Les données d’exemple sont synthétiques.
+
 ## Dix contrôles à choisir selon le problème
 
 | Mesure | Utilité |
@@ -167,6 +194,7 @@ python scripts/choices.py assets/choices.json
 python scripts/traces.py assets/after.json assets/traces.json
 python scripts/review.py assets/review.json --json
 python scripts/review.py assets/review-ten.json --json
+python scripts/review.py assets/review-production.json --json
 ```
 
 Pour observer un échec attendu, lancer `python scripts/audit.py assets/before.json`. Le code de sortie est 1. Ajouter `--json` aux commandes d’analyse pour obtenir le détail par segment ou par profil.

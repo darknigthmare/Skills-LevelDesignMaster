@@ -1,0 +1,15 @@
+{
+  "name": "Le théâtre des automates • passage en coulisses",
+  "horizon_ms": 12000,
+  "min_margin_ms": 500,
+  "patrols": {
+    "ouvreuse": {"period_ms": 6000, "watch": {"vestibule": [[2500, 6000]]}},
+    "projecteur": {"period_ms": 6000, "watch": {"scène": [[0, 3500]]}},
+    "régisseur": {"period_ms": 12000, "watch": {"sortie": [[0, 5000], [8500, 12000]]}}
+  },
+  "route": [
+    {"zone": "vestibule", "duration_ms": 1500},
+    {"zone": "scène", "duration_ms": 1500, "refuge_ms": 2500},
+    {"zone": "sortie", "duration_ms": 2000}
+  ]
+}

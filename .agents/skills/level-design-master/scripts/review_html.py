@@ -149,6 +149,10 @@ def rhythm(data):
 
 
 def details(key, data, row, labels):
+    if key in ("extensions", "footprint", "scene", "campaign", "cover", "patrols",
+               "streaming", "gates", "parcels", "cardturns"):
+        import production_html
+        return production_html.details(key, data)
     if key == "pacing":
         return rhythm(data)
     if key == "checkpoints":

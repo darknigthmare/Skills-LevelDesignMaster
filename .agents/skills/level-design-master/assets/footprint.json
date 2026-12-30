@@ -1,0 +1,75 @@
+{
+  "name": "Les îlots • traversée à pied",
+  "unit": "m",
+  "cell": [
+    60,
+    60
+  ],
+  "origin": [
+    0,
+    0
+  ],
+  "path": [
+    [
+      12,
+      12
+    ],
+    [
+      162,
+      12
+    ],
+    [
+      162,
+      162
+    ],
+    [
+      202,
+      162
+    ],
+    [
+      202,
+      312
+    ],
+    [
+      352,
+      312
+    ],
+    [
+      352,
+      352
+    ],
+    [
+      392,
+      352
+    ]
+  ],
+  "decisions": {
+    "Modifier la grue": [
+      162,
+      12
+    ],
+    "Gérer la patrouille": [
+      162,
+      162
+    ],
+    "Choisir la voie d’eau": [
+      202,
+      312
+    ],
+    "Déployer l’échelle": [
+      352,
+      312
+    ],
+    "Régler la tour": [
+      352,
+      352
+    ]
+  },
+  "targets": {
+    "min_cells": 12,
+    "max_revisit_pct": 15,
+    "radius": 55,
+    "max_local": 2,
+    "min_extent": 400
+  }
+}
