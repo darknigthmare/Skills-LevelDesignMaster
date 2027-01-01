@@ -1,6 +1,6 @@
 ---
 name: level-design-master
-description: Concevoir, agrandir, implémenter et tester des niveaux et systèmes de jeu 2D, 2.5D, 3D, VR ou AR. Utiliser pour level design, LD, maps, missions, FPS, circuits, arènes, mondes ouverts, builders, gestion, stratégie, TCG, RPG, arcade, rythme, puzzles, procédural et jeux hybrides. Déclencher aussi pour dosage et placement des props, ennemis, PNJ, butin, bâtiments, obstacles ou cartes, cohérence du gameplay, difficulté, progression, playtests, « niveau microscopique », « trop condensé », « durée de vie », « agrandis la map » ou « qualité AAA » appliquée au jeu. Écarter les tâches sans rapport avec une expérience jouable.
+description: Concevoir, agrandir, implémenter et tester des niveaux et systèmes de jeu 2D, 2.5D, 3D, VR ou AR. Utiliser pour level design, LD, maps, missions, FPS, circuits, arènes, mondes ouverts, builders, gestion, stratégie, TCG, RPG, arcade, rythme, puzzles, procédural et jeux hybrides. Comparer des niveaux de référence et analyser les retours joueurs. Déclencher aussi pour dosage et placement des props, ennemis, PNJ, butin, bâtiments, obstacles ou cartes, cohérence du gameplay, difficulté, progression, playtests, « niveau microscopique », « trop condensé », « durée de vie », « agrandis la map » ou « qualité AAA » appliquée au jeu. Écarter les tâches sans rapport avec une expérience jouable.
 ---
 
 # Level Design Master
@@ -21,6 +21,8 @@ Identifier la boucle réellement demandée, la caméra, l’unité de progressio
 Pour un genre absent, décrire une séquence réelle en cinq points. Que sait le joueur, que peut-il faire, qu’est-ce qui s’y oppose, comment voit-il l’effet et que peut-il faire ensuite ? Tester une option viable, un choix différent et la récupération après erreur. Remplacer les ennemis par des contraintes crédibles si l’expérience est pacifique.
 
 ## 2. Établir le diagnostic
+
+Pour une création, une refonte ou une comparaison, consulter le [corpus de jeux](references/corpus.md) sur le problème identifié. Choisir une situation du même genre et une approche complémentaire, par exemple `python scripts/corpus.py --probleme respiration --limite 2`. Distinguer observation, avis individuel et hypothèse. Transposer une décision dans une situation originale, préciser ce qui ne convient pas à ce jeu et tester la variante contre le niveau initial. Ne pas déduire une durée ou un quota universel de ces références.
 
 Pour une mission complète ou plusieurs systèmes liés, utiliser [l’atelier de mission](references/estuaire.md) comme fil conducteur. Si des outils de quêtes, de fidélité, de cartographie, de rendu ou de production d’assets existent, préparer les [échanges ciblés](references/partenaires.md) à partir des entrées locales du jeu.
 

@@ -1,5 +1,7 @@
 # Calibrer la durée sur des niveaux comparables
 
+Pour identifier un mécanisme à essayer, voir le [corpus de jeux et de retours](corpus.md). Ses fiches ne contiennent pas de sessions chronométrées comparables. Constituer les relevés ci-dessous à partir de véritables parcours dont les conditions sont connues.
+
 ```sh
 python scripts/benchmarks.py assets/benchmarks.json --json
 ```

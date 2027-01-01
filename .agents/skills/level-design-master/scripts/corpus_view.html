@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Atlas du level design · Études de jeux</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e30;--muted:#526667;--pine:#0b574c;--paper:#f6f5ee;--border:#d9ded6;--orange:#fbb567;--rust:#994220;--base:#132f33}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 system-ui, sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+a{color:var(--pine);text-underline-offset:3px}
+button,input,select{border:1px solid #bdcbc6;background:#fff;border-radius:7px;min-height:42px;padding:8px 13px;max-width:100%}
+button{font-weight:620;font-size:14px}
+button:hover,a:hover{color:#8e3915;background:#fff2dc}
+:focus-visible{outline:3px solid #cb6218;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,.num{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.04em}
+h1{font-size:clamp(35px,4.2vw,66px);margin:14px 0}
+h2{font-size:clamp(30px,3vw,49px)}
+h3{font-size:16px}
+small,.small{font-size:13px;color:var(--muted)}
+main,header>div{max-width:1450px;padding-inline:clamp(16px,4.1vw,68px);margin:auto}
+header{background:var(--base);color:#fffdf6;overflow:hidden}
+header>div{position:relative;padding-block:31px}
+header .caption{color:#b4d7cc}
+header b{color:#ffca88}
+#map{position:absolute;width:52%;height:100%;right:0;top:0;pointer-events:none}
+header .intro{position:relative;max-width:68%;text-shadow:0 2px 6px var(--base)}
+.caption,label,.tag,.flag{font:700 11px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.105em}
+nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{padding:18px 0 13px;justify-content:space-between}
+#pickers{display:grid;grid-template-columns:1.3fr 1fr 1.18fr .8fr;gap:13px}
+label{min-width:0;color:var(--muted)}
+label input,label select{display:block;width:100%;font:400 15px/1.3 system-ui;margin-top:6px;letter-spacing:normal}
+#projectLabel{display:flex;align-items:center;gap:12px;flex:1}
+#project{max-width:425px;margin:0}
+#orientation:empty{display:none}
+#quick{margin-top:13px;gap:7px}
+#quick button{font-size:13px;min-height:31px;padding:4px 11px;background:transparent;border-radius:20px}
+#quick button:hover{background:#e6eee8}
+#orientation{margin-top:15px;padding:16px 21px;background:#e6eee8;border-left:3px solid var(--pine);font-size:15px}
+#orientation p+p,#orientation p+details{margin-top:7px}
+details summary{cursor:pointer;font-weight:620}
+#desk{display:grid;grid-template-columns:minmax(275px,29%) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+aside,article,dialog{background:white;border:1px solid var(--border);border-radius:13px;min-width:0}
+aside{position:sticky;top:14px;overflow:hidden}
+aside .row{padding:14px 17px;border-bottom:1px solid var(--border);justify-content:space-between}
+#results{max-height:min(75vh,820px);overflow-y:auto;scrollbar-color:#97b9ad transparent}
+#results button{border:0;border-bottom:1px solid #e8ebe4;display:block;text-align:left;width:100%;border-radius:0;padding:13px 18px;font-size:16px;line-height:1.3}
+#results button span{display:block;font-size:13px;font-weight:420;color:var(--muted);margin-top:4px}
+#results button[aria-current=true]{background:var(--ink);color:white;box-shadow:inset 4px 0 var(--orange)}
+#results button[aria-current=true] span{color:#c3dad5}
+#results button:focus-visible{outline-offset:-4px}
+#shortlist{position:sticky;top:0;background:#f6e8cd;padding:10px;border-radius:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;z-index:2}
+#shortlist[hidden],[hidden]{display:none!important}
+#shortlist span{font-size:14px;flex:1}
+article{overflow:hidden;scroll-margin-top:85px}
+.heading{padding:24px clamp(18px,2.4vw,36px);background:#fff;position:relative;border-bottom:1px solid var(--border)}
+.heading .row{justify-content:space-between}
+.heading h2{margin:15px 0 9px}
+.heading .scene{font-size:18px;color:var(--muted);font-family:Georgia,serif;font-style:italic;line-height:1.35}
+.caption{color:var(--pine)}
+.actions{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+.solid{background:var(--pine);color:white;border-color:var(--pine)}
+.solid:hover{background:#113d3d;color:#fff}
+.tag,.flag{display:inline-block;background:#e9f1eb;padding:4px 7px;border-radius:4px;letter-spacing:.055em;font-size:10px;color:var(--pine)}
+.flag{background:#ffedd6;color:#89400c}
+.grid{display:grid;grid-template-columns:1fr 1fr;padding:0 clamp(18px,2.4vw,36px);gap:0 26px}
+.part{padding:19px 0;border-bottom:1px solid var(--border)}
+.part h3{display:flex;gap:9px;align-items:baseline;color:var(--pine);margin-bottom:6px}
+.part em{color:var(--rust);font:600 12px ui-monospace,monospace}
+.part p{font-size:15.5px}
+.sources{padding:22px clamp(18px,2.4vw,36px);background:#fcfcf8}
+.sources .ref{margin-top:15px;font-size:14.5px}
+.ref p{margin-top:3px}
+.ref a{margin-left:7px}
+footer{justify-content:space-between;padding:18px 0 32px}
+#empty{padding:20px}
+dialog{max-width:min(920px,94vw);max-height:88vh;padding:22px;color:var(--ink);overflow-wrap:anywhere}
+dialog::backdrop{background:#122c30ab}
+dialog h2{font-size:32px}
+dialog .top{justify-content:space-between;padding-bottom:15px}
+dialog p,dialog li{margin:10px 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px;border-top:1px solid var(--border)}
+th{color:var(--pine);background:#e8f0eb}
+td+td{border-left:1px solid var(--border)}
+textarea{width:100%;font-size:15px;min-height:42vh;background:#f7f8f2;border:1px solid #b1c6be;padding:14px;resize:vertical}
+#modal:has(textarea){width:860px}
+#bottom{margin-top:13px}
+#back{display:none}
+@media(max-width:980px){
+ #pickers{grid-template-columns:1fr 1fr}
+ #projectLabel{min-width:min(100%,440px)}
+ .grid{grid-template-columns:1fr}
+ #desk{grid-template-columns:260px minmax(0,1fr);gap:12px}
+ #map{width:45%}
+}
+@media(max-width:730px){
+ header>div{padding-block:19px}
+ #map{opacity:.42;width:63%}
+ header .intro{max-width:100%}
+ header .row{font-size:13px;gap:5px}
+ nav{gap:9px;padding-top:12px}
+ #projectLabel{display:block}
+ #project{margin-top:6px;max-width:100%}
+ #pickers{gap:10px}
+ #desk{display:block;margin-top:14px}
+ aside{position:static}
+ #results{max-height:195px}
+ #results button{padding:11px 14px}
+ #results button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ article{margin-top:13px;scroll-margin-top:8px}
+ .heading{padding-top:16px}
+ .actions{margin-top:14px}
+ #shortlist{position:static}
+ #back{display:inline}
+ dialog{padding:14px}
+ th,td{font-size:14px;padding:8px}
+ label select,label input{font-size:16px;padding:8px}
+}
+</style>
+<header><div>
+<svg id="map" viewBox="0 0 680 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
+<div class="intro"><div class="caption">Level Design Master &nbsp; / &nbsp; Études de terrain</div>
+<h1>Atlas du level design</h1>
+<div id="stats" class="row"></div></div></div></header>
+<main>
+<nav>
+<label id="projectLabel" hidden>Projet<select id="project"></select></label>
+<div class="row"><button id="about">Comment lire l’atlas</button><button id="reset">Réinitialiser</button></div>
+</nav>
+<div id="pickers">
+<label>Recherche<input type="search" id="search" placeholder="Jeu, genre, objet, situation…"></label>
+<label>Famille<select id="family"></select></label><label>Problème à résoudre<select id="topic"></select></label>
+<label>Source présente<select id="kind"></select></label></div>
+<div id="quick" class="row"><span class="small">Essayer un diagnostic</span></div>
+<section id="orientation"></section>
+<div id="shortlist" hidden></div>
+<div id="desk">
+<aside><div class="row"><b id="counter" aria-live="polite"></b><span class="caption">Références</span></div><div id="results"></div></aside>
+<article id="detail"></article></div>
+<footer><span class="small">Lecture hors ligne · Les sources externes s’ouvrent à la demande.</span>
+<div class="row"><button id="back">Retour aux filtres</button><button id="export">Exporter la sélection en JSON</button></div></footer>
+</main>
+<dialog id="modal"><div class="row top"><h2 id="modalTitle"></h2><button id="close" aria-label="Fermer">Fermer ×</button></div><div id="body"></div><div class="row" id="bottom"></div></dialog>
+<script type="application/json" id="data">@@CORPUS@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),db=JSON.parse($("data").textContent),games=db.games,projects=db.projects;
+const el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n};
+function button(txt,fn,cls){let b=el("button",txt,cls);b.type="button";b.onclick=fn;return b}
+function link(txt,url){let a=el("a",txt+" ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
+const norm=v=>v.toLowerCase().replaceAll("œ","oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const byID=new Map(games.map(g=>[g.id,g])),byName=(a,b)=>a.game.localeCompare(b.game,"fr");
+function cartography(){
+ let lines="";
+ for(const [x,y,a,b] of [[437,170,135,105],[640,30,133,91],[210,25,78,56]]){
+  for(let j=1;j<=15;j++){
+   let coords=[];
+   for(let i=0;i<120;i++){
+    let t=i*Math.PI/60, r=(.14+j*.077)*(1+.11*Math.sin(3*t+x)+.07*Math.sin(5*t+j/10)+.02*Math.sin(12*t));
+    coords.push((x+a*r*Math.cos(t)+r*19*Math.sin(t)).toFixed(1)+","+(y+b*r*Math.sin(t)).toFixed(1));
+   }
+   lines+='<polygon points="'+coords.join(" ")+'" fill="none" stroke="#73b9ab" stroke-opacity="'+(j%4===0?.52:.25)+'" stroke-width="'+(j%4===0?1.6:.85)+'"/>';
+  }
+ }
+ $("map").innerHTML=lines+'<path d="M253 196 C351 192 301 52 395 90 S516 198 557 105 Q585 29 650 43" fill="none" stroke="#fbb567" stroke-width="2.6" stroke-dasharray="6 5"/><g fill="#fbb567" stroke="#132f33" stroke-width="3"><circle cx="395" cy="90" r="8"/><circle cx="557" cy="105" r="8"/><path d="M644 33h14v18h-14z"/></g>';
+}
+cartography();
+const refs=games.flatMap(g=>g.sources);
+for(const [n,t] of [[games.length,"jeux"],[db.families.length,"familles"],[new Set(refs.map(s=>s.url)).size,"sources"],[refs.filter(s=>s.type==="joueur").length,"avis individuels"]]){
+ let v=el("span");v.append(el("b",n)," "+t);if($("stats").childNodes.length)$("stats").append(" · ");$("stats").append(v);
+}
+function options(id,all,arr){
+ let menu=$(id);menu.add(new Option(all,""));
+ for(const x of arr)menu.add(new Option(x.title,x.id));
+}
+options("family","Toutes les familles",db.families);
+options("topic","Tous les problèmes",db.topics);
+options("kind","Toutes les sources",Object.entries(db.labels).map(([id,title])=>({id,title})));
+const statusNames={cible:"Correspondances proposées",incertain:"Genre à confirmer",hors:"Hors sélection"};
+if(projects.length){
+ $("projectLabel").hidden=false;
+ $("project").add(new Option("Tous les projets · "+projects.length+" dépôts",""));
+ for(let status of Object.keys(statusNames)){
+  let opt=el("optgroup"),list=projects.filter(p=>p.status===status).sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+  opt.label=statusNames[status]+" · "+list.length;
+  for(let p of list)opt.append(new Option(p.name,p.name));
+  $("project").append(opt);
+ }
+}
+const fields=[["design","Ce que fait le niveau"],["appeal","Pourquoi cela peut plaire"],["art","Composition visuelle"],["transfer","À essayer dans ton jeu"],["test","Comment le tester"],["trap","Piège à éviter"]];
+const index=new Map(games.map(g=>[g.id,norm([g.game,g.scene,g.year,...g.genres,...fields.map(([k])=>g[k]),...g.sources.map(s=>s.note)].join(" "))]));
+let rows=[],current="",pinned=null;
+const project=()=>projects.find(p=>p.name===$("project").value);
+const topic=()=>db.topics.find(p=>p.id===$("topic").value);
+for(let [id,label] of [["duree","Niveau trop court"],["respiration","Tout est condensé"],["decor","Placement des objets"],["menaces","Nombre d’ennemis"],["beaute","Beauté et lisibilité"]]){
+ if(db.topics.some(t=>t.id===id))$("quick").append(button(label,()=>{$("topic").value=id;filter()}));
+}
+function explain(){
+ let slot=$("orientation"),p=project(),t=topic();slot.replaceChildren();
+ $("quick").hidden=!!(p||t||$("family").value||$("kind").value||$("search").value);
+ if(p){
+  let n=el("p");n.append(p.url&&p.url.startsWith("https://github.com/")?link(p.name,p.url):p.name," · "+statusNames[p.status]+(p.focus?" · "+p.focus:""));
+  if(!p.cases.length)n.append(". Aucun rapprochement proposé. Retirer le filtre pour consulter les jeux.");
+  slot.append(n);
+ }
+ if(t){
+  let p=el("p");p.append(el("b","Diagnostic  ·  "),t.signal);slot.append(p);
+  if(t.duo)slot.append(el("p",t.duo));
+  let d=el("details");d.append(el("summary","Modification et essai comparatif"),el("p",t.action),el("p",t.test),el("p","Outils du guide  ·  "+t.tools.map(k=>k+".py").join("  /  "),"small"));
+  d.append(button("Voir le duo de référence",()=>compare(...t.games.slice(0,2).map(id=>byID.get(id)))));slot.append(d);
+ }
+}
+function filter(){
+ let p=project(),t=topic(),family=db.families.find(x=>x.id===$("family").value),kind=$("kind").value;
+ let terms=norm($("search").value).split(" ").filter(Boolean);
+ let ordered=p?p.cases:t?t.games:family?family.games:null;
+ rows=(ordered?ordered.map(id=>byID.get(id)):[...games].sort(byName)).filter(g=>
+  (!t||t.games.includes(g.id))&&(!family||family.games.includes(g.id))&&
+  (!kind||g.sources.some(s=>s.type===kind))&&(!$("search").value||terms.length>0)&&terms.every(w=>index.get(g.id).includes(w)));
+ $("counter").textContent=rows.length+" / "+games.length+" jeux";
+ $("export").disabled=!rows.length;
+ explain();
+ let list=$("results");list.replaceChildren();
+ for(const g of rows){
+  let b=button(g.game,()=>choose(g,true));b.dataset.id=g.id;
+  b.append(el("span",g.scene));list.append(b);
+ }
+ list.scrollTop=0;choose(rows[0],false);
+}
+function sources(g){
+ let box=el("section",null,"sources");
+ box.append(el("h3","Ce que disent les sources"),el("p","Un avis individuel rapporte une expérience. Les pistes de conception et les essais proposés sont notre interprétation.","small"));
+ for(let s of [...g.sources].sort((a,b)=>Number(b.type==="joueur")-Number(a.type==="joueur"))){
+  let d=el("div",null,"ref");d.append(el("span",db.labels[s.type],s.type==="joueur"?"flag":"tag"),link(s.by,s.url),el("p",s.note));box.append(d);
+ }
+ return box;
+}
+function choose(g,scroll){
+ current=g?.id||"";
+ for(let b of $("results").children)b.setAttribute("aria-current",String(b.dataset.id===current));
+ let root=$("detail");root.replaceChildren();updateBar();
+ if(!g){
+  let d=el("div");d.id="empty";d.append(el("h3","Aucune fiche pour ces filtres"),el("p","Retirer un critère ou ouvrir toute la collection."),button("Tout afficher",reset));root.append(d);return;
+ }
+ let h=el("div",null,"heading"),meta=el("div",null,"row"),tags=el("div",null,"row");
+ for(let t of g.genres)tags.append(el("span",t.replaceAll("-"," "),"tag"));
+ meta.append(tags,el("span",String(g.year),"caption"));
+ let actions=el("div",null,"actions");
+ actions.append(button("Préparer une consigne",()=>brief([g]),"solid"),button(!pinned?"Comparer avec…":pinned===g?"Retirer de la comparaison":"Comparer les deux",()=>{
+  if(pinned&&pinned!==g)compare(pinned,g);
+  else{pinned=pinned===g?null:g;choose(g,false)}
+ }));
+ h.append(meta,el("h2",g.game),el("p",g.scene,"scene"),actions);root.append(h);
+ let grid=el("div",null,"grid");
+ fields.forEach(([k,label],i)=>{let part=el("div",null,"part"),title=el("h3");title.append(el("em","0"+(i+1)),label);part.append(title,el("p",g[k]));grid.append(part)});
+ root.append(grid,sources(g));
+ if(scroll&&(innerWidth<731||root.getBoundingClientRect().top<0))root.scrollIntoView({block:"start"});
+}
+function updateBar(){
+ let bar=$("shortlist");bar.hidden=!pinned;bar.replaceChildren();
+ if(pinned){
+  let b=byID.get(current);
+  bar.append(el("span",pinned.game+"  ·  Choisir une autre fiche, même dans une autre famille."));
+  if(b&&b!==pinned)bar.append(button("Comparer avec "+b.game,()=>compare(pinned,b),"solid"));
+  bar.append(button("Annuler",()=>{pinned=null;choose(b,false)}));
+ }
+}
+function dialog(title){
+ $("modalTitle").textContent=title;$("body").replaceChildren();$("bottom").replaceChildren();
+ if(!$("modal").open)$("modal").showModal();
+ $("modal").scrollTop=0;return $("body");
+}
+function compare(a,b){
+ let body=dialog("Comparer deux approches"),table=el("table"),tr=el("tr");
+ for(let g of [a,b])tr.append(el("th",g.game+" · "+g.scene));
+ table.append(tr);
+ for(let [key,label] of fields){
+  let caption=el("tr"),th=el("th",label,"caption");th.colSpan=2;caption.append(th);
+  let row=el("tr");for(let g of [a,b])row.append(el("td",g[key]));table.append(caption,row);
+ }
+ let both=db.topics.filter(t=>[a,b].every(g=>t.games.includes(g.id)));
+ if(both.length)body.append(el("p","Problème commun  ·  "+both.map(x=>x.title).join(" / ")));
+ else body.append(el("p","Comparer les contraintes des deux jeux avant de transposer une solution. Vérifier la caméra, le mode de déplacement et le temps disponible."));
+ for(let t of both)if(t.duo&&[a,b].every(g=>t.games.slice(0,2).includes(g.id)))body.append(el("p",t.duo));
+ body.append(table);
+ for(let g of [a,b]){let d=el("details");d.append(el("summary","Sources · "+g.game),sources(g));body.append(d)}
+ $("bottom").append(button("Préparer une consigne commune",()=>brief([a,b]),"solid"));
+}
+function brief(selection){
+ let body=dialog("Consigne pour l’agent"),t=topic(),p=project();
+ let text=["Étudie "+(p?"le projet "+p.name+" ("+(p.status==="incertain"?"genre à vérifier, ":"")+p.focus+")":"le projet ouvert")+" à partir de la scène, des règles et du contrôleur réellement utilisés. Vérifie les consignes du dépôt."];
+ if(t)text.push("Problème à vérifier — "+t.title+". "+t.signal+"\nVariante proposée — "+t.action+"\nMesure — "+t.test);
+ for(let g of selection){
+  text.push([g.game+" · "+g.scene,g.design,"Hypothèse à vérifier — "+g.appeal,"Composition — "+g.art,"Transposition possible — "+g.transfer,"Limite — "+g.trap,"Essai — "+g.test,
+    ...g.sources.map(s=>db.labels[s.type]+" · "+s.by+" — "+s.note+" "+s.url)].join("\n"));
+ }
+ text.push("Justifie ce qui est applicable et ce qui ne l’est pas. Conçois une solution originale sans recopier la carte, les assets ou l’identité d’un jeu. Garde une version témoin. Modifie une variable à la fois. Compare deux parcours ou séquences de décisions à capacités et conditions initiales identiques. Mesure durée active, attentes, lisibilité et erreurs pertinentes. Indique ce qui est observé, estimé ou encore à tester. Un témoignage individuel ne vaut pas consensus.");
+ let area=el("textarea");area.value=text.join("\n\n");area.readOnly=true;area.setAttribute("aria-label","Consigne à copier");body.append(area);
+ let status=el("span","","small");status.setAttribute("role","status");
+ $("bottom").append(button("Copier",async()=>{
+  area.focus();area.select();
+  try{await navigator.clipboard.writeText(area.value);status.textContent="Consigne copiée."}
+  catch{status.textContent="Texte sélectionné. Utiliser la commande Copier."}
+ },"solid"),button("Enregistrer en texte",()=>download("consigne-level-design.txt",area.value,"text/plain")),status);
+ if(selection.length===2)$("bottom").append(button("Revenir à la comparaison",()=>compare(...selection)));
+}
+function download(name,data,type){
+ const url=URL.createObjectURL(new Blob([data],{type:type+";charset=utf-8"}));
+ let a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$("about").onclick=()=>{
+ let n=dialog("Mode de lecture");
+ n.append(el("p","Sélection raisonnée de niveaux et de systèmes, sans classement universel. Chaque fiche étudie une situation précise. L’année est celle du jeu de base ou de l’édition nommée. Un mode, une mise à jour ou une critique peuvent être plus récents."),
+ el("p","Un parcours peut se mesurer en temps et en distance, une main de cartes en décisions et en possibilités de réponse, un atelier en files et en rotations. Comparer des situations qui posent la même question."),
+ el("p","Les sources distinguent la conception, la documentation des règles, les critiques, les analyses, les guides communautaires et les avis individuels. Plusieurs liens peuvent concerner un même point de vue. Les hypothèses de plaisir et les essais proposés restent à éprouver."),
+ el("p","Filtrer par problème pour obtenir un diagnostic, une modification et un essai. La recherche combine tous les mots saisis. Choisir « Comparer avec… » puis une autre fiche pour rapprocher deux approches. Les filtres ne retirent pas la première référence de la comparaison."),
+ el("p","L’export JSON contient les fiches filtrées et leurs liens. Les consignes pour agents tiennent compte de la fiche ou du duo choisi. L’atlas fonctionne sans serveur et sans télémétrie."));
+ if(projects.length){
+  n.append(el("h3","Correspondances personnelles"),el("p","Sélection éditoriale d’après les noms des dépôts, les descriptions accessibles et le catalogue du lanceur. Un rapprochement suggère une piste de travail, sans certifier le genre ni l’état de l’implémentation. Les outils et registres hors sélection restent visibles pour contrôler la couverture."),
+   el("p","Les noms des dépôts figurent dans ce fichier et dans les consignes ciblées. Le bouton d’export JSON des fiches les exclut."));
+  $("bottom").append(button("Exporter mes correspondances privées",()=>download("correspondances-privees.json",JSON.stringify(projects,null,2),"application/json")));
+ }
+};
+$("close").onclick=()=>$("modal").close();
+$("export").onclick=()=>download("selection-level-design.json",JSON.stringify({version:db.version,games:rows},null,2),"application/json");
+function reset(){
+ for(let id of ["project","search","family","topic","kind"])$(id).value="";
+ pinned=null;filter();
+}
+$("reset").onclick=reset;
+$("back").onclick=()=>{$("pickers").scrollIntoView();$("search").focus()};
+$("search").oninput=filter;
+for(let id of ["family","topic","kind"])$(id).onchange=filter;
+$("project").onchange=()=>{for(let id of ["search","family","topic","kind"])$(id).value="";pinned=null;filter()};
+filter();
+</script>
+</html>

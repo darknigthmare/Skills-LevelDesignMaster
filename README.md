@@ -6,6 +6,20 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 [Instructions du skill](.agents/skills/level-design-master/SKILL.md) · [Fiche de niveau](.agents/skills/level-design-master/assets/brief.md) · [Protocole de test](.agents/skills/level-design-master/references/playtest.md)
 
+## Étudier des jeux de référence
+
+L’[atlas du level design](.agents/skills/level-design-master/references/corpus.md) confronte **125 jeux** dans **20 familles** autour de **17 problèmes de conception**. Les [fiches sourcées](.agents/skills/level-design-master/assets/corpus.json) distinguent observation, interprétation, composition visuelle, adaptation, essai et risque. Les 247 liens comprennent 46 avis individuels. La sélection sert à formuler des hypothèses vérifiables.
+
+Depuis `.agents/skills/level-design-master`, utiliser Python 3.9 ou plus récent, sans paquet supplémentaire.
+
+```sh
+python scripts/corpus.py --html atlas.html
+python scripts/corpus.py --probleme duree --limite 2
+python scripts/corpus.py --famille cartes --probleme choix --json
+```
+
+Ouvrir le fichier créé hors ligne. Choisir un problème pour lire une comparaison guidée, ou rapprocher librement deux fiches avec **Comparer avec…**. Le bouton **Préparer une consigne** propose un essai à mener dans le projet. Le jeu ne dépend d’aucun service de l’atlas.
+
 ## Jouer une traversée complète et mesurer sa durée
 
 Depuis `.agents/skills/level-design-master`, avec Python 3.9 ou plus récent, créer les deux fichiers ci-dessous.
