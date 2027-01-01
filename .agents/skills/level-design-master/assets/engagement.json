@@ -1,0 +1,93 @@
+{
+  "name": "Estuaire • Trois exercices de la relève",
+  "build": "estuaire-exercices-01",
+  "source": "synthetic",
+  "attempts": [
+    {
+      "id": "duel",
+      "genre": "Cartes",
+      "observed_ms": 20000,
+      "claimed_active_ms": 5000,
+      "limits": {"min_active_ms": 4500, "min_decisions": 1, "max_wait_ms": 2000, "max_cosmetic_ms": 1000, "max_stretch_ms": 3000},
+      "spans": [
+        {"id": "pause", "kind": "pause", "begin_ms": 0, "end_ms": 1000},
+        {"id": "lecture", "kind": "think", "for": "carte", "begin_ms": 1000, "end_ms": 12000},
+        {
+          "id": "carte", "kind": "action", "begin_ms": 12000, "end_ms": 15000,
+          "verb": "Jouer", "target": "Abri flottant",
+          "before": {"mana": 3, "bouclier": 0}, "after": {"mana": 1, "bouclier": 4},
+          "decision": {
+            "open_ms": 1000, "horizon": "Fin de la réponse adverse", "coverage": "complete",
+            "chosen": "Abri flottant", "criteria": {"coque": "max", "dégâts infligés": "max"},
+            "options": {
+              "Abri flottant": {
+                "salve": {"coque": 7, "dégâts infligés": 0},
+                "repli": {"coque": 9, "dégâts infligés": 0}
+              },
+              "Harpon": {
+                "salve": {"coque": 3, "dégâts infligés": 4},
+                "repli": {"coque": 9, "dégâts infligés": 2}
+              }
+            }
+          }
+        },
+        {"id": "écume", "kind": "cosmetic", "begin_ms": 15000, "end_ms": 16000},
+        {"id": "adversaire", "kind": "wait", "begin_ms": 16000, "end_ms": 18000},
+        {"id": "riposte", "kind": "action", "begin_ms": 18000, "end_ms": 20000, "verb": "Dévier", "target": "Salve", "before": {"bouclier": 4}, "after": {"bouclier": 0}}
+      ]
+    },
+    {
+      "id": "chantier",
+      "genre": "Construction",
+      "observed_ms": 40000,
+      "claimed_active_ms": 27000,
+      "limits": {"min_active_ms": 25000, "min_decisions": 1, "max_wait_ms": 3000, "max_cosmetic_ms": 0, "max_stretch_ms": 1000},
+      "spans": [
+        {"id": "pieux", "kind": "action", "begin_ms": 0, "end_ms": 5000, "verb": "Lancer", "target": "Pieux", "before": {"lot": "prêt"}, "after": {"lot": "en production"}},
+        {"id": "séchage", "kind": "wait", "begin_ms": 5000, "end_ms": 30000},
+        {"id": "plan", "kind": "think", "for": "ouvrage", "begin_ms": 6000, "end_ms": 16000},
+        {
+          "id": "ouvrage", "kind": "action", "begin_ms": 16000, "end_ms": 24000,
+          "verb": "Implanter", "target": "Digue basse",
+          "before": {"bois": 8, "parcelles protégées": 0}, "after": {"bois": 5, "parcelles protégées": 2},
+          "decision": {
+            "open_ms": 5000, "horizon": "Prochaine marée", "coverage": "complete",
+            "chosen": "Digue basse", "criteria": {"bois dépensé": "min", "parcelles protégées": "max"},
+            "options": {
+              "Digue basse": {"crue": {"bois dépensé": 3, "parcelles protégées": 2}},
+              "Mur du port": {"crue": {"bois dépensé": 7, "parcelles protégées": 4}}
+            }
+          }
+        },
+        {"id": "convoi", "kind": "action", "begin_ms": 25000, "end_ms": 29000, "verb": "Affecter", "target": "Convoi", "before": {"destination": "dépôt"}, "after": {"destination": "quai"}},
+        {"id": "pose", "kind": "action", "begin_ms": 30000, "end_ms": 40000, "verb": "Ancrer", "target": "Pieux", "before": {"lot": "sec"}, "after": {"lot": "posé"}}
+      ]
+    },
+    {
+      "id": "liaison",
+      "genre": "Mission",
+      "observed_ms": 32000,
+      "limits": {"min_active_ms": 24000, "min_decisions": 1, "max_wait_ms": 0, "max_cosmetic_ms": 2000},
+      "spans": [
+        {"id": "niveau", "kind": "load", "begin_ms": 0, "end_ms": 2000},
+        {"id": "entrée", "kind": "action", "begin_ms": 2000, "end_ms": 10000, "verb": "Franchir", "target": "Digue", "before": {"zone": "dépôt"}, "after": {"zone": "chenal"}},
+        {"id": "repérage", "kind": "think", "for": "sauvetage", "begin_ms": 10000, "end_ms": 13000},
+        {
+          "id": "sauvetage", "kind": "action", "begin_ms": 13000, "end_ms": 22000,
+          "verb": "Secourir", "target": "Mécanicienne",
+          "before": {"allié": "aucun"}, "after": {"allié": "mécanicienne"},
+          "decision": {
+            "open_ms": 10000, "horizon": "Relève au sémaphore", "coverage": "complete",
+            "chosen": "Atelier", "criteria": {"spécialité disponible": "same", "exposition": "min"},
+            "options": {
+              "Atelier": {"vent": {"spécialité disponible": "réparation", "exposition": 3}},
+              "Vigie": {"vent": {"spécialité disponible": "navigation", "exposition": 1}}
+            }
+          }
+        },
+        {"id": "sortie", "kind": "action", "begin_ms": 22000, "end_ms": 30000, "verb": "Franchir", "target": "Digue", "before": {"zone": "chenal"}, "after": {"zone": "sémaphore"}},
+        {"id": "fanion", "kind": "cosmetic", "begin_ms": 30000, "end_ms": 32000}
+      ]
+    }
+  ]
+}

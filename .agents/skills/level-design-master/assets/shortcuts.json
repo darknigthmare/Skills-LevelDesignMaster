@@ -1,0 +1,32 @@
+{
+  "name": "Le lac de verre • rétablir les signaux",
+  "nodes": ["garage", "dunes", "mat", "col", "relais", "vigie"],
+  "modes": ["pied", "char", "paroi"],
+  "flags": ["grappin", "passage", "releve"],
+  "start": {"node": "garage", "mode": "pied", "charge": 1},
+  "capacity": 1,
+  "exit": "vigie",
+  "required": ["releve"],
+  "announced": ["berge", "traversee", "trianguler", "cretes", "descente", "emettre"],
+  "min_ms": 245000,
+  "max_saved_pct": 40,
+  "probes": ["dynamo", "equiper", "survol"],
+  "actions": {
+    "berge": {"from": "garage", "to": "dunes", "mode": "pied", "time_ms": 60000},
+    "traversee": {"from": "dunes", "to": "mat", "mode": "pied", "time_ms": 54000},
+    "trianguler": {"from": "mat", "to": "mat", "mode": "pied", "time_ms": 95000, "grants": ["releve"]},
+    "cretes": {"from": "mat", "to": "col", "mode": "pied", "time_ms": 76000},
+    "descente": {"from": "col", "to": "relais", "mode": "pied", "time_ms": 45000},
+    "emettre": {"from": "relais", "to": "vigie", "mode": "pied", "time_ms": 85000, "needs": ["releve"]},
+    "embarquer": {"from": "garage", "to": "garage", "mode": "pied", "switch": "char", "time_ms": 8000},
+    "lac": {"from": "garage", "to": "mat", "mode": "char", "time_ms": 57000},
+    "descendre": {"from": "mat", "to": "mat", "mode": "char", "switch": "pied", "time_ms": 4000},
+    "equiper": {"from": "garage", "to": "garage", "mode": "pied", "time_ms": 12000, "grants": ["grappin"]},
+    "encorder": {"from": "garage", "to": "garage", "mode": "pied", "switch": "paroi", "time_ms": 2000, "needs": ["grappin"]},
+    "facade": {"from": "garage", "to": "mat", "mode": "paroi", "switch": "pied", "time_ms": 23000, "spend": 1},
+    "dynamo": {"from": "mat", "to": "mat", "mode": "pied", "time_ms": 8000, "wait_ms": 120000, "refill": 1},
+    "survol": {"from": "mat", "to": "relais", "mode": "pied", "time_ms": 24000, "spend": 1, "needs": ["grappin"]},
+    "synchroniser": {"from": "garage", "to": "garage", "mode": "pied", "time_ms": 30000, "grants": ["passage"]},
+    "transfert": {"from": "mat", "to": "relais", "mode": "pied", "time_ms": 7000, "wait_ms": 95000, "needs": ["passage"]}
+  }
+}

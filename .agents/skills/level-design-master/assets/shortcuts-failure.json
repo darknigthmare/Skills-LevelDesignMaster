@@ -1,0 +1,21 @@
+{
+  "name": "Mine des carillons • essai de rupture en 2D",
+  "nodes": ["puits", "cloche", "cage", "quai"],
+  "modes": ["pied"],
+  "flags": ["signal", "dash"],
+  "start": {"node": "puits", "mode": "pied", "charge": 1},
+  "capacity": 1,
+  "exit": "quai",
+  "required": ["signal"],
+  "announced": ["grimper", "sonner", "ascenseur"],
+  "min_ms": 130000,
+  "max_saved_pct": 20,
+  "probes": ["bond"],
+  "actions": {
+    "grimper": {"from": "puits", "to": "cloche", "mode": "pied", "time_ms": 70000},
+    "sonner": {"from": "cloche", "to": "cage", "mode": "pied", "time_ms": 42000, "grants": ["signal"]},
+    "ascenseur": {"from": "cage", "to": "quai", "mode": "pied", "time_ms": 38000, "wait_ms": 12000, "needs": ["signal"]},
+    "bottes": {"from": "puits", "to": "puits", "mode": "pied", "time_ms": 6000, "grants": ["dash"]},
+    "bond": {"from": "puits", "to": "quai", "mode": "pied", "time_ms": 3000, "needs": ["dash"], "spend": 1}
+  }
+}

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estuaire · Les feux de la relève</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5f3e8;background:#061722;font:16px/1.48 system-ui,sans-serif;--mint:#8ff0d0;--gold:#ffcb83;--ink:#071e2b;--fog:#b9d1da;--line:#345362;--pad:clamp(16px,4vw,48px)}
+body,html{width:100%;height:100%}button{background:#193644;color:#f5f3e8;border:1px solid var(--line);border-radius:8px;cursor:pointer;font:inherit;padding:11px 16px;font-weight:650;line-height:1.3;touch-action:manipulation}
+button:hover{border-color:var(--mint)}button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button.primary,button[aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+button:disabled{opacity:.55;cursor:default}#app{position:relative;margin:0 auto;max-width:1600px;min-height:100svh;isolation:isolate}#art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header,footer,.row,#controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:66px;background:#081e2def;padding:0 var(--pad);border-bottom:1px solid #6b98a647;flex-wrap:nowrap}
+header button{padding:7px 12px;font-size:.86rem}header strong{display:flex;align-items:center;gap:9px;letter-spacing:.13em;font-size:.92rem}header svg{height:32px;width:32px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(2.6rem,min(6.7vw,10vh),6.2rem);line-height:.96;letter-spacing:-.058em;margin:.21em 0;max-width:12ch;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.8vw,2.7rem);line-height:1.12;letter-spacing:-.04em;margin:.3em 0}p,.muted{color:var(--fog);max-width:61ch}p+p{margin-top:7px}
+small,.mono{font:700 .77rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mint)}
+.accent{color:var(--gold)}.intro{padding:clamp(24px,6vh,84px) var(--pad) 24px;min-height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.intro h1+ p{max-width:43ch;color:#e3eeee;text-shadow:0 1px 5px #031826}.bottom,.panel{background:#0b2232f7;border:1px solid #406070;border-radius:16px;box-shadow:0 20px 70px #04172252}
+.bottom{padding:clamp(15px,2.3vw,26px)}.bottom>p{font-size:.87rem;max-width:none;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.opts button{text-align:left;display:grid;gap:5px;padding:13px 15px}
+.opts button b{font-size:1.36rem;letter-spacing:-.04em}.opts button span{font-size:.85rem;font-weight:500;opacity:.88}
+.cta{display:flex;gap:10px;flex-wrap:wrap}.cta button{flex:1 1 auto}.cta button:first-child{flex-grow:3}
+.view{display:grid;place-items:center;min-height:calc(100svh - 66px);padding:22px var(--pad);background:#05152069}.panel{padding:clamp(18px,3vw,32px);width:min(650px,100%);min-width:0}.panel.wide{width:min(940px,100%)}
+.panel footer{margin-top:19px}.routes{display:grid;gap:10px;margin-top:18px}.route{display:grid;gap:6px;min-height:88px;text-align:left}.route span{color:var(--fog);font-size:.89rem;font-weight:500}.route b{font-size:1.03rem}
+.route.side{border-color:#f6bf7d88}.route.open{border-color:var(--mint);background:#153e40}.route.side small{color:var(--gold)}.small{font-size:.87rem}
+.stats{display:flex;gap:10px 24px;flex-wrap:wrap;margin:15px 0}.stats>div{flex:1 0 125px}.stats b{font-size:1.34rem;letter-spacing:-.035em;display:block;font-variant-numeric:tabular-nums}
+.rail{height:5px;overflow:hidden;background:#36505c;border-radius:3px;margin:13px 0}.rail i{display:block;background:var(--mint);height:100%}
+.scroll{overflow:auto;max-height:40svh}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{font-size:.9rem;text-align:right;white-space:nowrap;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}th{font-size:.8rem;color:var(--fog)}th:first-child,td:first-child{text-align:left}
+#helm{height:calc(100dvh - 66px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1100px;margin:auto;background:#0a2332;min-height:330px}
+#helm .row{padding:9px 16px;gap:4px}#helm .row b{font-size:1.07rem}#helm .row div:last-child{text-align:right}#helm .rail{margin:0;border-radius:0}
+#water{position:relative;min-height:0}#water canvas{display:block;touch-action:none;width:100%;height:100%;cursor:crosshair}
+#tip{position:absolute;top:10px;left:50%;transform:translateX(-50%);border-radius:8px;padding:7px 12px;background:#041e2ddb;text-align:center;width:max-content;max-width:90%;pointer-events:none;color:#fcf9e9;font-size:.86rem}
+#controls{flex-wrap:nowrap;padding:10px;gap:8px;user-select:none;touch-action:none}#controls button{flex:1;touch-action:none}
+#controls span{font-size:.83rem;color:var(--fog);text-align:center;flex:2}#controls .boost{color:var(--gold);border-color:#b89761}
+#controls button.held{background:var(--gold);color:var(--ink)}.pad{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:7px;margin:22px auto;max-width:350px}.pad button{width:100%;padding:0;aspect-ratio:1;font-size:1.24rem;line-height:1}.pad .lit{background:#acf6d7;color:#05353c}.pad .lit.pipe{background:#27514e;color:var(--mint)}
+.pad .pipe{font-family:monospace;font-size:clamp(2rem,7vw,2.9rem)}.pad .suggest{outline:3px solid var(--gold)}
+.win{height:46px;position:relative;margin:24px 0 18px;background:#051a27;overflow:hidden;border-radius:9px}.win>span{position:absolute;height:100%;background:#41947d}.win i{position:absolute;top:0;width:5px;height:100%;background:#fff;box-shadow:0 0 12px #fff}
+#action{width:100%}.callout{border-left:3px solid var(--gold);margin:18px 0;padding-left:14px;color:#ffe4b9}
+@media(max-width:650px){body{font-size:15px}header{height:54px}.intro,.view{min-height:calc(100svh - 54px)}.intro{padding-top:27px;background:linear-gradient(180deg,#06182777,#06182700 46%,#06182777);gap:135px}.intro p{font-size:.94rem}.intro h1+p{max-width:28ch}.opts{grid-template-columns:1fr 1fr;gap:7px}.opts button{padding:10px}.opts button b{font-size:1.14rem}.opts button span{font-size:.77rem}button{font-size:.9rem;padding:10px 11px}.row{gap:7px}.bottom>p{font-size:.79rem}.view{padding:14px}.panel{padding:17px}
+#helm{height:calc(100dvh - 54px)}#helm .row b{font-size:.9rem}#helm .row{padding:8px}#helm small{font-size:.64rem}#controls span{display:none}#controls button{font-size:1rem;height:48px}#tip{font-size:.8rem}.pad{max-width:270px}.stats>div{flex-basis:100px}}
+@media(max-height:520px){header{height:43px}#helm{height:calc(100dvh - 43px);min-height:210px}#helm .row{padding:2px 8px}#helm .row small{display:none}#controls{padding:5px}#controls button{padding:6px;height:36px}#tip{font-size:.74rem;top:2px;padding:2px 7px}}
+@media(max-width:540px){.panel.wide .scroll{max-height:none}.panel.wide tr{display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);gap:4px 8px}.panel.wide thead{display:none}.panel.wide td{font-size:.84rem;padding:0;border:none;text-align:left}.panel.wide td:first-child{width:100%;font-weight:750;color:var(--mint)}.panel.wide td:not(:first-child)::before{display:block;content:attr(data-title);font-size:.7rem;color:var(--fog)}}
+</style></head>
+<body><main id="app"><canvas id="art" aria-hidden="true"></canvas>
+<header><strong><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#91ebcd"/><path d="M7 25h8l6-6h13M8 19h6l6-6h12M9 31h9l6-6h11" fill="none" stroke="#092535" stroke-width="3"/><circle cx="13" cy="11" r="3" fill="#092535"/></svg>ESTUAIRE</strong><div id="actions" class="row"></div></header>
+<div id="screen"></div></main><script type="application/json" id="course">__COURSE__</script>
+<script>
+'use strict';
+__ENGINE__
+__ART__
+const $=id=>document.getElementById(id),model=JSON.parse($('course').textContent),screenBox=$('screen'),header=$('actions'),art=$('art');
+function el(p,tag,txt='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e}
+const box=(p,cls='')=>el(p,'div','',cls),button=(p,txt,fn,cls='')=>{let b=el(p,'button',txt,cls);b.onclick=fn;return b};
+const secs=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'};
+const meters=n=>n.toLocaleString('fr-FR')+' m';
+const total=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0),active=a=>total(a,'move_ms')-total(a,'replay_ms')+total(a,'work_ms');
+const completed=a=>a.filter(r=>!r.variant.startsWith('side:'));
+function stats(parent,entries){const w=box(parent,'stats');for(const [k,v] of entries){const c=box(w);el(c,'small',k);el(c,'b',v)}}
+function grid(p,headers,rows){const t=el(box(p,'scroll'),'table'),head=el(el(t,'thead'),'tr'),body=el(t,'tbody');headers.forEach(h=>el(head,'th',h));rows.forEach(r=>{const tr=el(body,'tr');r.forEach((v,i)=>{el(tr,'td',v).dataset.title=headers[i]})})}
+function pack(attempts){return {name:model.name,version:model.version,build:model.build,attempts}}
+function download(name,data){
+ const a=el(document.body,'a');a.download=name;a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+let page='title',selected=0,f,runId,log=[],current=null,saved=null,storage=true,elapsed=0,keys={},touch={},aim=null,pausedFrom,clock=performance.now();
+const slot='estuaire-'+model.version;
+function validateSave(s){
+ if(!s||s.version!==model.version||typeof s.id!=='string'||!Number.isInteger(s.selected)||!model.formats[s.selected]||!Array.isArray(s.log)||s.log.length>90)return false;
+ const prefix=[],form=model.formats[s.selected];
+ for(const row of s.log){
+   if(!row||!Sea.options(model,form,prefix).some(([k,v])=>row.id===k&&row.variant===v))return false;
+   if(['move_ms','work_ms','other_ms','turns','contacts','impacts','resets','hints','hull'].some(k=>!Number.isInteger(row[k])||row[k]<0||row[k]>1e9)||row.hull<1||row.hull>4)return false;
+   const tr=model.water[row.id][row.variant];
+   if(row.replay_ms===undefined&&!row.resets)row.replay_ms=0;
+   if(!Number.isInteger(row.replay_ms)||row.replay_ms<0||(!row.resets&&row.replay_ms)||row.contacts!==tr.rows.filter(r=>r.kind==='goal').length||!row.turns||!row.work_ms||row.move_ms-row.replay_ms<1000*tr.length/model.fast-1||row.move_ms-row.replay_ms>1000*tr.length/model.speed+1)return false;
+   prefix.push(row)
+ }
+ return true
+}
+try{const s=JSON.parse(localStorage.getItem(slot));if(validateSave(s))saved=s}catch{storage=false}
+function save(){
+ saved={version:model.version,id:runId,selected,log:log.slice()};
+ try{localStorage.setItem(slot,JSON.stringify(saved))}catch{storage=false}
+}
+function report(outcome){return pack([{id:runId,minutes:f.minutes,source:'author',profile:'discovery',outcome,log}])}
+function reset(p){
+ page=p;keys={};touch={};aim=null;header.replaceChildren();screenBox.replaceChildren();window.scrollTo(0,0);
+ art.hidden=p==='helm';clock=performance.now()
+}
+function panel(p,wide=false){reset(p);return box(box(screenBox,'view'),'panel'+(wide?' wide':''))}
+function home(){
+ reset('title');button(header,'Banc d’essai',bench);
+ const w=box(screenBox,'intro'),hero=box(w);
+ el(hero,'small','Secours en mer   /   Côte des salines');el(hero,'h1','Les feux de la relève');
+ el(hero,'p','La digue vient de céder. Pilote la vedette, récupère les équipes isolées et ramène-les au dernier bac.');
+ const panel=box(w,'bottom');el(panel,'small','Choisir une opération');const opts=box(panel,'opts');
+ const variants=model.formats.map((v,i)=>{
+    const b=button(opts,'',()=>{selected=i;variants.forEach((v,j)=>v.setAttribute('aria-pressed',String(i===j)))});
+    el(b,'b',v.minutes+' min');el(b,'span',v.ids.length+' escales · '+meters(v.distance));b.setAttribute('aria-pressed',String(i===selected));return b
+ });
+ el(panel,'p','Durées de conception. La durée jouée dépend de tes manœuvres, de tes choix et des interventions.');
+ const foot=box(panel,'cta');
+ button(foot,'Nouvelle traversée →',()=>{if(saved&&saved.log.length&&completed(saved.log).length<model.formats[saved.selected].ids.length)confirmNew();else begin()},'primary');
+ if(saved&&saved.log.length)button(foot,'Reprendre · '+completed(saved.log).length+' escales',()=>{selected=saved.selected;begin(saved)});
+ button(foot,'Commandes',()=>instructions(home));
+ if(!storage)el(panel,'p','Sauvegarde locale indisponible. Garde cette page ouverte.','accent')
+}
+function confirmNew(){
+ const p=panel('confirm');el(p,'h2','Repartir du brise-lames ?');el(p,'p','Ta progression précédente sera remplacée après la prochaine escale réussie.');
+ const foot=el(p,'footer');button(foot,'Retour',home);button(foot,'Nouvelle traversée',()=>begin(),'primary')
+}
+function begin(s){
+ f=model.formats[selected];runId=s?s.id:'bord-'+Date.now();log=s?s.log.slice():[];current=null;
+ if(s)routes();else instructions(routes)
+}
+function instructions(next){
+ const p=panel('instructions');el(p,'small','Pilotage et opérations');el(p,'h2','Prendre la barre');
+ for(const [a,b] of [['1   /   Piloter','La vedette avance seule. Utilise ← et →, A et D ou Q et D. Sur mobile, maintiens les flèches ou pointe une position sur l’eau. Maj ou Turbo accélère.'],
+ ['2   /   Lire le chenal','Passe entre les bouées turquoise pour récupérer les signaux. Évite les barrages rayés. Les caisses jaunes réparent la coque. Une cible manquée entraîne une nouvelle approche.'],
+ ['3   /   Intervenir','À chaque escale, résous une intervention. Les sauvetages facultatifs débloquent de nouvelles voies. La progression se sauvegarde après chaque escale. Échap ou Pause interrompt la partie.']]){
+    el(p,'h3',a,'callout');el(p,'p',b)
+ }
+ button(el(p,'footer'),next===home?'Retour':'Choisir mon cap →',next,'primary')
+}
+function routes(){
+ const options=Sea.options(model,f,log);if(!options.length)return end();
+ const n=completed(log).length,k=f.ids[n],s=model.stages[k],p=panel('routes');
+ button(header,'Accueil',home);
+ el(p,'small','Escale '+(n+1)+' / '+f.ids.length+'   ·   '+f.minutes+' min visées');
+ el(p,'h2',s.zone);const meter=el(p,'div','','rail');el(meter,'i').style.width=(n/f.ids.length*100)+'%';
+ if(log.length){
+    const row=log.at(-1),side=f.rewards.find(b=>'side:'+b.id===row.variant);
+    el(p,'p',side?'Voie obtenue • '+side.unlock.action:model.stages[row.id].effect,'accent');
+ }
+ el(p,'p',model.stations[k].task);
+ const op=model.water[k].main.operation;
+ if(op){
+   const guide={radio:'Choisis A ou B avant les bouées marquées, avec E ou le bouton Radio.',sonar:'Dans la brume, E ou le bouton Sonar révèle les obstacles.',escorte:'Garde la place du canot à ta droite entre les deux bouées.',slalom:'Anticipe les chicanes à gauche puis à droite.'};
+   el(p,'p',op.brief+' '+guide[op.mode],'small');
+ }
+ const list=box(p,'routes');
+ for(const [id,variant] of options){
+   const tr=model.water[id][variant],extra=variant.startsWith('side:'),alt=variant==='escape',open=variant==='unlock';
+   const b=button(list,'',()=>sail(id,variant),'route'+(extra?' side':alt?'':' open'));
+   b.dataset.route=variant;
+   el(b,'small',(extra?'Sauvetage facultatif':open?'Accès débloqué':alt?'Raccourci':'Voie principale')+'   ·   '+meters(tr.length));
+   el(b,'b',tr.description);
+   el(b,'span',extra?f.rewards.find(v=>'side:'+v.id===variant).clue:'Pression '+tr.pressure+'/5   ·   '+tr.rows.filter(r=>r.kind==='goal').length+' points de passage')
+ }
+ const foot=el(p,'footer');el(foot,'small','Coque '+(log.at(-1)?.hull||4)+'/4   ·   '+secs(active(log)));
+ if(log.length)button(foot,'Exporter le relevé',()=>download('traversee-en-cours.json',report('abandoned')))
+}
+function sail(id,variant){
+ const tr=model.water[id][variant],st=model.stations[id];
+ current={id,variant,tr,st,p:Sea.start(log.at(-1)?.hull||4),q:Sea.job(model,id,variant),work:0,idle:0,other:0,notice:'',until:0};
+ helm()
+}
+function hold(parent,label,key){
+ const b=button(parent,label,()=>{},key==='boost'?'boost':'');
+ b.setAttribute('aria-label',({left:'Bâbord',right:'Tribord',boost:'Turbo'})[key]);
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);aim=null;touch[key]=true;b.classList.add('held')};
+ b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>{touch[key]=false;b.classList.remove('held')}
+}
+function helm(){
+ reset('helm');button(header,'Pause',pause);const {id,variant,tr,st,p}=current;
+ const w=box(screenBox);w.id='helm';const top=box(w),r=box(top,'row'),l=box(r),b=box(r);
+ el(l,'small',variant.startsWith('side:')?'Sauvetage':st.cargo);el(l,'div');el(l,'b',model.stages[id].zone);
+ el(b,'small','Coque');el(b,'div');el(b,'b').id='nav';
+ el(el(top,'div','','rail'),'i').id='prog';const water=box(w);water.id='water';const can=el(water,'canvas');
+ can.setAttribute('aria-label','Chenal maritime. Vise le losange turquoise et évite les obstacles orange.');
+ can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);aim=e.clientX};
+ can.onpointermove=e=>{if(can.hasPointerCapture(e.pointerId))aim=e.clientX};
+ el(water,'div').id='tip';const controls=box(w);controls.id='controls';
+ hold(controls,'◀','left');hold(controls,'▶','right');el(controls,'span','← →   /   Maj pour accélérer');hold(controls,'Turbo','boost')
+ if(tr.operation&&['radio','sonar'].includes(tr.operation.mode)){
+   const mode=tr.operation.mode;
+   const action=button(controls,'',()=>{
+     if(mode==='radio')p.radio=1-p.radio;
+     else if(!p.cool){p.pulse=2.5;p.cool=4.5}
+   });action.id='aux';action.style.fontSize='.82rem';action.setAttribute('aria-label',mode==='radio'?'Changer de fréquence':'Activer le sonar')
+ }
+}
+function sailFrame(dt,t){
+ const {id,tr,p,st}=current,can=$('water').querySelector('canvas'),boost=!!(keys.ShiftLeft||keys.ShiftRight||touch.boost);
+ let direction=Number(!!(keys.ArrowRight||keys.KeyD||touch.right))-Number(!!(keys.ArrowLeft||keys.KeyA||keys.KeyQ||touch.left));
+ if(direction)aim=null;
+ const c=Sea.section(tr,p.s),box=can.getBoundingClientRect();
+ const target=aim===null?p.x+direction*100:c.x*.68+p.x*.32+(aim-box.left-box.width/2)/Math.min(box.width/74,box.height/72);
+ if($('aux')){
+   p.pulse=Math.max(0,(p.pulse||0)-dt);p.cool=Math.max(0,(p.cool||0)-dt);
+   $('aux').textContent=tr.operation.mode==='radio'?'Radio '+(p.radio?'B':'A'):(p.cool?'Écho '+Math.ceil(p.cool):'Sonar')
+ }
+ let message='',remaining=dt;
+ // Conserver la portion de trame restant après chaque franchissement.
+ while(remaining>1e-8&&!p.done){
+   const before=p.seconds;
+   message=Sea.advance(tr,p,remaining,target,boost,model)||message;
+   const used=p.seconds-before;if(used<=0)break;remaining-=used
+ }
+ p.turn=Math.max(-.36,Math.min(.36,(target-p.x)*.09));
+ if(message){current.notice=message;current.until=t+1.6}
+ if(p.done){intervention();return}
+ Art.channel(can,t,p,tr,st,boost);
+ const next=tr.rows[p.i+1],tip=({goal:'Vise le losange turquoise',gate:'Franchis la passe libre',wreck:'Contourne l’épave',aid:'Caisse de réparation',water:'Route libre'})[next.kind];
+ const cue=next.radio!=null?'Bande '+(next.radio?'B':'A')+' • E pour changer':
+   next.mode==='escorte'?'Préserve le canot à droite':
+   next.mode==='sonar'&&!p.pulse?'Brume • active le sonar':tip;
+ $('tip').textContent=t<current.until?current.notice:cue+' · '+Math.ceil(next.s-p.s)+' m';
+ $('nav').textContent='◆'.repeat(p.hull)+'◇'.repeat(4-p.hull)+'   ·   '+Math.ceil(tr.length-p.s)+' m';
+ $('prog').style.width=(p.s/tr.length*100)+'%'
+}
+function intervention(){
+ const {id,st,q,variant}=current;
+ const p=panel('job');button(header,'Pause',pause);
+ el(p,'small','Intervention · '+model.stages[id].zone);
+ el(p,'h2',variant.startsWith('side:')?'Sauvetage au treuil':st.title);
+ el(p,'p',variant==='main'?st.task:current.tr.description);
+ const help={treuil:'Accroche la ligne quand le curseur traverse la bande verte. Appuie sur Espace ou sur le bouton.',
+  radio:'Éteins tous les signaux. Chaque touche inverse sa case et ses voisines directes.',
+  charge:'Choisis les modules dont la somme atteint exactement la cible. Touche un module pour le retirer.',
+  reseau:'Raccorde l’entrée à gauche de la première case à la sortie à droite de la dernière. Touche une tuile pour la tourner. Le vert indique la partie alimentée.'};
+ el(p,'p',help[q.type],'callout');
+ const display=el(p,'div','','mono'),tiles=[];
+ function draw(){
+   if(q.type==='treuil'){display.textContent='Accroches '+q.hits+' / '+q.need;return}
+   const pipe=({3:'└',5:'│',6:'┌',9:'┘',10:'─',12:'┐'}),flow=q.type==='reseau'?Sea.flow(q):null;
+   display.textContent=q.type==='charge'?'Charge '+Sea.sum(q)+' / '+q.target:q.type==='radio'?'Signaux actifs '+q.a.filter(Boolean).length:'Entrée ↗ haut gauche   /   sortie ↘ bas droite';
+   for(const [i,tile] of tiles.entries()){
+     const on=flow?flow.has(i):q.type==='radio'?!!q.a[i]:!!q.on[i];
+     tile.textContent=flow?pipe[q.a[i]]:q.type==='charge'?q.a[i]:on?'●':'○';
+     tile.className=(flow?'pipe ':'')+(on?'lit':'');
+     tile.setAttribute('aria-label','Case '+(i+1)+' · '+tile.textContent+(on?' active':' inactive'))
+   }
+ }
+ function hit(i){
+   if(page!=='job')return;
+   current.idle=0;
+   const before=q.hits;
+   if(Sea.press(q,i)){success();return}
+   draw();if(q.type==='treuil')display.textContent+=q.hits>before?' • ligne prise':' • recommence'
+ }
+ if(q.type==='treuil'){
+   const bar=box(p,'win');el(bar,'span').id='zone';el(bar,'i').id='needle';
+   button(p,'Accrocher la ligne',()=>hit(0),'primary').id='action'
+ }else{
+   const pad=box(p,'pad');pad.style.setProperty('--cols',q.type==='radio'?3:4);
+   q.a.forEach((v,i)=>tiles.push(button(pad,'',()=>hit(i))))
+ }
+ const foot=el(p,'footer');
+ const helpBtn=button(foot,q.type==='treuil'?'Ralentir le treuil':'Montrer un geste',()=>{
+   current.idle=0;q.hints++;if(q.type==='treuil'){q.speed=.28;helpBtn.disabled=true;return}
+   draw();const n=Sea.hint(q);if(Number.isInteger(n))tiles[n].classList.add('suggest')
+ });
+ if(q.type==='treuil'&&q.hints)helpBtn.disabled=true;
+ el(foot,'small','Coque '+current.p.hull+'/4');draw()
+}
+function success(){
+ const {id,variant,p,q,work,other}=current;
+ log.push({id,variant,move_ms:Math.round(p.seconds*1000),replay_ms:Math.round(p.replay*1000),work_ms:Math.max(1,Math.round(work*1000)),other_ms:Math.round(other*1000),
+   turns:q.turns,contacts:p.contacts,impacts:p.impacts,resets:p.resets,hints:q.hints,hull:p.hull});
+ save();current=null;routes()
+}
+function pause(){
+ if(!['helm','job'].includes(page))return;
+ pausedFrom=page;
+ const p=panel('pause');el(p,'small','Temps suspendu');el(p,'h2',model.stages[current.id].zone);
+ el(p,'p','La reprise continue ici. Un retour à l’accueil conserve uniquement les escales déjà terminées.');
+ const foot=el(p,'footer');button(foot,'Accueil',home);button(foot,'Commandes',()=>instructions(()=>{page=pausedFrom;pause()}));button(foot,'Reprendre',resume,'primary')
+}
+function resume(){if(page==='pause')(pausedFrom==='helm'?helm:intervention)()}
+function end(){
+ const p=panel('end',true),n=log.filter(r=>r.variant.startsWith('side:')).length;
+ el(p,'small',f.minutes+' min visées • '+completed(log).length+' escales');el(p,'h2','Le dernier bac a quitté le port.');
+ el(p,'p',n?'Sauvetages facultatifs réussis • '+n:'L’équipage est à bord. Les sauvetages facultatifs restent à explorer.');
+ const amount=active(completed(log)),diff=f.min_main_s*1000-amount;
+ stats(p,[['Jeu enregistré',secs(active(log))],['Trajet principal',secs(amount)],['Reprises',total(log,'resets')],['Impacts',total(log,'impacts')]]);
+ el(p,'p',diff>0?'Le parcours principal est écourté de '+secs(diff)+' par rapport au minimum de découverte.':'Le minimum de découverte est atteint sur cette traversée.','callout');
+ grid(p,['Secteur','Navigation','Reprises','Intervention','Aides'],log.map(r=>[model.stages[r.id].zone+(r.variant.startsWith('side:')?' · détour':''),secs(r.move_ms-r.replay_ms),secs(r.replay_ms),secs(r.work_ms),r.hints]));
+ el(p,'p','Relevé de test local. Les reprises, pauses et choix de cap sont exclus du temps utile.','small');
+ const foot=el(p,'footer');button(foot,'Accueil',home);button(foot,'Exporter mon relevé',()=>download('journal-traversee.json',report('completed')),'primary')
+}
+function bench(){
+ const p=panel('bench',true);el(p,'small','Contrôle automatique • simulation');el(p,'h2','Combien de temps peut-on gagner ?');
+ el(p,'p','Le pilote automatique connaît les passages et les solutions. Il suit les voies principales puis les plus courtes en distance. Il ne simule pas le temps de réflexion humain.');
+ const rows=[],attempts=[];
+ for(const format of model.formats)for(const quick of [false,true]){
+    const log=Sea.auto(model,format,quick),limit=1000*(quick?format.min_fast_s:format.min_main_s),score=active(log);
+    rows.push([format.minutes+' min · '+(quick?'direct':'principal'),secs(score),secs(limit),secs(Math.max(0,limit-score))]);
+    attempts.push({id:'sim-'+format.minutes+'-'+(quick?'direct':'principal'),minutes:format.minutes,profile:quick?'direct':'discovery',source:'bot',outcome:'completed',log})
+ }
+ grid(p,['Parcours','Simulé','Minimum','Manque'],rows);
+ el(p,'p','Le manque indique un écart au seuil dans cette simulation. Les durées sont arrondies à la seconde. La qualité des choix et leur lisibilité restent à évaluer en jeu.','callout');
+ const foot=el(p,'footer');button(foot,'Accueil',home);button(foot,'Exporter les 8 essais',()=>download('journal-simulations.json',pack(attempts)),'primary')
+}
+window.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(e.key==='Escape'){page==='pause'?resume():pause();return}
+ if(page==='helm'){if(['ArrowLeft','ArrowRight','KeyD','KeyQ','KeyA'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='KeyE'&&$('aux'))$('aux').click()}
+ if(page==='job'&&e.code==='Space'&&$('action')){e.preventDefault();$('action').click()}
+});
+window.addEventListener('keyup',e=>{delete keys[e.code]});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('blur',pause);
+let lastPort=0;
+function animate(now){
+ const delta=Math.max(0,(now-clock)/1000),dt=Math.min(.1,delta);clock=now;elapsed+=dt;
+ if(page==='helm'){current.other+=delta-dt;sailFrame(dt,elapsed)}
+ else{
+   if(page==='job'){
+     const q=current.q;
+     const used=Math.min(dt,Math.max(0,12-current.idle));current.idle+=dt;current.work+=used;current.other+=delta-used;
+     if(q.type==='treuil'){
+       q.clock+=dt;
+       $('needle').style.left=(100*Sea.cursor(q))+'%';$('zone').style.left=(100*(q.zones[q.hits]-q.width))+'%';$('zone').style.width=200*q.width+'%'
+     }
+   }
+   if(now-lastPort>55){Art.port(art,elapsed);lastPort=now}
+ }
+ requestAnimationFrame(animate)
+}
+home();requestAnimationFrame(animate);
+</script></body></html>

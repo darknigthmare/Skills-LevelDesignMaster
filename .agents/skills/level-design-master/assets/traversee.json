@@ -1,0 +1,106 @@
+{
+  "base": "voyage.json",
+  "build": "maree-2",
+  "operations": {
+    "veille": {
+      "mode": "radio",
+      "meters": 240,
+      "brief": "Séparer les appels des chalutiers et ceux du port."
+    },
+    "sonar": {
+      "mode": "sonar",
+      "meters": 345,
+      "brief": "Repérer la coque retournée dans le brouillard."
+    },
+    "corde": {
+      "mode": "escorte",
+      "meters": 655,
+      "brief": "Guider le canot municipal au pied des terrasses."
+    },
+    "abri": {
+      "mode": "escorte",
+      "meters": 295,
+      "brief": "Protéger la barge de ravitaillement dans les marais."
+    },
+    "ponton": {
+      "mode": "slalom",
+      "meters": 380,
+      "brief": "Dépasser les deux piles effondrées par les brèches libres."
+    },
+    "balises": {
+      "mode": "radio",
+      "meters": 390,
+      "brief": "Rétablir les deux réseaux de balisage du parc."
+    },
+    "silos": {
+      "mode": "sonar",
+      "meters": 405,
+      "brief": "Rester à couvert dans le nuage de poussière des silos."
+    },
+    "vigie": {
+      "mode": "radio",
+      "meters": 320,
+      "brief": "Comparer le signal du canot à celui de la tour."
+    },
+    "moteur": {
+      "mode": "slalom",
+      "meters": 325,
+      "brief": "Emprunter les grilles ouvertes du bassin technique."
+    },
+    "navette": {
+      "mode": "escorte",
+      "meters": 340,
+      "brief": "Guider le remorqueur sous la passerelle."
+    },
+    "digues": {
+      "mode": "slalom",
+      "meters": 425,
+      "brief": "Passer entre les panneaux de la digue disloquée."
+    },
+    "depot": {
+      "mode": "sonar",
+      "meters": 240,
+      "brief": "Retrouver les fanaux derrière les vapeurs des machines."
+    },
+    "soussol": {
+      "mode": "sonar",
+      "meters": 350,
+      "brief": "Traverser la galerie privée de courant au sonar."
+    },
+    "trappe": {
+      "mode": "radio",
+      "meters": 610,
+      "brief": "Commander les clapets amont et aval à distance."
+    },
+    "grue": {
+      "mode": "slalom",
+      "meters": 465,
+      "brief": "Éviter les madriers arrachés au quai."
+    },
+    "refuge": {
+      "mode": "escorte",
+      "meters": 335,
+      "brief": "Maintenir la navette médicale à tribord."
+    },
+    "poste": {
+      "mode": "radio",
+      "meters": 620,
+      "brief": "Réaffecter les pompes entre les deux postes."
+    },
+    "rupture": {
+      "mode": "sonar",
+      "meters": 500,
+      "brief": "Localiser la purge malgré les embruns."
+    },
+    "retour": {
+      "mode": "sonar",
+      "meters": 370,
+      "brief": "Repérer les feux du bateau disparu dans les brumes."
+    },
+    "bac": {
+      "mode": "escorte",
+      "meters": 115,
+      "brief": "Amener le canot jusqu’au ponton d’embarquement."
+    }
+  }
+}

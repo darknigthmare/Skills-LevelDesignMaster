@@ -1,0 +1,18 @@
+{
+  "name": "Du temps prévu au temps joué",
+  "mode": "example",
+  "cases": [
+    {
+      "id": "Traversée du lac et compétences",
+      "shortcuts": "shortcuts.json"
+    },
+    {
+      "id": "Visibilité réelle dans le port",
+      "pressure": "pressure.json"
+    },
+    {
+      "id": "Duel, chantier et mission",
+      "engagement": "engagement.json"
+    }
+  ]
+}

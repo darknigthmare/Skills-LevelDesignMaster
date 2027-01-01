@@ -1,0 +1,88 @@
+{
+  "name": "Estuaire • Deux passerelles",
+  "unit": "m",
+  "dimensions": 3,
+  "up_axis": 1,
+  "camera": {
+    "fov_deg": 100,
+    "range": 8
+  },
+  "targets": {
+    "notice_ms": 750,
+    "max_interval_ms": 500,
+    "max_step": 1,
+    "opening_ms": 1000,
+    "opening_distance": 3,
+    "corridor": 2,
+    "max_open_props": 1,
+    "max_open_enemies": 0,
+    "max_visible_props": 2,
+    "max_groups": 1,
+    "max_pressure": 3,
+    "min_rest_ms": 3000,
+    "max_hot_ms": 5000,
+    "max_quiet_ms": 4000,
+    "max_quiet_distance": 8,
+    "flank_gap_deg": 140,
+    "cover_range": 4
+  },
+  "samples": [
+    {"at_ms":0,"at":[0,1.6,0],"facing":[1,0,0]},
+    {"at_ms":500,"at":[1,1.6,0],"facing":[1,0,0]},
+    {"at_ms":1000,"at":[2,1.6,0],"facing":[1,0,0]},
+    {"at_ms":1500,"at":[3,1.6,0],"facing":[1,0,0]},
+    {"at_ms":2000,"at":[4,1.6,0],"facing":[1,0,0]},
+    {"at_ms":2500,"at":[5,1.6,0],"facing":[1,0,0]},
+    {"at_ms":3000,"at":[6,1.6,0],"facing":[1,0,0]},
+    {"at_ms":3500,"at":[7,1.6,0],"facing":[1,0,0]},
+    {"at_ms":4000,"at":[8,1.6,0],"facing":[1,0,0]},
+    {"at_ms":4500,"at":[9,1.6,0],"facing":[1,0,0]},
+    {"at_ms":5000,"at":[10,1.6,0],"facing":[1,0,0]},
+    {"at_ms":5500,"at":[11,1.6,0],"facing":[1,0,0]},
+    {"at_ms":6000,"at":[12,1.6,0],"facing":[1,0,0]},
+    {"at_ms":6500,"at":[13,1.6,0],"facing":[1,0,0]},
+    {"at_ms":7000,"at":[14,1.6,0],"facing":[1,0,0]},
+    {"at_ms":7500,"at":[15,1.6,0],"facing":[1,0,0]},
+    {"at_ms":8000,"at":[16,1.6,0],"facing":[1,0,0]},
+    {"at_ms":8500,"at":[17,1.6,0],"facing":[1,0,0]},
+    {"at_ms":9000,"at":[18,1.6,0],"facing":[1,0,0]},
+    {"at_ms":9500,"at":[19,1.6,0],"facing":[1,0,0]},
+    {"at_ms":10000,"at":[20,1.6,0],"facing":[1,0,0]},
+    {"at_ms":10500,"at":[21,1.6,0],"facing":[1,0,0]},
+    {"at_ms":11000,"at":[22,1.6,0],"facing":[1,0,0]},
+    {"at_ms":11500,"at":[23,1.6,0],"facing":[1,0,0]},
+    {"at_ms":12000,"at":[24,1.6,0],"facing":[1,0,0]},
+    {"at_ms":12500,"at":[25,1.6,0],"facing":[1,0,0]},
+    {"at_ms":13000,"at":[26,1.6,0],"facing":[1,0,0]},
+    {"at_ms":13500,"at":[27,1.6,0],"facing":[1,0,0]},
+    {"at_ms":14000,"at":[28,1.6,0],"facing":[1,0,0]},
+    {"at_ms":14500,"at":[29,1.6,0],"facing":[1,0,0]},
+    {"at_ms":15000,"at":[30,1.6,0],"facing":[1,0,0]},
+    {"at_ms":15500,"at":[31,1.6,0],"facing":[1,0,0]},
+    {"at_ms":16000,"at":[32,1.6,0],"facing":[1,0,0]},
+    {"at_ms":16500,"at":[33,1.6,0],"facing":[1,0,0]},
+    {"at_ms":17000,"at":[34,1.6,0],"facing":[1,0,0]},
+    {"at_ms":17500,"at":[35,1.6,0],"facing":[1,0,0]},
+    {"at_ms":18000,"at":[36,1.6,0],"facing":[1,0,0]}
+  ],
+  "props": {
+    "plan": {"at":[3,1.6,2],"must_notice":true},
+    "radio": {"at":[10,1.6,1],"must_notice":true},
+    "bouée": {"at":[15,1.6,-2],"must_notice":true},
+    "treuil": {"at":[22,1.6,2],"must_notice":true},
+    "soupape": {"at":[33,1.6,-1],"must_notice":true}
+  },
+  "enemies": {
+    "vigie": {"at":[9,1.6,3],"facing":[0,0,-1],"fov_deg":112,"range":5.1,"weight":1,"group":"amont","must_notice":true},
+    "éclaireur": {"at":[25,1.6,-3],"facing":[0,0,1],"fov_deg":112,"range":5.1,"weight":1,"group":"aval","must_notice":true},
+    "gardien": {"at":[26,1.6,-2],"facing":[0,0,1],"fov_deg":90,"range":4,"weight":2,"group":"aval","must_notice":true}
+  },
+  "blocks": {
+    "caisson": {"box":[[8.4,0,-1.2],[9.6,2,-0.8]]},
+    "pompe": {"box":[[25.4,0,0.8],[26.6,2,1.2]]}
+  },
+  "covers": {
+    "derrière_caisson": [9,1.6,-2],
+    "derrière_pompe": [26,1.6,2]
+  }
+}

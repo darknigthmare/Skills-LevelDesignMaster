@@ -149,6 +149,12 @@ def rhythm(data):
 
 
 def details(key, data, row, labels):
+    if key in ("shortcuts","pressure","engagement"):
+        import shortcuts
+        import pressure
+        import engagement
+        module = {"shortcuts":shortcuts,"pressure":pressure,"engagement":engagement}[key]
+        return "".join("<p>"+e(s)+"</p>" for s in module.render(data).splitlines())
     if key in ("expedition","storeys","dressing","routines","crisis","agentsim"):
         import studio_html
         return studio_html.details(key,data)

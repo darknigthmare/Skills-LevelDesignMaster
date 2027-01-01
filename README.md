@@ -6,6 +6,23 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 [Instructions du skill](.agents/skills/level-design-master/SKILL.md) · [Fiche de niveau](.agents/skills/level-design-master/assets/brief.md) · [Protocole de test](.agents/skills/level-design-master/references/playtest.md)
 
+## Jouer une traversée complète et mesurer sa durée
+
+Depuis `.agents/skills/level-design-master`, avec Python 3.9 ou plus récent, créer les deux fichiers ci-dessous.
+
+```sh
+python scripts/voyage.py assets/traversee.json --html traversee.html
+python scripts/review.py assets/review-routes.json --html controles.html
+```
+
+Ouvrir **traversee.html** dans un navigateur. Les quatre formats enchaînent de 6 à 20 escales avec des manœuvres, des sauvetages facultatifs, des raccourcis, des interventions et une reprise locale. Le **Banc d’essai** exporte les deux profils automatiques par format. Le jeu enregistre séparément le relevé de l’auteur.
+
+Sur l’objectif de 20 minutes, le pilotage automatique achevait la maquette en 9 min 36 s à vitesse de croisière. L’ajout d’opérations en mer porte ce trajet à 20 min 13 s. Le profil rapide termine la nouvelle version en 11 min 09 s. Ces essais de simulation ne remplacent pas des premières parties humaines.
+
+[Reproduire la comparaison](.agents/skills/level-design-master/references/essais.md) · [Jouer et adapter le parcours](.agents/skills/level-design-master/references/traversee.md) · [Relire les journaux](.agents/skills/level-design-master/references/journal.md)
+
+Le rapport **controles.html** présente trois contrôles indépendants applicables à d’autres genres. Ils repèrent les secteurs contournés grâce aux capacités de déplacement, les ennemis et décors visibles simultanément, les attentes comptées deux fois et les choix équivalents dans les jeux de cartes ou de gestion.
+
 ## Composer une mission et en jouer des extraits
 
 Depuis `.agents/skills/level-design-master`, utiliser Python 3.9 ou plus récent. La première commande crée un nouveau dossier à ouvrir par `index.html`. La seconde produit une synthèse imprimable. Les deux fonctionnent sans réseau ni dépendance additionnelle.

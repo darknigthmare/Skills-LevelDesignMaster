@@ -2,6 +2,8 @@
 
 Utiliser cette revue pour comparer deux révisions d’un niveau, tester plusieurs scénarios ou conserver un rapport après correction. Pour un contrôle ponctuel, lancer directement l’outil concerné.
 
+Le [manifeste des contrôles de parcours](../assets/review-routes.json) montre comment joindre les données de [mobilité](raccourcis.md) avec `shortcuts`, de [perception](pression.md) avec `pressure` et de [temps utile](engagement.md) avec `engagement`. Voir les [essais comparés](essais.md) pour passer des hypothèses aux relevés.
+
 ## Démarrer
 
 Depuis le dossier du skill, conserver ensemble les fichiers de `scripts/` et lancer une des commandes suivantes avec Python 3.9 ou plus récent.
@@ -10,6 +12,7 @@ Depuis le dossier du skill, conserver ensemble les fichiers de `scripts/` et lan
 python scripts/review.py assets/review.json --html revue-demo.html
 python scripts/review.py assets/review-failure.json --json
 python scripts/review.py assets/review-estuary.json --html revue-estuaire.html
+python scripts/review.py assets/review-routes.json --html revue-parcours.html
 ```
 
 Le [premier manifeste](../assets/review.json) regroupe neuf études fictives. Son code attendu est 0, avec des réserves sur les essais humains. Le [second](../assets/review-failure.json) doit renvoyer 1. Il reproduit la compression du port, le blocage d’un chantier après un autre achat et les pénuries d’un itinéraire sans détour.

@@ -1,0 +1,168 @@
+{
+  "mission": "expedition.json",
+  "build": "maree-1",
+  "lateral_mps": 8,
+  "hull_m": 1.55,
+  "stations": {
+    "veille": {
+      "theme": "phare",
+      "game": "radio",
+      "title": "Feux d’alignement",
+      "task": "Synchronise les feux du sémaphore pour localiser le radeau.",
+      "cargo": "Échos de détresse",
+      "seed": 101
+    },
+    "sonar": {
+      "theme": "epaves",
+      "game": "radio",
+      "title": "Sonar de secours",
+      "task": "Supprime les échos parasites et isole la balise de la famille.",
+      "cargo": "Balises acoustiques",
+      "seed": 213
+    },
+    "corde": {
+      "theme": "salines",
+      "game": "treuil",
+      "title": "Ligne de vie",
+      "task": "Tends le câble entre les toitures pour récupérer les naufragés.",
+      "cargo": "Anneaux d’amarrage",
+      "seed": 314
+    },
+    "abri": {
+      "theme": "port",
+      "game": "charge",
+      "title": "Convoi médical",
+      "task": "Charge les lots de couvertures sans dépasser la capacité du canot.",
+      "cargo": "Casiers étanches",
+      "seed": 433
+    },
+    "ponton": {
+      "theme": "epaves",
+      "game": "treuil",
+      "title": "Radeau à la dérive",
+      "task": "Accroche le canot du pilote avant de le ramener à bord.",
+      "cargo": "Bouées du pilote",
+      "seed": 536
+    },
+    "balises": {
+      "theme": "phare",
+      "game": "reseau",
+      "title": "Réseau flottant",
+      "task": "Rétablis le balisage entre les deux bras du parc.",
+      "cargo": "Bouées de chenal",
+      "seed": 672
+    },
+    "silos": {
+      "theme": "port",
+      "game": "radio",
+      "title": "Brouillage des projecteurs",
+      "task": "Éteins les relais pirates qui commandent les projecteurs.",
+      "cargo": "Relais d’écoute",
+      "seed": 701
+    },
+    "vigie": {
+      "theme": "phare",
+      "game": "radio",
+      "title": "Message contradictoire",
+      "task": "Nettoie la bande radio avant d’envoyer le cap de repli.",
+      "cargo": "Fréquences utiles",
+      "seed": 848
+    },
+    "moteur": {
+      "theme": "usine",
+      "game": "reseau",
+      "title": "Rotor grippé",
+      "task": "Relie la dérivation sans alimenter la turbine bloquée.",
+      "cargo": "Pièces du rotor",
+      "seed": 919
+    },
+    "navette": {
+      "theme": "port",
+      "game": "treuil",
+      "title": "Remorque d’urgence",
+      "task": "Verrouille la remorque pour ramener la navette.",
+      "cargo": "Cordages de sauvetage",
+      "seed": 1008
+    },
+    "digues": {
+      "theme": "salines",
+      "game": "charge",
+      "title": "Contrepoids de la digue",
+      "task": "Répartis les masses de lest pour maintenir la digue.",
+      "cargo": "Réserves de lest",
+      "seed": 1123
+    },
+    "depot": {
+      "theme": "port",
+      "game": "reseau",
+      "title": "Aiguillage noyé",
+      "task": "Raccorde les rails de la réserve au quai de déchargement.",
+      "cargo": "Boîtiers d’aiguillage",
+      "seed": 1253
+    },
+    "soussol": {
+      "theme": "tunnel",
+      "game": "radio",
+      "title": "Accès au pupitre",
+      "task": "Neutralise les alarmes du poste de garde.",
+      "cargo": "Badges de maintenance",
+      "seed": 1301
+    },
+    "trappe": {
+      "theme": "usine",
+      "game": "charge",
+      "title": "Pression des clapets",
+      "task": "Dose la contre-pression pour stabiliser la conduite.",
+      "cargo": "Relevés de pression",
+      "seed": 1485
+    },
+    "grue": {
+      "theme": "port",
+      "game": "treuil",
+      "title": "Levage du caisson",
+      "task": "Saisis le caisson puis soulève-le pour dégager la passerelle.",
+      "cargo": "Élingues",
+      "seed": 1507
+    },
+    "refuge": {
+      "theme": "salines",
+      "game": "reseau",
+      "title": "Évacuation des blessés",
+      "task": "Crée un chemin praticable pour les brancards jusqu’au quai.",
+      "cargo": "Balises médicales",
+      "seed": 1643
+    },
+    "poste": {
+      "theme": "usine",
+      "game": "charge",
+      "title": "Alimentation de secours",
+      "task": "Réserve la puissance nécessaire aux pompes et redistribue le reste.",
+      "cargo": "Cellules de puissance",
+      "seed": 1752
+    },
+    "rupture": {
+      "theme": "usine",
+      "game": "reseau",
+      "title": "Dérivation du déversoir",
+      "task": "Raccorde la conduite de dérivation avant d’évacuer l’équipe.",
+      "cargo": "Vannes de décharge",
+      "seed": 1884
+    },
+    "retour": {
+      "theme": "epaves",
+      "game": "treuil",
+      "title": "Dernière rotation",
+      "task": "Récupère l’équipage isolé dans les canaux.",
+      "cargo": "Signaux de détresse",
+      "seed": 1987
+    },
+    "bac": {
+      "theme": "phare",
+      "game": "treuil",
+      "title": "Bac de nuit",
+      "task": "Verrouille les amarres et fais monter les rescapés.",
+      "cargo": "Feux d’entrée",
+      "seed": 2042
+    }
+  }
+}

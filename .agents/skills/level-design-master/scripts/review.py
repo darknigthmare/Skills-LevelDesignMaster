@@ -61,6 +61,9 @@ import dressing
 import routines
 import crisis
 import agentsim
+import engagement
+import pressure
+import shortcuts
 from audit import check, fields, named, number, unique
 
 PRODUCTION = {"extensions": extensions,
@@ -91,7 +94,11 @@ PRODUCTION.update({"blockout": blockout,
                    "detours": detours})
 PRODUCTION.update({"expedition": expedition, "storeys": storeys, "dressing": dressing,
                    "routines": routines, "crisis": crisis, "agentsim": agentsim})
+PRODUCTION.update({"shortcuts":shortcuts, "pressure":pressure, "engagement":engagement})
 GUIDANCE = {
+    "shortcuts": "Rejouer les acquisitions et les transferts qui évitent un passage ou écourtent le trajet.",
+    "pressure": "Observer le premier point de vue en surcharge. Vérifier les occultations, abris et temps de répit.",
+    "engagement": "Comparer l’état et le coût de chaque option. Écarter les attentes qui recouvrent une action.",
     "expedition": "Revoir le secteur qui manque, le chemin rapide et le coût complet des détours.",
     "storeys": "Rejouer les liaisons rejetées avec les gabarits réels, ascenseur disponible puis en panne.",
     "dressing": "Vérifier la surface utile, les objets obligatoires et les accès à chaque poste.",
@@ -169,6 +176,8 @@ LABELS.update({"blockout": "Maquette complète",
                "detours": "Détours des objectifs"})
 LABELS.update({"expedition":"Durée des missions", "storeys":"Étages et échelle", "dressing":"Décor fonctionnel",
                "routines":"Occupation et évacuation", "crisis":"Crise et conséquences", "agentsim":"Joueurs simulés"})
+LABELS.update({"shortcuts":"Capacités et raccourcis","pressure":"Pression sur le parcours",
+               "engagement":"Temps de jeu et décisions"})
 ROUTES = {"main": "Découverte", "rush": "Direct", "explore": "Exploration"}
 
 # Une première manipulation à tenter. Conserver tous les diagnostics avec leur contexte.
@@ -403,7 +412,7 @@ def check_case(root, case, mode):
             include(key, agentsim.simulate(results["blockout"],data))
         else:
             include(key, run(data))
-        if key in ("agentsim","expedition"):
+        if key in ("agentsim","expedition","shortcuts") or (key=="engagement" and data["source"]=="synthetic"):
             notes.append("Durées modélisées. Vérifier la découverte et les raccourcis avec des joueurs en jeu.")
         if key == "framing":
             row["frames"] = data["frames"]

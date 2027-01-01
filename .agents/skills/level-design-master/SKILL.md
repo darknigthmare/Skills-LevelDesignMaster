@@ -32,6 +32,8 @@ Pour une mission complète ou plusieurs systèmes liés, utiliser [l’atelier d
 
 ## 3. Fixer la durée et en déduire l’espace
 
+Tester le parcours avec [les mobilités acquises](references/raccourcis.md), y compris équipement facultatif, charges, changements de véhicule et voyage rapide. Sur un jeu de gestion ou de cartes, [isoler le temps utile](references/engagement.md) et vérifier que les options changent les conséquences à coût comparable. Ne pas additionner des actions parallèles.
+
 Pour une mission longue, [composer les séquences et valoriser les détours](references/expedition.md). Comparer la durée principale au chemin rapide avec toutes les capacités accessibles. Vérifier ce que chaque récompense change plus tard. Corriger les trous de progression dans les sources jouées.
 
 Si une mission est trop courte ou condensée, suivre la [méthode d’agrandissement et de vérification](references/production.md). À partir du niveau existant, comparer plusieurs séquences jouables, exporter la proposition retenue et l’implémenter dans la source du jeu. Relever ensuite le vrai tracé, les repères et les populations après chargement. Vérifier la durée de la branche la plus courte sans additionner les variantes ni les quêtes annexes. Conserver les contraintes du projet, en particulier les lieux à l’échelle réelle.
@@ -46,6 +48,8 @@ Privilégier la demande, les contraintes établies et les relevés de niveaux co
 Avant de figer les volumes, calculer une **fourchette de longueur par phase** avec le [dimensionnement](references/dimensionnement.md) et [l’exemple à pied et en vedette](assets/scope.json). Faire varier la durée des actions et la fraction coupée par les raccourcis. Si aucune longueur ne convient, revoir l’enchaînement. Vérifier les marges sur un tracé provisoire avant de produire le décor. Le nombre de mètres de parcours ne fixe ni la surface du monde ni sa qualité.
 
 ## 4. Composer le lieu ou la partie
+
+Comparer la distribution sur la carte à [ce qui est visible en avançant](references/pression.md). Rejouer les abords du départ, la fenêtre avec le plus de menaces simultanées et le retour au calme. Si le joueur peut tout activer depuis le même endroit, répartir les décisions avant de charger le décor.
 
 Pour un lieu vertical, [mesurer les étages et les gabarits](references/etages.md) dans l’unité du moteur et rejouer les pannes. Pour un lieu peuplé, [calculer le mobilier utile puis simuler les occupations](references/vie.md) sur la même grille. Pour les transformations durables, [rejouer une crise et ses sauvegardes](references/crise.md), y compris après perte d’un accès.
 
@@ -70,6 +74,8 @@ Quand tout paraît condensé, échantillonner le départ, les carrefours, les de
 - Pour du procédural, générer d’abord le chemin critique et ses dépendances, puis les branches et l’habillage. Mesurer plusieurs graines fixes et des cas extrêmes. Conserver les graines en échec, corriger la règle et vérifier les raccords entre zones chargées.
 
 ## 6. Tester, corriger et rejouer
+
+Pour une création ou refonte complète, livrer une version jouable de bout en bout avec ses choix, échecs et reprises. Relier les séquences dans le moteur demandé. Mesurer le chemin principal et le plus rapide sur cette version. Si le relevé manque la cible, développer un secteur jouable ou une nouvelle contrainte de décision, puis refaire le même test. Documenter les budgets non mesurés. Utiliser les [essais comparés](references/essais.md) comme protocole adaptable. Le [cas nautique](references/traversee.md) illustre la démarche pour une course à étapes.
 
 Sur une maquette en grille, utiliser le [directeur de qualité](references/directeur.md) pour explorer, identifier les erreurs, proposer la correction autorisée la moins coûteuse et la rejouer sur des essais réservés. Si le jeu doit être modifié, reporter la correction dans ses données sources puis valider la scène réellement chargée. Ne jamais présenter les traces synthétiques comme des parties humaines.
 
