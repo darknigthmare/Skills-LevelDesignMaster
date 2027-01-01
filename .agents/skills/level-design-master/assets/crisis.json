@@ -1,0 +1,236 @@
+{
+  "name": "Estuaire • La vague de retour",
+  "build": "estuaire-01",
+  "start": "vigie",
+  "locations": {
+    "vigie": "Vigie",
+    "cales": "Cales",
+    "pompes": "Salle des pompes",
+    "quai": "Quai aval",
+    "toit": "Toit des turbines",
+    "bac": "Bac de service",
+    "aérien": "Hélicoptère de secours"
+  },
+  "initial": [
+    "passerelle intacte",
+    "courant",
+    "galerie sèche",
+    "ponton intact"
+  ],
+  "required": [
+    "équipe sauvée"
+  ],
+  "permanent": [
+    "passerelle rompue",
+    "équipe sauvée",
+    "dérivation ouverte",
+    "ponton arraché"
+  ],
+  "deadline_ms": 66000,
+  "reaction_ms": 1200,
+  "rewards": {
+    "sauvetage": 100,
+    "balise": 30
+  },
+  "events": [
+    {
+      "id": "rupture",
+      "at_ms": 6000,
+      "label": "La passerelle cède. La galerie reste accessible.",
+      "remove": [
+        "passerelle intacte"
+      ],
+      "grant": [
+        "passerelle rompue"
+      ]
+    },
+    {
+      "id": "panne",
+      "at_ms": 12000,
+      "label": "La foudre coupe le courant et bloque le monte-charge.",
+      "remove": [
+        "courant"
+      ],
+      "grant": [
+        "panne réseau"
+      ]
+    },
+    {
+      "id": "crue",
+      "at_ms": 31000,
+      "label": "La galerie est submergée. La dérivation peut encore la vider.",
+      "without": [
+        "dérivation ouverte"
+      ],
+      "remove": [
+        "galerie sèche"
+      ],
+      "grant": [
+        "galerie noyée"
+      ]
+    },
+    {
+      "id": "arrachement",
+      "at_ms": 50000,
+      "label": "Le ponton est arraché. Il reste le toit.",
+      "remove": [
+        "ponton intact"
+      ],
+      "grant": [
+        "ponton arraché"
+      ]
+    }
+  ],
+  "actions": {
+    "traverser": {
+      "label": "Courir sur la passerelle avant sa rupture",
+      "from": "vigie",
+      "to": "cales",
+      "ms": 3500,
+      "signal": {
+        "label": "Le câble se déchire. La passerelle va céder.",
+        "at_ms": 0,
+        "until_ms": 6000
+      },
+      "needs": [
+        "passerelle intacte"
+      ]
+    },
+    "contourner": {
+      "label": "Descendre par la galerie à marée basse",
+      "from": "vigie",
+      "to": "cales",
+      "ms": 10500,
+      "needs": [
+        "galerie sèche"
+      ]
+    },
+    "secourir": {
+      "label": "Extraire les mécaniciens coincés et atteindre les pompes",
+      "from": "cales",
+      "to": "pompes",
+      "ms": 8000,
+      "signal": {
+        "label": "La trappe se refermera au prochain ressac.",
+        "at_ms": 4000,
+        "until_ms": 21000
+      },
+      "needs": [
+        "galerie sèche"
+      ],
+      "grant": [
+        "équipe sauvée"
+      ],
+      "reward": "sauvetage"
+    },
+    "relancer": {
+      "label": "Amorcer le groupe électrogène",
+      "from": "pompes",
+      "to": "pompes",
+      "ms": 4200,
+      "needs": [
+        "panne réseau"
+      ],
+      "grant": [
+        "courant"
+      ],
+      "remove": [
+        "panne réseau"
+      ]
+    },
+    "dévier": {
+      "label": "Ouvrir la dérivation et rejoindre le quai",
+      "from": "pompes",
+      "to": "quai",
+      "ms": 9500,
+      "needs": [
+        "courant"
+      ],
+      "grant": [
+        "galerie sèche",
+        "dérivation ouverte"
+      ],
+      "remove": [
+        "galerie noyée"
+      ]
+    },
+    "escalier": {
+      "label": "Monter sur le toit par l’escalier extérieur",
+      "from": "pompes",
+      "to": "toit",
+      "ms": 9400,
+      "needs": [
+        "équipe sauvée"
+      ]
+    },
+    "ascenseur": {
+      "label": "Gagner le toit par le monte-charge",
+      "from": "pompes",
+      "to": "toit",
+      "ms": 4400,
+      "needs": [
+        "courant"
+      ]
+    },
+    "balise": {
+      "label": "Récupérer la balise de détresse d’un autre équipage",
+      "from": "quai",
+      "to": "quai",
+      "ms": 10000,
+      "reward": "balise",
+      "grant": [
+        "balise récupérée"
+      ]
+    },
+    "embarquer": {
+      "label": "Relâcher les amarres et embarquer l’équipe",
+      "from": "quai",
+      "to": "bac",
+      "ms": 10900,
+      "signal": {
+        "label": "Le bac entre dans le courant. Dernier départ.",
+        "at_ms": 32000,
+        "until_ms": 56000
+      },
+      "needs": [
+        "ponton intact",
+        "équipe sauvée",
+        "galerie sèche"
+      ]
+    },
+    "échelle": {
+      "label": "Abandonner le quai par l’échelle de secours du toit",
+      "from": "quai",
+      "to": "toit",
+      "ms": 5600
+    },
+    "treuiller": {
+      "label": "Accrocher l’équipe à la nacelle",
+      "from": "toit",
+      "to": "aérien",
+      "ms": 14200,
+      "signal": {
+        "label": "Le faisceau du projecteur balaie le toit.",
+        "at_ms": 39000,
+        "until_ms": 66000
+      },
+      "needs": [
+        "équipe sauvée"
+      ],
+      "reward": "sauvetage"
+    }
+  },
+  "outcomes": {
+    "bac": {
+      "label": "L’équipe s’échappe par le fleuve",
+      "at": "bac",
+      "needs": [
+        "dérivation ouverte"
+      ]
+    },
+    "aérien": {
+      "label": "La dernière nacelle décolle",
+      "at": "aérien"
+    }
+  }
+}

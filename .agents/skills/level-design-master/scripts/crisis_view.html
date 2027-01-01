@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Estuaire · Exercice de crise</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0a1922;--paper:#102632;--rule:#254653;--ice:#eaf6fa;--muted:#a9c5cd;--mint:#9af4c7;--honey:#ffd476;--red:#ffa78c}
+body{margin:0;color:var(--ice);background:var(--bg);font:15px/1.45 system-ui,sans-serif}
+main{width:min(1360px,100%);margin:auto;padding:clamp(14px,3vw,42px)}
+h1,h2,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,3.3vw,3rem);letter-spacing:-.05em;line-height:1.04;margin:10px 0}
+h2{font-size:1.26rem;letter-spacing:-.025em}small,.tag{font:650 .76rem/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;color:var(--muted)}
+.tag{color:var(--mint)}header,.row,.tools,.stat,.key{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header>div:first-child{flex:1;min-width:min(100%,290px)}
+.stat{gap:22px;align-items:flex-end}.stat strong{font-size:1.72rem;display:block;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--honey)}
+.stat div+div strong{color:var(--mint)}.track{margin:14px 0 20px;height:5px;background:#24404d;border-radius:4px;overflow:hidden}
+#remaining{background:var(--honey);height:100%;transition:width .5s}
+.layout{display:grid;grid-template-columns: minmax(0,1.9fr) minmax(310px,1fr);align-items:start;gap:16px}
+.panel,aside,.journal{border-radius:16px;background:var(--paper);border:1px solid var(--rule);overflow:hidden}
+.pad,aside,.journal{padding:clamp(14px,1.7vw,22px)}
+#map{display:block;width:100%;background:#10222e}
+#map text{font:600 16px system-ui,sans-serif}
+#map g[data-here="yes"] circle{fill:var(--mint);stroke:#0b2831}
+#map g[data-here="yes"] rect{stroke:var(--mint)}
+#map g[data-here="yes"] text{fill:var(--mint)}
+#map g[data-here="next"] circle{fill:var(--honey)}
+#sea{transition:transform .65s ease}
+#marks .route{stroke:var(--honey);stroke-width:3;stroke-dasharray:6 8;fill:none;stroke-linecap:round;opacity:.8}
+.key{padding:12px 18px;font-size:.81rem;gap:10px 20px;color:var(--muted);border-top:1px solid var(--rule)}
+.key b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-right:6px}
+.key span+span b{background:var(--honey)}.key span:last-child b{background:#668795}
+#flags{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:7px;padding:12px 16px}
+#flags span{border:1px solid #335361;color:#bdd8dd;font-size:.82rem;padding:4px 9px;border-radius:8px;overflow-wrap:anywhere}
+#flags span.change{color:var(--mint);border-color:#477563;background:#173c3d}
+#where{margin-top:5px}#cue{color:var(--muted);font-size:.91rem;margin:10px 0;overflow-wrap:anywhere}
+button{color:var(--ice);font:600 .88rem/1.4 system-ui,sans-serif;cursor:pointer;background:#193543;border:1px solid #385764;border-radius:9px;padding:10px 13px;text-align:left;overflow-wrap:anywhere}
+button:hover{background:#204355;border-color:#639292}button:focus-visible,summary:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}#choices{display:grid;gap:10px;margin-top:12px}
+#choices button{padding:14px;font-size:1rem;line-height:1.32;width:100%}
+#choices button>span{display:block;margin-top:7px;font-size:.84rem;font-weight:450;color:#c5dbe2}
+#choices button>b{font:650 .76rem/1.4 ui-monospace,monospace;display:block;margin:10px 0 0;color:var(--mint)}
+#choices button>b.warn{color:var(--honey)}#choices .again{color:#0a292d;background:var(--mint)}
+#next{padding:12px 14px;border:1px solid #5d543b;background:#2c302e;color:#ffe1a0;font-size:.87rem;border-radius:9px;margin-top:14px}
+#next:empty,#blocked:empty{display:none}#blocked{margin-top:10px;color:var(--red);font-size:.84rem}
+#last{color:var(--muted);font-size:.88rem;margin:5px 0 0}.tools{margin:18px 0 10px;gap:8px}.tools button:last-of-type{margin-left:auto}
+#notice{color:var(--mint);font-size:.88rem;min-height:1.4em}
+.journal{margin:12px 0}summary{cursor:pointer;font-weight:650}ol{margin-bottom:0;padding:0;list-style:none}li{padding:9px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+li b{color:var(--mint)}li p{font-size:.88rem;color:#c6dce1;margin-top:3px}
+footer{color:var(--muted);font-size:.85rem;max-width:95ch;margin:15px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:12px}.layout aside{grid-row:2}.pad{padding:10px 14px}.tools button:last-of-type{margin-left:0}.track{margin:10px 0 14px}#choices button{padding:11px 13px}.key{gap:8px 13px;font-size:.76rem;padding:8px 12px}#flags{padding:9px 12px}#flags span{font-size:.77rem}h1{font-size:1.72rem}.stat{gap:23px}.stat div{display:flex;align-items:center;gap:7px}.stat strong{font-size:1.18rem}header{gap:3px}#map text{font-size:18px}#choices button>span{font-size:.8rem}#cue{margin:6px 0}}
+@media(max-width:520px){header>div:first-child{flex-basis:100%}.stat{width:100%;justify-content:space-between}.panel>.pad{display:none}.key{justify-content:space-between}#map text{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header>
+<div><div class="tag">Level Design Master &nbsp; / &nbsp; Exercice de crise</div><h1 id="title"></h1></div>
+<div class="stat"><div><small>Temps restant</small><strong id="timer"></strong></div><div><small>Points</small><strong id="points"></strong></div></div>
+</header>
+<div class="track"><div id="remaining"></div></div>
+<div class="layout">
+<section class="panel">
+<div class="pad"><div class="row"><small>Situation</small><small id="phase"></small></div><p id="last"></p></div>
+<svg id="map" role="img" aria-label="Coupe de la station et destinations possibles" viewBox="0 0 780 428" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10202d"/><stop offset="1" stop-color="#395762"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#216070"/><stop offset="1" stop-color="#0b2936"/></linearGradient>
+<pattern id="rain" width="57" height="45" patternUnits="userSpaceOnUse"><path d="M8 3l-5 13M44 21l-5 12M29 5l-3 7" stroke="#90cbd9" stroke-width="1" opacity=".2"/></pattern>
+<pattern id="waves" width="85" height="27" patternUnits="userSpaceOnUse"><path d="M5 8h28m7 13h20m10-15h14" stroke="#53adc1" opacity=".38" stroke-width="2"/></pattern>
+<pattern id="panels" width="18" height="36" patternUnits="userSpaceOnUse"><path d="M4 0v36" stroke="#456975" stroke-width="2"/></pattern>
+</defs>
+<rect width="780" height="428" fill="url(#sky)"/>
+<g id="scene">
+<circle cx="203" cy="84" r="37" fill="#466576"/><circle cx="203" cy="84" r="30" fill="#aac6ce"/>
+<path d="M0 113h77v8H0m125-25h130v8H125m62 3h98v4h-98M600 46h141v7H600M325 42h73v4h-73" fill="#293f4c"/>
+<g fill="#203744"><path d="M0 256v-83h29v-38h26v97h80v-27h33v25h35v-45h46v25h42v-38h92v-16h38v54h120v-87h14v80h38v17h53v-26h54v32h30v-80h23v110Z"/>
+<path d="M211 187v-22h-38v-4h110v4h-63v22z"/></g>
+<rect width="780" height="280" fill="url(#rain)"/>
+<rect y="280" width="780" height="148" fill="url(#water)"/><rect y="280" width="780" height="148" fill="url(#waves)"/>
+<path d="M0 281h780" stroke="#81bbca" stroke-width="2"/>
+<g stroke="#7092a0" stroke-width="3" fill="#183342">
+<path d="M60 283V112h78v171z"/><path d="M47 111l8-40h89l8 40z"/><path d="M64 70V45m36 24V25m37 46V48"/>
+<path d="M40 266h122v26H40z"/><path d="M109 279l73 56h176m-254-52v55h260" fill="none" stroke="#415d66" stroke-width="6"/>
+<path d="M208 284v-51h152v52"/><path d="M220 235v-22h95v22"/>
+<path d="M329 328V127h158v202z"/><path d="M319 119h181v15H319z"/>
+<path d="M338 115V90h125v25m-98-17v13m36-13v13m36-13v13" fill="none"/>
+<path d="M487 263h119v17H487M509 280v57m69-57v57" stroke-width="6"/>
+<path d="M488 222h22v40h-22zM490 235h18M490 249h18"/>
+</g>
+<path d="M68 118h63v141H68zM340 136h138v188H340zM213 241h105v32H213z" fill="url(#panels)"/>
+<g id="current" fill="#fdcf80"><path d="M61 84h31v13H61zM104 84h31v13h-31zM350 150h32v20h-32zM392 150h32v20h-32zM434 150h29v20h-29z"/><circle cx="100" cy="24" r="4"/></g>
+<g id="bridge" fill="none" stroke="#b3c4c6" stroke-width="4">
+<path d="M138 171l88 46m-88-62 88 46m-80-41v15m17-6v15m20-5v15m20-5v15m20-5v15"/></g>
+<path id="shards" d="M139 171l19 9 2 22m65 16-22-9-8 29m-36 18 14 11m12 18-21 7" fill="none" stroke="#ffa78c" stroke-width="5"/>
+<g stroke="#499bad" stroke-width="7" fill="none"><path d="M349 272v26h-92v25m156-59v60h77m-29-102v71h105v13"/></g>
+<g stroke="#84b4c1" fill="#143341" stroke-width="4"><circle cx="362" cy="260" r="23"/><circle cx="422" cy="260" r="23"/></g>
+<g id="bypass" fill="none" stroke="#9af4c7" stroke-width="6"><path d="M331 261h112v52h120v26"/><path d="M550 326l13 13 13-13"/></g>
+<g id="pontoon" stroke="#ecb57b" stroke-width="6"><path d="M606 276h58m-20 1v34"/></g>
+<g id="sea"><path d="M0 352q65-8 130 0t130 0 130 0 130 0 130 0 130 0V540H0z" fill="url(#water)" stroke="#58b9c9" stroke-width="2" opacity=".92"/><rect y="359" width="780" height="181" fill="url(#waves)"/></g>
+<g id="boat" fill="#bbd5d9" stroke="#112832" stroke-width="2"><path d="M658 275h107l-19 21h-74z"/><path d="M687 248h40l15 27h-55zM700 248v-16h11v16z"/><path d="M694 256h13v9h-13zm19 0h12v9h-12z" fill="#375662"/></g>
+<g id="helicopter" stroke="#d3e2e4" stroke-width="3" fill="#96bcc7">
+<path d="M577 55h111m-54 0v18m73-2 17 20m-16-3 17-17M602 117h65m-26-12 9 12m-29 0-5 12" fill="none"/>
+<path d="M590 92q10-26 44-21l34 9 44-4v7l-51 9-9 13h-46q-20-2-16-13z"/>
+<path d="M598 90q6-13 25-13v13z" fill="#284654" stroke="none"/></g>
+</g>
+<g id="marks"></g>
+</svg>
+<div class="key"><span><b></b>Position</span><span><b></b>Destination</span><span><b></b>Autre lieu</span></div>
+<div id="flags"></div></section>
+<aside>
+<small class="tag" id="step"></small>
+<h2 id="where" aria-live="polite"></h2>
+<p id="cue"></p>
+<div id="choices"></div>
+<p id="blocked"></p><p id="next"></p>
+</aside>
+</div>
+<div class="tools">
+<button id="save">Sauvegarder</button><button id="resume">Reprendre</button>
+<button id="export">Exporter la partie</button><button id="import">Importer</button>
+<button id="reset">Recommencer</button><input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+<div id="notice" role="status"></div>
+<details class="journal"><summary>Journal des opérations</summary><ol id="log"></ol></details>
+<footer>Le temps du modèle avance à chaque choix, signal et durée de réaction compris. La marge correspond au retard encore possible sur cette action. Les sauvegardes restent sur cet appareil. Pour les conserver ailleurs, exporte la partie en JSON.</footer>
+</main>
+<script type="application/json" id="scenario">__SCENARIO_DATA__</script>
+<script>
+"use strict";
+const version="__SCENARIO_VERSION__",slot="ldm-crisis-"+version
+const $=id=>document.getElementById(id),put=(id,label)=>{$(id).textContent=label}
+const r=JSON.parse($("scenario").textContent), events=new Map(r.events.map(e=>[e.id,e]))
+const sec=n=>(n/1000).toLocaleString("fr-FR",{maximumFractionDigits:3})+" s"
+const places=Object.keys(r.locations), port=new Map(Object.entries({
+ vigie:[100,139], cales:[245,252], pompes:[405,207], quai:[563,234], toit:[404,62], bac:[692,342], aérien:[648,153]
+}))
+const maritime=places.length===port.size&&places.every(k=>port.has(k))
+const names={vigie:"Vigie",cales:"Cales",pompes:"Pompes",quai:"Quai",toit:"Toit",bac:"Bac",aérien:"Secours"}
+const blocked={deadline:"délai dépassé",window:"signal trop tardif",conditions:"prérequis absent",interrupted:"voie coupée avant l’arrivée",finished:"temps écoulé"}
+let steps=[],node=r.graph[0],local=null
+function field(parent,name,value){
+ const e=document.createElement(name);e.textContent=value;parent.append(e);return e
+}
+function svg(parent,name,attrs){
+ const e=document.createElementNS("http://www.w3.org/2000/svg",name)
+ Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.append(e);return e
+}
+function map(){
+ const g=$("marks");g.replaceChildren()
+ const targets=new Set(node.choices.map(e=>r.graph[e.target].location))
+ const positions=new Map(port)
+ $("scene").style.display=maritime?"":"none"
+ if(maritime){
+   const f=new Set(node.flags)
+   $("bridge").style.display=f.has("passerelle intacte")?"":"none"
+   $("shards").style.display=f.has("passerelle rompue")?"":"none"
+   $("current").style.opacity=f.has("courant")?1:.1
+   $("bypass").style.display=f.has("dérivation ouverte")?"":"none"
+   $("pontoon").style.display=f.has("ponton intact")?"":"none"
+   $("boat").style.opacity=f.has("ponton intact")?1:.18
+   $("helicopter").style.opacity=node.at_ms>=r.actions.treuiller?.signal?.at_ms||node.location==="toit"?1:.36
+   $("sea").style.transform="translateY("+(f.has("galerie noyée")?-100:f.has("dérivation ouverte")?14:-20)+"px)"
+ }else{
+   const size=Math.ceil(Math.sqrt(places.length*1.6))
+   const height=Math.max(270,Math.ceil(places.length/size)*100)
+   $("map").setAttribute("viewBox","0 0 780 "+height)
+   $("map").setAttribute("aria-label","Carte des destinations")
+   places.forEach((k,i)=>positions.set(k,[(i%size+.5)*780/size,(Math.floor(i/size)+.5)*height/Math.ceil(places.length/size)]))
+ }
+ const [a,b]=positions.get(node.location)
+ targets.forEach(k=>{
+    if(k===node.location)return
+    const [x,y]=positions.get(k)
+    svg(g,"path",{d:"M"+a+" "+b+" L"+x+" "+y,class:"route"})
+ })
+ places.forEach(k=>{
+   const [x,y]=positions.get(k),label=maritime?names[k]:r.locations[k]
+   const width=maritime?(k==="aérien"?144:122):Math.min(186,720/Math.ceil(Math.sqrt(places.length*1.6)))
+   const here=k===node.location?"yes":targets.has(k)?"next":"no"
+   const mark=svg(g,"g",{"data-here":here,transform:"translate("+x+" "+y+")"})
+   svg(mark,"title",{}).textContent=r.locations[k]
+   svg(mark,"rect",{x:-width/2,y:-19,width,height:38,rx:9,fill:"#0a1922",stroke:"#51717b","stroke-width":2})
+   svg(mark,"circle",{cx:17-width/2,cy:0,r:7,fill:"#668795"})
+   const txt=svg(mark,"text",{x:10,y:1,fill:here==="next"?"#ffd476":"#d4e4e6","dominant-baseline":"middle","text-anchor":"middle"})
+   txt.textContent=label
+   if(txt.getComputedTextLength()>width-38){
+     txt.setAttribute("textLength",Math.max(14,width-38));txt.setAttribute("lengthAdjust","spacingAndGlyphs")
+   }
+ })
+}
+function edges(order){
+ if(!Array.isArray(order)||order.length>r.graph.length)throw Error()
+ let cur=r.graph[0]
+ const path=[]
+ for(const key of order){
+   const e=cur.choices.find(e=>e.action===key)
+   if(!e)throw Error()
+   path.push(e);cur=r.graph[e.target]
+ }
+ return path
+}
+function act(e){
+ steps.push(e);display();put("notice","")
+ $("where").focus({preventScroll:true})
+}
+function reset(){steps=[];display();put("notice","Départ rétabli. La sauvegarde reste disponible.")}
+function display(){
+ const last=steps[steps.length-1]
+ node=r.graph[last?last.target:0]
+ put("timer",sec(node.remaining_ms));put("points",node.points)
+ $("remaining").style.width=(100*node.remaining_ms/r.deadline_ms)+"%"
+ put("phase","T + "+sec(node.at_ms))
+ put("step",node.outcome?(node.success?"Mission accomplie":"Objectif manqué"):node.choices.length?"Décision "+(steps.length+1):"Opération interrompue")
+ put("last",last?r.actions[last.action].label:"Choisis un itinéraire. Chaque décision peut fermer un passage.")
+ put("where",node.outcome?r.endings[node.outcome].label:r.locations[node.location])
+ const summary=last?last.events.map(k=>events.get(k).label):[]
+ if(last?.gain)summary.push("+"+last.gain+" points.")
+ const goal=maritime?"Sauve les mécaniciens et évacue par le bac ou le toit.":"Observe les alertes et garde une voie de repli."
+ put("cue",summary.join(" ")||(last?"Temps écoulé • "+sec(node.at_ms):goal+" Le temps avance à chaque choix."))
+ const flags=$("flags");flags.replaceChildren()
+ for(const f of node.flags){
+   const item=field(flags,"span",f)
+   if(last?.grant.includes(f))item.className="change"
+ }
+ const choices=$("choices");choices.replaceChildren()
+ for(const e of node.choices){
+   const a=r.actions[e.action],button=field(choices,"button",a.label)
+   if(a.signal)field(button,"span",a.signal.label)
+   field(button,"span",sec(e.active_ms)+" d’action"+(e.wait_ms?" + "+sec(e.wait_ms)+" avant le départ":""))
+   const margin=field(button,"b","Marge "+sec(e.margin_ms))
+   if(e.margin_ms<3000)margin.className="warn"
+   button.dataset.action=e.action
+   button.onclick=()=>act(e)
+ }
+ if(!node.choices.length){
+   field(choices,"p",node.success?"Évacuation en "+sec(node.at_ms)+" • "+node.points+" points.":node.outcome?"Une condition essentielle manque à cette issue.":"Aucune commande ne permet de repartir de ce point.")
+   const again=field(choices,"button","Essayer une autre voie")
+   again.className="again";again.onclick=reset
+ }
+ put("blocked",Object.entries(node.blocked).filter(([,v])=>v!=="conditions").map(([k,v])=>r.actions[k].label+" • "+blocked[v]).join(" / "))
+ const next=r.events.find(e=>e.at_ms>node.at_ms&&e.at_ms<=r.deadline_ms&&
+   (e.needs||[]).every(k=>node.flags.includes(k))&&!(e.without||[]).some(k=>node.flags.includes(k)))
+ put("next",next&&!node.outcome&&node.choices.length?"Risque dans "+sec(next.at_ms-node.at_ms)+" • "+next.label:"")
+ const list=$("log");list.replaceChildren()
+ if(!steps.length)field(list,"li","Aucune action effectuée.")
+ for(const e of steps.slice().reverse()){
+    const item=field(list,"li","")
+    field(item,"b",sec(e.end_ms)+" · "+r.actions[e.action].label)
+    for(const k of e.events)field(item,"p",sec(events.get(k).at_ms)+" · "+events.get(k).label)
+    if(e.grant.length)field(item,"p","Ajout • "+e.grant.join(", "))
+    if(e.remove.length)field(item,"p","Perte • "+e.remove.join(", "))
+    if(e.gain)field(item,"p","+"+e.gain+" points")
+ }
+ map()
+}
+function save(){return JSON.stringify({schema:1,scenario:version,actions:steps.map(e=>e.action)})}
+function load(text){
+ try{
+   if(typeof text!=="string"||text.length>8000000)throw Error()
+   const s=JSON.parse(text)
+   if(!s||s.schema!==1||s.scenario!==version||Object.keys(s).length!==3)throw Error()
+   const replay=edges(s.actions)
+   steps=replay;display();put("notice","Parcours repris après vérification des choix.")
+ }catch{put("notice","Partie refusée. Vérifie le scénario et la suite des commandes.")}
+}
+$("save").onclick=()=>{
+ local=save()
+ try{localStorage.setItem(slot,local);put("notice","Partie sauvegardée sur cet appareil.")}
+ catch{put("notice","Sauvegarde temporaire. Exporte la partie avant de fermer la page.")}
+ $("resume").disabled=false
+}
+$("resume").onclick=()=>{
+ try{load(local??localStorage.getItem(slot))}catch{put("notice","Sauvegarde indisponible sur cet appareil.")}
+}
+$("export").onclick=()=>{
+ const link=document.createElement("a")
+ const url=URL.createObjectURL(new Blob([save()],{type:"application/json"}))
+ link.href=url;link.download=maritime?"Estuaire-partie.json":"Crise-partie.json";document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+$("import").onclick=()=>$("file").click()
+$("file").onchange=async e=>{
+ const file=e.target.files[0];e.target.value=""
+ if(!file)return
+ try{if(file.size>8000000)throw Error();load(await file.text())}
+ catch{put("notice","Lecture impossible. Fichier JSON attendu, 8 Mo maximum.")}
+}
+$("reset").onclick=reset
+try{$("resume").disabled=!localStorage.getItem(slot)}catch{$("resume").disabled=true}
+document.title=r.name
+put("title",r.name);$("where").tabIndex=-1;display()
+</script></body></html>

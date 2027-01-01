@@ -22,6 +22,8 @@ Pour un genre absent, décrire une séquence réelle en cinq points. Que sait le
 
 ## 2. Établir le diagnostic
 
+Pour une mission complète ou plusieurs systèmes liés, utiliser [l’atelier de mission](references/estuaire.md) comme fil conducteur. Si des outils de quêtes, de fidélité, de cartographie, de rendu ou de production d’assets existent, préparer les [échanges ciblés](references/partenaires.md) à partir des entrées locales du jeu.
+
 - Lire les consignes du projet, la bible, la scène chargée par le jeu, ses dépendances et les tests. Identifier la source éditable, le contrôleur, les déclencheurs, les sauvegardes et le générateur éventuel. Vérifier qu’une scène de test ou un plafond du générateur ne remplace pas le niveau prévu.
 - Distinguer une salle, une séquence, une mission complète et un monde persistant. Relever le genre, le mode, le public, la difficulté, les pouvoirs disponibles et les contraintes de fidélité. Choisir les mesures du [profil de jeu](references/genres.md).
 - Pour un jeu sans trajet, remplacer le plan de circulation par les états d’une partie, les choix légaux, les prérequis, les coûts et les conséquences. Mesurer les tours, les demandes simultanées, le nombre de décisions ou le temps par séquence. Passer directement à la section 4 après avoir défini ces cibles. Ne pas imposer de parcours ou de métrage à une partie de cartes.
@@ -29,6 +31,8 @@ Pour un genre absent, décrire une séquence réelle en cinq points. Que sait le
 - Tracer le chemin praticable du premier contrôle à la condition de fin. Repérer départs, sorties, raccourcis, objectifs simultanément visibles, activables ou atteignables depuis le même abri. Mesurer aussi le trajet qui ignore tout le facultatif. Pour un existant, conserver cet état initial pour comparaison.
 
 ## 3. Fixer la durée et en déduire l’espace
+
+Pour une mission longue, [composer les séquences et valoriser les détours](references/expedition.md). Comparer la durée principale au chemin rapide avec toutes les capacités accessibles. Vérifier ce que chaque récompense change plus tard. Corriger les trous de progression dans les sources jouées.
 
 Si une mission est trop courte ou condensée, suivre la [méthode d’agrandissement et de vérification](references/production.md). À partir du niveau existant, comparer plusieurs séquences jouables, exporter la proposition retenue et l’implémenter dans la source du jeu. Relever ensuite le vrai tracé, les repères et les populations après chargement. Vérifier la durée de la branche la plus courte sans additionner les variantes ni les quêtes annexes. Conserver les contraintes du projet, en particulier les lieux à l’échelle réelle.
 
@@ -42,6 +46,8 @@ Privilégier la demande, les contraintes établies et les relevés de niveaux co
 Avant de figer les volumes, calculer une **fourchette de longueur par phase** avec le [dimensionnement](references/dimensionnement.md) et [l’exemple à pied et en vedette](assets/scope.json). Faire varier la durée des actions et la fraction coupée par les raccourcis. Si aucune longueur ne convient, revoir l’enchaînement. Vérifier les marges sur un tracé provisoire avant de produire le décor. Le nombre de mètres de parcours ne fixe ni la surface du monde ni sa qualité.
 
 ## 4. Composer le lieu ou la partie
+
+Pour un lieu vertical, [mesurer les étages et les gabarits](references/etages.md) dans l’unité du moteur et rejouer les pannes. Pour un lieu peuplé, [calculer le mobilier utile puis simuler les occupations](references/vie.md) sur la même grille. Pour les transformations durables, [rejouer une crise et ses sauvegardes](references/crise.md), y compris après perte d’un accès.
 
 Pour un secteur au sol, produire un premier volume testable avant la décoration finale. Si une grille convient, créer une [maquette jouable](references/maquette.md) à partir des lieux, vitesses, portes, objectifs et dimensions du projet. Générer les groupes d’objets par fonction, contrôler les positions des gardes après pose du mobilier et rejouer au moins une variante de trajet. Si le moteur possède déjà un générateur, mesurer sur ses propres sorties [ce que les objectifs ajoutent au parcours](references/detours.md). Réintégrer le résultat dans les scènes chargées si la tâche porte sur le jeu. L’exemple du port illustre une séquence locale.
 
@@ -64,6 +70,8 @@ Quand tout paraît condensé, échantillonner le départ, les carrefours, les de
 - Pour du procédural, générer d’abord le chemin critique et ses dépendances, puis les branches et l’habillage. Mesurer plusieurs graines fixes et des cas extrêmes. Conserver les graines en échec, corriger la règle et vérifier les raccords entre zones chargées.
 
 ## 6. Tester, corriger et rejouer
+
+Sur une maquette en grille, utiliser le [directeur de qualité](references/directeur.md) pour explorer, identifier les erreurs, proposer la correction autorisée la moins coûteuse et la rejouer sur des essais réservés. Si le jeu doit être modifié, reporter la correction dans ses données sources puis valider la scène réellement chargée. Ne jamais présenter les traces synthétiques comme des parties humaines.
 
 Pour une durée suspecte, chercher d’abord la fin la plus rapide et les commandes répétables depuis un seul endroit. Distinguer une aide volontaire, un raccourci de maîtrise et un contournement involontaire. Mesurer ensuite les tentatives en découverte. La [revue des essais en jeu](references/terrain.md) relie ces mesures au placement des objectifs, aux vues chargées, aux déplacements, aux renforts et aux commandes propres à chaque genre.
 

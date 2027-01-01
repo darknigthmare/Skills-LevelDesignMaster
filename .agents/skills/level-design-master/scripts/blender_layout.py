@@ -1,9 +1,25 @@
-"""Convertir le couple scene.obj et geometry.json avec Blender 5 en arrière-plan."""
+"""Convertir les volumes d’une grille ou d’un bâtiment à étages avec Blender 5 en arrière-plan."""
 
 import json
 from math import radians
 from pathlib import Path
 import sys
+
+
+def read_source(source):
+    if (source/"geometry.json").is_file():
+        return "scene.obj",json.loads((source/"geometry.json").read_text(encoding="utf-8"))
+    data = json.loads((source/"storeys.json").read_text(encoding="utf-8"))
+    if data["issues"] or data["unit"]!="m" or not data["volumes"]:
+        raise ValueError("Le bâtiment doit être validé en mètres")
+    bounds = []
+    for k in range(3):
+        bounds.append((min(v["center"][k]-v["size"][k]/2 for v in data["volumes"]),
+                       max(v["center"][k]+v["size"][k]/2 for v in data["volumes"])))
+    x,y,z = bounds
+    data.update(up="Y",cell_m=1,markers=[],locks=[],props=[],grid_size=[x[1]-x[0],z[1]-z[0]],
+                focus=[sum(x)/2,-sum(z)/2,sum(y)/2],rise=y[1]-y[0])
+    return "etages.obj",data
 
 
 def main():
@@ -14,7 +30,7 @@ def main():
     source, output = (Path(p).resolve() for p in sys.argv[sys.argv.index("--")+1:])
     if output.suffix.lower() != ".blend" or output.exists() or output.is_symlink():
         raise ValueError("Choisir un nouveau fichier .blend")
-    data = json.loads((source/"geometry.json").read_text(encoding="utf-8"))
+    filename,data = read_source(source)
     if (data["unit"], data["up"]) != ("m", "Y"):
         raise ValueError("Coordonnées attendues en mètres avec Y vertical")
     # Seul l’état transitoire du processus de conversion est initialisé.
@@ -22,13 +38,17 @@ def main():
     scene = bpy.context.scene
     scene.unit_settings.system = "METRIC"
     scene.name = data["name"]
-    bpy.ops.wm.obj_import(filepath=str(source/"scene.obj"), forward_axis="NEGATIVE_Z", up_axis="Y",
+    bpy.ops.wm.obj_import(filepath=str(source/filename), forward_axis="NEGATIVE_Z", up_axis="Y",
                           use_split_objects=True)
     boxes = {b["id"]: b for b in data["volumes"]}
     if set(bpy.data.objects.keys()) != set(boxes):
         raise ValueError("L’OBJ et les volumes JSON diffèrent")
     colors = dict(floor=(.055,.16,.20), wall=(.23,.40,.44), prop=(.67,.28,.10), attachment=(1,.74,.38),
                   start=(.10,1,.54), exit=(.85,1,1), enemy=(1,.09,.04), key=(1,.66,.04), lock=(1,.36,.02))
+    if filename=="etages.obj":
+        colors = {k:colors[k] for k in ("floor","wall","prop")}
+        colors.update(step=(.89,.54,.20),passage=(.26,.59,.56),lift=(.18,.79,.51),
+                      rail=(.49,.62,.65),lintel=(.33,.49,.53),sill=(.78,.65,.45))
     groups, materials = {}, {}
     for kind, color in colors.items():
         group = bpy.data.collections.new(kind)
@@ -63,6 +83,9 @@ def main():
             raise ValueError(f"Échelle ou axes incorrects • {o.name} • {center} • {dim}")
         decorate(o,v["kind"])
         o["volume"] = v["id"]
+        if "owner" in v:
+            o["secteur"] = v["owner"]
+            o.name = v["owner"]+" • "+v["id"]
         if v.get("prop"):
             p = props[v["prop"]]
             o["prop_id"] = p["id"]
@@ -93,13 +116,13 @@ def main():
         o["marqueur"] = json.dumps(m,ensure_ascii=False)
         decorate(o,kind)
     w,h = [v*cell for v in data["grid_size"]]
-    focus = Vector((w/2,-h/2,1))
-    span = max(w,h,5)
+    focus = Vector(data.get("focus",(w/2,-h/2,1)))
+    span = max(w,h,5,data.get("rise",0))
     bpy.ops.object.camera_add(location=focus+Vector((.19,-.76,1.35))*span)
     cam = scene.camera = bpy.context.object
     cam.rotation_euler = (focus-cam.location).to_track_quat("-Z","Y").to_euler()
     cam.data.type = "ORTHO"
-    cam.data.ortho_scale = 1.28*max(w,h*1.72)
+    cam.data.ortho_scale = 1.28*max(w,h*1.72+data.get("rise",0))
     cam.data.clip_end = span*6
     bpy.ops.object.light_add(type="SUN",location=(0,0,30))
     sun = bpy.context.object

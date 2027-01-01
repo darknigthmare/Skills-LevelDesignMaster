@@ -1,0 +1,299 @@
+{
+  "name": "Estuaire • relève et montée des eaux",
+  "grid": [
+    "#################",
+    "#...FF..#.......#",
+    "#.......#F.....F#",
+    "#.......D......F#",
+    "#......F#.......#",
+    "D=======D=======D",
+    "#.......#F......#",
+    "#F......#F......#",
+    "#F......D.......#",
+    "#.....FF#.....FF#",
+    "############D####"
+  ],
+  "posts": {
+    "archives": [
+      [
+        4,
+        2
+      ]
+    ],
+    "atelier": [
+      [
+        10,
+        7
+      ],
+      [
+        14,
+        2
+      ]
+    ],
+    "casiers": [
+      [
+        2,
+        8
+      ],
+      [
+        15,
+        8
+      ]
+    ],
+    "pupitre": [
+      [
+        7,
+        8
+      ]
+    ],
+    "crue": [
+      [
+        6,
+        4
+      ],
+      [
+        10,
+        2
+      ]
+    ]
+  },
+  "waypoints": {
+    "relève": [
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "refuge": [
+      [
+        10,
+        9
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        9
+      ]
+    ],
+    "aval": [
+      [
+        14,
+        6
+      ]
+    ],
+    "amont": [
+      [
+        3,
+        3
+      ]
+    ],
+    "sirène": [
+      [
+        5,
+        4
+      ]
+    ],
+    "entrée": [
+      [
+        16,
+        5
+      ]
+    ]
+  },
+  "tick_ms": 500,
+  "ticks": 96,
+  "incident": {
+    "at": 50,
+    "name": "Montée des eaux",
+    "closed": [
+      [
+        8,
+        5
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "deadline": 92
+  },
+  "max_conflict_ticks": 12,
+  "actors": {
+    "Lise": {
+      "role": "cheffe de quart",
+      "start": [
+        0,
+        5
+      ],
+      "agenda": [
+        {
+          "post": "pupitre",
+          "action": "Isoler le départ de pompe",
+          "ticks": 4
+        },
+        {
+          "post": "relève",
+          "action": "Transmettre le défaut",
+          "ticks": 3,
+          "meet": "Panne de pompe"
+        },
+        {
+          "post": "archives",
+          "action": "Consulter le journal des crues",
+          "ticks": 4
+        },
+        {
+          "post": "pupitre",
+          "action": "Rétablir la pression",
+          "ticks": 3
+        }
+      ],
+      "response": {
+        "delay": 1,
+        "agenda": [
+          {
+            "post": "sirène",
+            "action": "Donner le signal",
+            "ticks": 2
+          },
+          {
+            "post": "refuge",
+            "action": "Rallier le quai",
+            "ticks": 1
+          }
+        ]
+      }
+    },
+    "Yann": {
+      "role": "mécanicien",
+      "start": [
+        16,
+        5
+      ],
+      "agenda": [
+        {
+          "post": "atelier",
+          "action": "Prendre la clé de vanne",
+          "ticks": 2
+        },
+        {
+          "post": "relève",
+          "action": "Recevoir le défaut",
+          "ticks": 3,
+          "meet": "Panne de pompe"
+        },
+        {
+          "post": "atelier",
+          "action": "Réparer la turbine",
+          "ticks": 6
+        },
+        {
+          "post": "pupitre",
+          "action": "Valider la remise en marche",
+          "ticks": 3
+        },
+        {
+          "post": "casiers",
+          "action": "Déposer la clé",
+          "ticks": 1
+        }
+      ],
+      "response": {
+        "delay": 2,
+        "agenda": [
+          {
+            "post": "refuge",
+            "action": "Rallier le quai",
+            "ticks": 1
+          }
+        ]
+      }
+    },
+    "Noé": {
+      "role": "vigie",
+      "start": [
+        12,
+        10
+      ],
+      "loop": true,
+      "agenda": [
+        {
+          "post": "aval",
+          "action": "Inspecter la digue",
+          "ticks": 1
+        },
+        {
+          "post": "amont",
+          "action": "Surveiller la galerie",
+          "ticks": 1
+        }
+      ],
+      "response": {
+        "delay": 0,
+        "agenda": [
+          {
+            "post": "entrée",
+            "action": "Contrôler le sas",
+            "ticks": 2
+          },
+          {
+            "post": "refuge",
+            "action": "Rallier le quai",
+            "ticks": 1
+          }
+        ]
+      }
+    },
+    "Aya": {
+      "role": "technicienne",
+      "start": [
+        2,
+        5
+      ],
+      "agenda": [
+        {
+          "post": "casiers",
+          "action": "Prendre un harnais",
+          "ticks": 2
+        },
+        {
+          "post": "pupitre",
+          "action": "Lire le signal",
+          "ticks": 2,
+          "after": 10
+        },
+        {
+          "post": "crue",
+          "action": "Inspecter les dépôts",
+          "ticks": 6
+        },
+        {
+          "post": "archives",
+          "action": "Documenter la fuite",
+          "ticks": 2
+        }
+      ],
+      "response": {
+        "delay": 1,
+        "agenda": [
+          {
+            "post": "refuge",
+            "action": "Rallier le quai",
+            "ticks": 1
+          }
+        ]
+      }
+    }
+  }
+}

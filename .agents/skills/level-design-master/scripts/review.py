@@ -55,6 +55,12 @@ import staging
 import supplies
 import traces
 import world
+import expedition
+import storeys
+import dressing
+import routines
+import crisis
+import agentsim
 from audit import check, fields, named, number, unique
 
 PRODUCTION = {"extensions": extensions,
@@ -83,7 +89,15 @@ PRODUCTION.update({"blockout": blockout,
                    "defenders": defenders,
                    "lockroute": lockroute,
                    "detours": detours})
+PRODUCTION.update({"expedition": expedition, "storeys": storeys, "dressing": dressing,
+                   "routines": routines, "crisis": crisis, "agentsim": agentsim})
 GUIDANCE = {
+    "expedition": "Revoir le secteur qui manque, le chemin rapide et le coût complet des détours.",
+    "storeys": "Rejouer les liaisons rejetées avec les gabarits réels, ascenseur disponible puis en panne.",
+    "dressing": "Vérifier la surface utile, les objets obligatoires et les accès à chaque poste.",
+    "routines": "Rejouer les croisements et le premier retard sur le décor résolu.",
+    "crisis": "Reprendre le premier état sans issue et contrôler le temps de réaction disponible.",
+    "agentsim": "Rejouer la graine en échec. Contrôler le premier embranchement mal compris.",
     "blockout": "Examiner la première salle inaccessible ou l’hypothèse de vitesse. Vérifier les conditions des deux côtés de chaque porte.",
     "furniture": "Vérifier le support, les passages réservés et chaque point d’usage avant de réduire les quantités.",
     "defenders": "Rejouer la première exposition. Réexaminer angles, couvertures et quotas depuis les deux entrées.",
@@ -153,6 +167,8 @@ LABELS.update({"blockout": "Maquette complète",
                "defenders": "Postes de défense",
                "lockroute": "Parcours verrouillé",
                "detours": "Détours des objectifs"})
+LABELS.update({"expedition":"Durée des missions", "storeys":"Étages et échelle", "dressing":"Décor fonctionnel",
+               "routines":"Occupation et évacuation", "crisis":"Crise et conséquences", "agentsim":"Joueurs simulés"})
 ROUTES = {"main": "Découverte", "rush": "Direct", "explore": "Exploration"}
 
 # Une première manipulation à tenter. Conserver tous les diagnostics avec leur contexte.
@@ -381,7 +397,14 @@ def check_case(root, case, mode):
             continue
         data = load(root, case[key])
         inputs[key] = data
-        include(key, run(data))
+        if key=="routines" and "dressing" in results:
+            include(key, routines.audit(data, results["dressing"]))
+        elif key=="agentsim" and "blockout" in results:
+            include(key, agentsim.simulate(results["blockout"],data))
+        else:
+            include(key, run(data))
+        if key in ("agentsim","expedition"):
+            notes.append("Durées modélisées. Vérifier la découverte et les raccourcis avec des joueurs en jeu.")
         if key == "framing":
             row["frames"] = data["frames"]
         if key == "sessions" and data["source"] == "synthetic":

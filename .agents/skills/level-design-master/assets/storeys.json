@@ -1,0 +1,322 @@
+{
+  "name": "Estuaire • station de pompage",
+  "levels": {
+    "cales": {
+      "y": -4,
+      "clear_m": 3.6
+    },
+    "surface": {
+      "y": 0,
+      "clear_m": 3.6
+    },
+    "vigie": {
+      "y": 4,
+      "clear_m": 3.6
+    }
+  },
+  "rooms": {
+    "pompes": {
+      "level": "cales",
+      "rect": [
+        0,
+        0,
+        14,
+        12
+      ]
+    },
+    "hall": {
+      "level": "surface",
+      "rect": [
+        22,
+        0,
+        38,
+        12
+      ]
+    },
+    "tour": {
+      "level": "vigie",
+      "rect": [
+        46,
+        0,
+        60,
+        12
+      ]
+    },
+    "quai": {
+      "level": "cales",
+      "rect": [
+        0,
+        18,
+        14,
+        30
+      ]
+    },
+    "atelier": {
+      "level": "surface",
+      "rect": [
+        22,
+        18,
+        38,
+        30
+      ]
+    },
+    "vigie": {
+      "level": "vigie",
+      "rect": [
+        46,
+        18,
+        60,
+        30
+      ]
+    }
+  },
+  "links": {
+    "service": {
+      "a": "pompes",
+      "b": "hall",
+      "kind": "lift",
+      "via": 3,
+      "width_m": 2.4,
+      "height_m": 2.6,
+      "speed_mps": 2.5,
+      "wait_s": 0.8
+    },
+    "secours": {
+      "a": "pompes",
+      "b": "hall",
+      "kind": "stairs",
+      "via": 9,
+      "width_m": 2,
+      "height_m": 2.6,
+      "steps": 24
+    },
+    "cabine": {
+      "a": "hall",
+      "b": "tour",
+      "kind": "lift",
+      "via": 3,
+      "width_m": 2.4,
+      "height_m": 2.6,
+      "speed_mps": 2.5,
+      "wait_s": 0.8
+    },
+    "passerelle": {
+      "a": "hall",
+      "b": "tour",
+      "kind": "stairs",
+      "via": 9,
+      "width_m": 2,
+      "height_m": 2.6,
+      "steps": 24
+    },
+    "livraison": {
+      "a": "quai",
+      "b": "atelier",
+      "kind": "lift",
+      "via": 24,
+      "width_m": 5.6,
+      "height_m": 3.3,
+      "speed_mps": 1.75,
+      "wait_s": 5
+    },
+    "manutention": {
+      "a": "atelier",
+      "b": "hall",
+      "kind": "walk",
+      "via": 30,
+      "width_m": 4.2,
+      "height_m": 3.2
+    },
+    "collecteur": {
+      "a": "pompes",
+      "b": "quai",
+      "kind": "walk",
+      "via": 7,
+      "width_m": 3.2,
+      "height_m": 3
+    },
+    "coursive": {
+      "a": "tour",
+      "b": "vigie",
+      "kind": "secret",
+      "via": 53,
+      "width_m": 1.3,
+      "height_m": 2.25,
+      "open_s": 1.3
+    },
+    "inspection": {
+      "a": "atelier",
+      "b": "vigie",
+      "kind": "stairs",
+      "via": 24,
+      "width_m": 2.1,
+      "height_m": 2.55,
+      "steps": 23
+    }
+  },
+  "props": {
+    "moteur": {
+      "room": "pompes",
+      "at": [
+        10,
+        3
+      ],
+      "size_m": [
+        2,
+        1.8,
+        2
+      ],
+      "reference_m": [
+        2,
+        1.8,
+        2
+      ]
+    },
+    "armoire": {
+      "room": "hall",
+      "at": [
+        26,
+        10
+      ],
+      "size_m": [
+        2,
+        2.1,
+        1.2
+      ],
+      "reference_m": [
+        2,
+        2.1,
+        1.2
+      ]
+    },
+    "console": {
+      "room": "tour",
+      "at": [
+        50,
+        8
+      ],
+      "size_m": [
+        2.5,
+        1.35,
+        1.3
+      ],
+      "reference_m": [
+        2.5,
+        1.35,
+        1.3
+      ]
+    },
+    "bac": {
+      "room": "atelier",
+      "at": [
+        35,
+        27
+      ],
+      "size_m": [
+        2,
+        1.7,
+        1
+      ],
+      "reference_m": [
+        2,
+        1.7,
+        1
+      ]
+    },
+    "palette": {
+      "room": "quai",
+      "at": [
+        4,
+        21
+      ],
+      "size_m": [
+        1.2,
+        1.4,
+        0.8
+      ],
+      "reference_m": [
+        1.2,
+        1.4,
+        0.8
+      ]
+    },
+    "relais": {
+      "room": "vigie",
+      "at": [
+        49,
+        27
+      ],
+      "size_m": [
+        1,
+        1.6,
+        1.5
+      ],
+      "reference_m": [
+        1,
+        1.6,
+        1.5
+      ]
+    }
+  },
+  "profiles": {
+    "inspection": {
+      "start": "pompes",
+      "exit": "tour",
+      "size_m": [
+        0.62,
+        1.82,
+        0.5
+      ],
+      "reference_m": [
+        0.62,
+        1.82,
+        0.5
+      ],
+      "speed_mps": 1.4,
+      "margin_m": 0.08,
+      "max_step_m": 0.2,
+      "min_tread_m": 0.26,
+      "require_outage": true
+    },
+    "maintenance": {
+      "start": "tour",
+      "exit": "vigie",
+      "size_m": [
+        0.72,
+        1.88,
+        0.5
+      ],
+      "reference_m": [
+        0.72,
+        1.88,
+        0.5
+      ],
+      "speed_mps": 1.7,
+      "margin_m": 0.1,
+      "max_step_m": 0.18,
+      "min_tread_m": 0.27,
+      "secret": true,
+      "require_outage": true
+    },
+    "chariot": {
+      "start": "quai",
+      "exit": "hall",
+      "size_m": [
+        2.1,
+        2.5,
+        3.45
+      ],
+      "reference_m": [
+        2.1,
+        2.5,
+        3.45
+      ],
+      "speed_mps": 3.2,
+      "margin_m": 0.15,
+      "max_step_m": 0,
+      "min_tread_m": 0,
+      "turn_m": 4.6
+    }
+  },
+  "tolerance_pct": 2
+}

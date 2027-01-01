@@ -6,6 +6,19 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 [Instructions du skill](.agents/skills/level-design-master/SKILL.md) · [Fiche de niveau](.agents/skills/level-design-master/assets/brief.md) · [Protocole de test](.agents/skills/level-design-master/references/playtest.md)
 
+## Composer une mission et en jouer des extraits
+
+Depuis `.agents/skills/level-design-master`, utiliser Python 3.9 ou plus récent. La première commande crée un nouveau dossier à ouvrir par `index.html`. La seconde produit une synthèse imprimable. Les deux fonctionnent sans réseau ni dépendance additionnelle.
+
+```sh
+python scripts/studio.py assets/studio.json essai-estuaire
+python scripts/review.py assets/review-estuary.json --html revue-estuaire.html
+```
+
+Dans **Mission**, comparer les propositions de 20, 45, 60 et 90 minutes, leurs détours et leur trajet rapide. **Jouer** permet de parcourir les 14 salles de l’écluse. **Crise** propose deux évacuations après une rupture. **Personnel** montre la rencontre et l’évacuation de quatre personnages. **Étages 3D** vérifie les gabarits et l’effet d’une panne. **Parcours** compare la signalétique avant et après correction. **Outils** prépare les échanges applicables au jeu.
+
+Ces maquettes indépendantes servent à éprouver des décisions de conception. Les quatre durées sont des estimations pour une mission à construire. Les deux fichiers OBJ sont des volumes de travail en mètres. Pour adapter les données et le protocole à un vrai jeu, consulter [l’atelier](.agents/skills/level-design-master/references/estuaire.md), [le correcteur](.agents/skills/level-design-master/references/directeur.md) et [les outils complémentaires](.agents/skills/level-design-master/references/partenaires.md).
+
 ## Générer une maquette jouable
 
 Depuis `.agents/skills/level-design-master` avec Python 3.9 ou plus récent, lancer les commandes suivantes. Le dossier de sortie doit être neuf.

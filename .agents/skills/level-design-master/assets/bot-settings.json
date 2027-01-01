@@ -1,0 +1,15 @@
+{
+  "seeds": [
+    1,
+    8,
+    13,
+    28,
+    34
+  ],
+  "radius": 5,
+  "max_steps": 5000,
+  "min_finish_pct": 100,
+  "max_discovery_steps": 600,
+  "max_repeat_pct": 20,
+  "min_speedrun_ms": 55000
+}

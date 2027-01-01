@@ -1,0 +1,23 @@
+{
+  "name": "Estuaire • revue des séquences et des espaces",
+  "mode": "example",
+  "cases": [
+    {
+      "id": "La relève",
+      "expedition": "expedition.json"
+    },
+    {
+      "id": "Passerelles",
+      "storeys": "storeys.json"
+    },
+    {
+      "id": "Poste de surveillance",
+      "dressing": "dressing.json",
+      "routines": "routines.json"
+    },
+    {
+      "id": "Rupture",
+      "crisis": "crisis.json"
+    }
+  ]
+}

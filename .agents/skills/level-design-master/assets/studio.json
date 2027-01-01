@@ -1,0 +1,17 @@
+{
+  "name": "Estuaire",
+  "mode": "example",
+  "expedition": "expedition.json",
+  "storeys": "storeys.json",
+  "dressing": "dressing.json",
+  "routines": "routines.json",
+  "crisis": "crisis.json",
+  "director": "director.json",
+  "partners": "partners.json",
+  "samples": {
+    "moteur": "space",
+    "soussol": "play",
+    "poste": "life",
+    "rupture": "crisis"
+  }
+}

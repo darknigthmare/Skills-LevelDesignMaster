@@ -1,0 +1,288 @@
+{
+  "name": "Estuaire • salle des pompes",
+  "grid": [
+    "#################",
+    "#.......#.......#",
+    "#.......#.......#",
+    "#.......D.......#",
+    "#.......#.......#",
+    "D=======D=======D",
+    "#.......#.......#",
+    "#.......#.......#",
+    "#.......D.......#",
+    "#.......#.......#",
+    "############D####"
+  ],
+  "cell_m": 1,
+  "seed": 27,
+  "min_gap": 3,
+  "peak": {
+    "pilotage": 2,
+    "entretien": 4,
+    "distribution": 6,
+    "accueil": 8
+  },
+  "activity_pct": 75,
+  "abandoned_pct": 20,
+  "history": [
+    "crue"
+  ],
+  "max_floor_pct": 22,
+  "sets": {
+    "pupitre": {
+      "use": "pilotage",
+      "state": "active",
+      "minimum": 1,
+      "limit": 1,
+      "priority": 95,
+      "wall": true,
+      "props": {
+        "base": {
+          "kind": "console des pompes",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            2,
+            1
+          ]
+        },
+        "detail0": {
+          "kind": "manomètre",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        },
+        "detail1": {
+          "kind": "levier",
+          "at": [
+            1,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        }
+      },
+      "people_per_set": 2
+    },
+    "atelier": {
+      "use": "entretien",
+      "state": "active",
+      "minimum": 1,
+      "limit": 3,
+      "priority": 85,
+      "wall": true,
+      "props": {
+        "base": {
+          "kind": "établi",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            2,
+            1
+          ]
+        },
+        "detail0": {
+          "kind": "clé à vanne",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        },
+        "detail1": {
+          "kind": "joint de rechange",
+          "at": [
+            1,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        }
+      },
+      "people_per_set": 2
+    },
+    "casiers": {
+      "use": "distribution",
+      "state": "fixed",
+      "minimum": 1,
+      "limit": 3,
+      "priority": 70,
+      "wall": true,
+      "props": {
+        "base": {
+          "kind": "armoire",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            2,
+            1
+          ]
+        },
+        "detail0": {
+          "kind": "harnais",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        },
+        "detail1": {
+          "kind": "lampe",
+          "at": [
+            1,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        }
+      },
+      "people_per_set": 4,
+      "m2_per_set": 90
+    },
+    "archives": {
+      "use": "accueil",
+      "state": "abandoned",
+      "minimum": 1,
+      "limit": 3,
+      "priority": 45,
+      "wall": true,
+      "props": {
+        "base": {
+          "kind": "table de tri",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            2,
+            1
+          ]
+        },
+        "detail0": {
+          "kind": "registre détrempé",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        },
+        "detail1": {
+          "kind": "bac vide",
+          "at": [
+            1,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        }
+      },
+      "m2_per_set": 45
+    },
+    "crue": {
+      "use": "entretien",
+      "state": "trace",
+      "minimum": 1,
+      "limit": 3,
+      "priority": 15,
+      "wall": true,
+      "props": {
+        "base": {
+          "kind": "bac de rétention",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ]
+        },
+        "detail0": {
+          "kind": "dépôt de vase",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        }
+      },
+      "m2_per_set": 80,
+      "event": "crue"
+    },
+    "feu": {
+      "use": "entretien",
+      "state": "trace",
+      "minimum": 1,
+      "limit": 3,
+      "priority": 20,
+      "wall": true,
+      "props": {
+        "base": {
+          "kind": "support calciné",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ]
+        },
+        "detail0": {
+          "kind": "fusible fondu",
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "on": "base"
+        }
+      },
+      "m2_per_set": 75,
+      "event": "incendie"
+    }
+  }
+}

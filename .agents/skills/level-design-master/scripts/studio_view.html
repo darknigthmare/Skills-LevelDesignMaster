@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier de mission</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d2028;color:#f5f2e7;font:16px/1.48 system-ui,sans-serif;--mint:#99efd1;--fog:#b1c6cb;--amber:#ffca81;--shade:#17313a;--line:#30515a}
+header{background:#102832;border-bottom:1px solid var(--line)}.wrap{width:min(1160px,93%);margin:auto}
+header .wrap,.row,.tabs,.stats,.pair,.subnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.row{justify-content:space-between}header .wrap{padding:13px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:1.28rem;letter-spacing:-.03em}
+.brand svg{height:36px;width:36px}button,select{cursor:pointer;background:var(--shade);color:#e1efef;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:600;padding:9px 14px;font-size:.93rem}
+button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button[aria-pressed=true],button.on{color:#0d2028;background:var(--mint);border-color:var(--mint)}
+.tabs button{padding:8px 11px}.tabs,.subnav{gap:6px}h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.02;letter-spacing:-.055em;max-width:21ch;margin:.25em 0}
+h2{font-size:1.4rem;letter-spacing:-.03em}h3{font-size:1.06rem;margin-bottom:5px}p,.muted{color:var(--fog);max-width:72ch}small,.tag{font:700 .77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--mint)}
+main{padding:clamp(22px,4vw,47px) 0}.stats{padding:20px 0;gap:0;align-items:stretch}.stats>div{flex:1 1 124px;padding:8px 20px 8px 0}.stats b{font-size:1.66rem;font-weight:650;letter-spacing:-.04em;display:block;font-variant-numeric:tabular-nums}
+.panel{padding:clamp(14px,2.4vw,26px);border:1px solid var(--line);background:#122c36;border-radius:16px;margin:12px 0}.panel p{font-size:.93rem}.panel h2{margin-bottom:6px}
+.timeline{display:flex;gap:3px;align-items:end;height:103px;padding:4px 0 0;margin:6px 0 15px;border-bottom:1px solid #79969b}
+.timeline button{height:var(--h);flex:var(--w) 0 0;background:#60c5aa;min-width:0;border:0;color:#092129;font:750 .8rem monospace;padding:0;border-radius:4px 4px 0 0}
+.timeline button.hot{background:var(--amber)}.timeline button[aria-pressed=true]{box-shadow:0 0 0 2px #fff inset}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px;margin-top:20px}
+.steps article{padding:16px;border:1px solid var(--line);border-radius:12px;scroll-margin:20px}.steps article.active{border-color:var(--mint);background:var(--shade)}
+article p{font-size:.94rem;margin-top:5px}article button{margin-top:12px;color:var(--mint)}article small{font-size:.72rem}
+.reward,.gold{color:var(--amber)}.pair{align-items:flex-start}.pair>*{flex:1 1 300px;min-width:0}
+#frameArea{height:calc(100dvh - var(--top,78px));min-height:460px}iframe{display:block;width:100%;height:100%;border:0}
+[hidden]{display:none!important}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:.81rem;color:var(--fog)}td{font-size:.94rem}
+canvas{display:block;max-width:100%;width:100%;height:auto}.space{background:#0b1c24;border-radius:12px;margin:14px 0}
+summary{cursor:pointer;color:var(--mint);font-weight:650}details{margin-top:15px}details p{padding:6px 0}#main>p{margin:12px 0}
+@media(max-width:670px){.brand svg{width:28px;height:28px}.brand{font-size:1rem}header .wrap{padding:9px 0}.tabs{gap:4px}.tabs button{padding:6px 8px;font-size:.83rem}button,select{font-size:.88rem;padding:8px 10px;max-width:100%}.timeline button{font-size:0}.stats{padding:12px 0}.stats>div{flex-basis:50%}.stats b{font-size:1.38rem}.stats small{font-size:.7rem}.steps{grid-template-columns:1fr}}
+</style>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#99efd1"/><path d="M5 26h8l6-6h16M5 20h6l6-6h18M5 32h10l6-6h14" fill="none" stroke="#102832" stroke-width="3"/><circle cx="10" cy="10" r="4" fill="#102832"/></svg><span id="brand"></span></div><nav id="nav" class="tabs" aria-label="Vues de l’atelier"></nav></div></header>
+<main id="main" class="wrap"></main><div id="frameArea" hidden></div>
+<script id="data" type="application/json">__STUDIO__</script>
+<script>
+'use strict';
+const d=JSON.parse(document.getElementById('data').textContent),main=document.getElementById('main'),frames=document.getElementById('frameArea');
+document.title=d.name+' • Atelier de mission';document.getElementById('brand').textContent=d.name;
+const names={mission:'Mission',play:'Jouer',crisis:'Crise',life:'Personnel',space:'Étages 3D',bots:'Parcours',tools:'Outils'};
+function node(parent,tag,text='',cls=''){let el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;parent.append(el);return el}
+const btn=(p,label,fn)=>{const b=node(p,'button',label);b.onclick=fn;return b};
+const line=(p,cls='row')=>node(p,'div','',cls);
+function time(s){if(s==null)return '—';const a=Math.round(s);return (a>=60?Math.floor(a/60)+' min ':'')+(a%60||a===0?(a%60)+' s':'')}
+function stats(p,...items){let row=line(p,'stats');for(let [k,v] of items){let cell=line(row,'');node(cell,'small',k);node(cell,'b',v)}}
+function grid(p,headers,rows){let t=node(line(p,'scroll'),'table'),h=node(node(t,'thead'),'tr');headers.forEach(k=>node(h,'th',k));let body=node(t,'tbody');for(let row of rows){let tr=node(body,'tr');row.forEach(v=>node(tr,'td',v))}}
+function chooser(p,values,selected,onchange){let row=line(p,'subnav');for(const [k,v] of Object.entries(values)){const b=btn(row,v,()=>onchange(k));b.setAttribute('aria-pressed',String(k===String(selected)))}}
+const nav={},sub={};let format=d.mission.formats.length-1,profile=0,outage=false,angle=0.56,bot=d.after.length-1,focus=0;
+function resize(){frames.style.setProperty('--top',document.querySelector('header').offsetHeight+'px')}
+function view(key){
+  for(const [k,b] of Object.entries(nav))b.setAttribute('aria-pressed',String(k===key));
+  main.hidden=Object.hasOwn(d.plans,key);frames.hidden=!main.hidden;
+  for(const [k,el] of Object.entries(sub))el.hidden=k!==key;
+  if(main.hidden){
+    if(!sub[key]){const frame=node(frames,'iframe');frame.title=names[key];frame.srcdoc=d.plans[key];sub[key]=frame}
+    resize();sub[key].focus()
+  } else {main.replaceChildren();({mission,space,bots,tools})[key]()}
+  window.scrollTo(0,0)
+}
+for(const [key,name] of Object.entries(names))nav[key]=btn(document.getElementById('nav'),name,()=>view(key));
+window.addEventListener('resize',resize);
+function mission(){
+ const a=d.mission.formats[format],head=line(main);node(head,'small',d.mode==='example'?'Étude de niveau • Exemple fictif':'Étude de niveau • Projet');
+ chooser(head,Object.fromEntries(d.mission.formats.map((f,i)=>[i,f.minutes+' min'])),format,i=>{format=+i;focus=0;view('mission')});
+ node(main,'h1',d.mission.name);
+ node(main,'p','Choisis une durée et explore le parcours. Les durées sont estimées. Les maquettes jouables illustrent des secteurs indépendants.');
+ stats(main,['Parcours principal',time(a.active_s)],['Trajet rapide',time(a.fast_s)],['Distance',a.distance.toLocaleString('fr-FR')+' '+d.mission.unit],['Choix',a.decisions],['Séquences',a.timeline.length]);
+ const plot=line(main,'panel'),title=line(plot);node(title,'h2','Intensité du parcours');node(title,'small','Pression de 0 à 5 • pics en orange');
+ const chart=line(plot,'timeline'),caption=line(plot),label=node(caption,'b'),jump=btn(caption,'Voir l’étape',()=>cards[focus].scrollIntoView({block:'center'}));
+ const info=node(plot,'p'),cards=[],bars=[];
+ function choose(i){focus=i;const s=a.timeline[i];label.textContent=(i+1)+' / '+a.timeline.length+'   ·   '+s.zone+'   ·   '+time(s.begin_s)+' → '+time(s.end_s);
+ info.textContent=s.action+' · '+s.kind+' · pression '+s.pressure+'/5';bars.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));cards.forEach((c,j)=>c.classList.toggle('active',i===j))}
+ a.timeline.forEach((s,i)=>{const b=btn(chart,i+1,()=>choose(i));bars.push(b);b.style.setProperty('--h',(18+s.pressure*16)+'%');b.style.setProperty('--w',s.end_s-s.begin_s);b.classList.toggle('hot',s.pressure>=4);b.title=s.zone+' • '+s.pressure+'/5';b.setAttribute('aria-label',b.title)});
+ const side=node(plot,'details');node(side,'summary','Examiner le trajet rapide');grid(side,['Action retenue','Temps'],a.speedrun.map(s=>[s.action,time(s.time_s)]));
+ const list=line(main,'steps');
+ a.timeline.forEach((s,i)=>{
+ const c=node(list,'article');cards.push(c);node(c,'small',String(i+1).padStart(2,'0')+'   /   '+s.kind+'   ·   '+time(s.end_s-s.begin_s));node(c,'h3',s.zone);node(c,'div',s.action);node(c,'p',s.effect);
+ if(s.escape)node(c,'p','Alternative — '+s.escape.action,'gold');
+ for(const b of a.rewards.filter(b=>b.at===s.id)){let opt=node(c,'details');node(opt,'summary','Détour • '+b.action);node(opt,'p',b.clue);node(opt,'p',b.unlock,'gold');node(opt,'p','Coût du détour '+time(b.cost_s)+' • '+Math.abs(b.net_s)+' s '+(b.net_s>=0?'gagnées':'perdues')+' au total • baisse de pression '+b.relief)}
+ if(Object.hasOwn(d.samples,s.id))btn(c,'Ouvrir • '+names[d.samples[s.id]],()=>view(d.samples[s.id]))
+ });choose(focus)
+}
+function space(){
+ const s=d.space,keys=Object.keys(s.routes),r=s.routes[keys[profile]][outage?'outage':'normal'];
+ node(main,'small','Architecture • coupe axonométrique');node(main,'h1','Chemins en hauteur');
+ const panel=line(main,'panel'),menu=line(panel);
+ chooser(menu,keys,profile,k=>{profile=+k;view('space')});
+ chooser(menu,['En service','En panne'],+outage,k=>{outage=k==='1';view('space')});
+ const canvas=node(panel,'canvas','','space');canvas.width=1120;canvas.height=525;canvas.setAttribute('aria-label','Volumes du bâtiment et trajet en orange');
+ const actions=line(panel),turn=line(actions,'subnav');btn(turn,'↶ Tourner',()=>{angle-=Math.PI/4;draw()});btn(turn,'Tourner ↷',()=>{angle+=Math.PI/4;draw()});
+ node(actions,'strong',r?r.rooms.join(' → '):'Ce profil ne peut pas traverser dans cet état.','gold');
+ function draw(){
+  const cx=canvas.getContext('2d'),polys=[],rot=Math.cos(angle),sn=Math.sin(angle);
+  const project=([x,y,z])=>[x*rot-z*sn,(x*sn+z*rot)*.48-y*.91,(x*sn+z*rot)*.87+y*.48];
+  const colors={wall:'#598894',floor:'#2d5a65',lift:'#67dabc',step:'#8ac8ba',prop:'#bd8063',rail:'#70939e',passage:'#447782'};
+  let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+  for(const v of s.volumes){
+   let pts=[];for(let i=0;i<8;i++){let p=project(v.center.map((c,k)=>c+((i>>k&1)-.5)*v.size[k]));
+    xmin=Math.min(xmin,p[0]);ymin=Math.min(ymin,p[1]);xmax=Math.max(xmax,p[0]);ymax=Math.max(ymax,p[1]);pts.push(p)}
+   for(let [face,a] of [[[2,3,7,6],1],[sn>=0?[1,3,7,5]:[0,2,6,4],.62],[rot>=0?[4,5,7,6]:[0,1,3,2],.80]]){
+    const points=face.map(i=>pts[i]);polys.push({points,z:points.reduce((z,p)=>z+p[2],0)/4,a,color:colors[v.kind]||'#658b93'})}
+  }
+  const scale=Math.min(1050/(xmax-xmin),470/(ymax-ymin)),xy=p=>[560+(p[0]-(xmin+xmax)/2)*scale,262+(p[1]-(ymin+ymax)/2)*scale];
+  function path(ps){cx.beginPath();for(const [i,p] of ps.entries())cx[i?'lineTo':'moveTo'](...xy(p))}
+  cx.clearRect(0,0,1120,525);cx.strokeStyle='#112933';cx.lineWidth=1;
+  for(let f of polys.sort((a,b)=>a.z-b.z)){path(f.points);cx.closePath();cx.fillStyle=f.color;cx.globalAlpha=f.a;cx.fill();cx.stroke()}
+  cx.globalAlpha=1;
+  if(r){path(r.path.map(project));cx.lineCap='round';cx.lineJoin='round';for(const [width,col] of [[10,'#202d30'],[5,'#ffb95f']]){cx.lineWidth=width;cx.strokeStyle=col;cx.stroke()}
+   for(let p of [r.path[0],r.path[r.path.length-1]]){cx.fillStyle='#ffdd98';cx.beginPath();cx.arc(...xy(project(p)),8,0,Math.PI*2);cx.fill()}}
+ }
+ draw();stats(panel,['Étages',Object.keys(s.levels).length],['Distance',r?r.distance_m.toFixed(2)+' m':'—'],['Trajet',r?r.time_s.toFixed(2)+' s':'—'],['Attente',r?r.wait_s.toFixed(2)+' s':'—']);
+ node(panel,'p','Le tracé orange est superposé aux volumes pour rester visible à travers les murs. Valider les collisions dans le moteur.');
+ node(main,'h2','Échelle des éléments');node(main,'p',s.unverified.length+' sans référence. Les gabarits de l’exemple sont fictifs.');
+ grid(main,['Élément','Mesure en m','Référence en m','Écart maximal'],s.scales.map(a=>[a.id,a.size_m.join(' × '),a.reference_m.join(' × '),Math.max(...a.delta_pct.map(Math.abs)).toFixed(2)+' %']))
+}
+function bots(){
+ node(main,'small','Essais synthétiques • '+d.trials+' variantes évaluées');node(main,'h1','Avant et après');
+ node(main,'p',d.alerts.map(x=>x.detail).join(' • ')||'Les contrôles initiaux sont satisfaits.');
+ if(d.validation){
+  const {before:b,after:a}=d.validation;
+  const panel=line(main,'panel');node(panel,'h2','Vérification indépendante');
+  node(panel,'p',a.runs.length+' nouveaux essais de découverte réalisés après le choix des corrections.');
+  stats(panel,['Sorties complètes',a.success_pct.toFixed(1)+' %'],['Durée médiane',time(b.median_ms/1000)+' → '+time(a.median_ms/1000)],['Plus long trajet',b.longest+' → '+a.longest+' pas'])
+ }
+ const pick=line(main,'panel'),head=line(pick);node(head,'h2','Comparer les trajets');let sel=node(head,'select');sel.setAttribute('aria-label','Profil simulé');
+ for(const [i,r] of d.after.entries()){const o=node(sel,'option',r.id);o.value=i;o.selected=i===bot}
+ sel.onchange=()=>{bot=+sel.value;view('bots')};
+ const pair=line(pick,'pair');
+ for(const [phase,t] of [['before','Avant'],['after','Après']]){
+  const r=d[phase].find(q=>q.id===d.after[bot].id),box=line(pair,'');
+  if(!r){node(box,'p','Trajet indisponible');continue}
+  const c=node(box,'canvas','','space'),w=d.grid[0].length,h=d.grid.length,unit=Math.min(16,Math.floor(2300/Math.max(w,h)));
+  c.width=w*unit;c.height=h*unit;const ctx=c.getContext('2d');ctx.scale(unit,unit);
+  d.grid.forEach((s,y)=>[...s].forEach((v,x)=>{ctx.fillStyle=v==='#'?'#10242e':v==='F'?'#ab7159':'#395c65';ctx.fillRect(x,y,1,1)}));
+  if(phase==='after')for(const s of Object.values(d.rooms))if(s.map_board){ctx.fillStyle='#8cf8cb';ctx.fillRect(s.center[0]-.5,s.center[1]-.5,2,2)}
+  ctx.strokeStyle=phase==='before'?'#ffbf6c':'#a0ffdd';ctx.lineWidth=.68;ctx.lineJoin='round';ctx.beginPath();r.path.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x+.5,y+.5));ctx.stroke();
+  node(box,'b',t+' • '+r.steps+' pas • '+time(r.time_ms/1000));node(box,'p',r.arrived&&!r.missing.length?'Tous les objectifs réalisés':'Trajet incomplet')
+ }
+ node(pick,'p','Les trajets sont tracés sur le plan final. Les carrés verts indiquent les plans de salle après correction.');
+ node(main,'h2','Interventions retenues');node(main,'p',d.changes.map(e=>e.id+(e.boards?' — '+e.boards.map(k=>d.rooms[k].label).join(', '):'')).join(' • ')||'Aucune correction nécessaire.');
+ stats(main,['Salles',Object.keys(d.rooms).length],['Accessoires',d.props],['Sentinelles',d.enemies],['Coût des lots',d.cost]);
+ grid(main,['Profil','Pas avant','Pas après','Durée finale','Pas exposés'],d.after.map(r=>[r.id,d.before.find(q=>q.id===r.id)?.steps??'—',r.steps,(r.time_ms/1000)+' s',r.exposed_steps]));
+ node(main,'p','La simulation teste la navigation sur grille. Le comportement des joueurs, les animations, les combats et les performances réelles restent à observer.')
+}
+function tools(){
+ node(main,'small','Préparation locale');node(main,'h1','Échanges entre outils');
+ node(main,'p','Chaque demande dépend du projet. Les fiches ci-dessous ne déclenchent ni appel réseau ni exécution de code externe.');
+ let list=line(main,'steps'),states={inactive:'Hors périmètre',missing:'Liaison absente',pointer:'Liaison détectée',conflict:'Révisions à vérifier',needs_image:'Image requise'};
+ for(const [k,v] of Object.entries(d.partners)){
+  let card=node(list,'article');node(card,'small',states[v.status]||v.status);node(card,'h3',k);node(card,'p',v.reason);
+  if(v.selected){let box=node(card,'details');node(box,'summary','Voir la demande');for(let [name,val] of Object.entries(v.request)){node(box,'small',name);node(box,'p',Array.isArray(val)?val.join(' · '):val)}node(box,'small','Résultat attendu');node(box,'p',v.expected)}
+ }
+}
+view('mission');
+</script>
+</html>

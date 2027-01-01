@@ -82,7 +82,7 @@ function reset(){
 }
 function refresh(note){
   const room=here()
-  text('room',done?'Sortie atteinte':room.label);text('hint',room.purpose)
+  text('room',done?'Sortie atteinte':room.label);text('hint',(room.map_board?'Plan de secteur disponible. ':'')+room.purpose)
   text('time',number(ms/1000)+' s');text('seen',seen);text('steps',visited.length-1)
   $('use').disabled=done||!available()
   Array.from($('tasks').children).forEach((b,i)=>{
@@ -193,6 +193,7 @@ function draw(){
     rect(x*rw+.43,y*rh+.35,width,1.44,'#0c1f2aff')
     ctx.fillStyle=s===room?'#a7f9cc':'#c3d6d9';ctx.textBaseline='middle';ctx.textAlign='left'
     ctx.font='600 .89px system-ui';ctx.fillText(s.label,x*rw+.83,y*rh+1.04,width-.7)
+    if(s.map_board)rect(x*rw+.43,y*rh+1.79,width,.13,'#acffcb')
   }
   for(const e of r.enemies){
     ctx.save();ctx.translate(e.at[0]+.5,e.at[1]+.5);ctx.rotate(e.yaw_deg*Math.PI/180)

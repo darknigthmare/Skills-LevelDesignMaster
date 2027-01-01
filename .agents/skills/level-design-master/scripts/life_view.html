@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Atelier • Occupation des lieux</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf5f3;background:#0a1922;font:15px/1.5 system-ui,sans-serif;--mint:#9af4c7;--gold:#ffd476;--edge:#294451;--dim:#a7c3ca}
+main{width:min(1300px,100%);margin:auto;padding:clamp(12px,3vw,40px)}
+h1,h2,p{margin:0}h1{font-size:clamp(1.6rem,3.8vw,2.7rem);line-height:1.13;letter-spacing:-.04em;margin:9px 0}
+h2{font-size:1.16rem;line-height:1.2}p{color:var(--dim);font-size:.91rem}h1,h2,p,button,li,summary,small{overflow-wrap:anywhere}
+header,.row,.keys,.controls,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.over,.tag,small,.keys{font:650 .73rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+.over{color:var(--mint)}.tag{padding:7px 12px;border:1px solid #498075;border-radius:20px;color:var(--mint)}
+#phase.alarm{color:var(--gold);border-color:#98693a}.stats{justify-content:flex-start;gap:7px;margin:12px 0 16px}
+.stats span{font-size:.85rem;padding:5px 10px;border-radius:8px;background:#1a3340;color:#cff0ea}
+.columns{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:16px;align-items:start}
+section,aside,details{background:#102733;border:1px solid var(--edge);border-radius:16px;min-width:0}
+section{overflow:hidden}aside,details{padding:16px}#board{width:100%;display:block;max-height:58vh;background:#0c202a}
+.keys{font-size:.69rem;justify-content:flex-start;gap:7px 14px;padding:12px 14px}.keys i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px}
+button,select{cursor:pointer;background:#1b3947;color:#eaf5f3;border:1px solid #41616c;border-radius:9px;font:600 .85rem system-ui,sans-serif;padding:9px 12px}
+button:hover,select:hover{background:#2a4957}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled,select:disabled{opacity:.52;cursor:default}#play{background:var(--mint);color:#082424;border-color:var(--mint);min-width:98px}
+.controls{justify-content:flex-start;gap:7px}.clock{padding:14px;border-top:1px solid var(--edge)}output{font-variant-numeric:tabular-nums;font-weight:650;color:var(--mint);font-size:1.04rem}
+input[type=range]{width:100%;accent-color:var(--mint);cursor:pointer;margin:8px 0 12px;height:23px}
+#jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#jump button{font-size:.76rem;padding:6px 9px;border-color:#446674}
+#focus{margin:10px 0;color:var(--gold);font-size:.91rem;min-height:1.5em}
+#people{display:grid;gap:8px;margin:12px 0}.person{text-align:left;display:grid;grid-template-columns:29px 1fr;gap:10px;align-items:start;padding:10px}
+.person[aria-pressed=true],.set[aria-pressed=true]{border-color:var(--mint);background:#123d3e}
+.number{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:#0a1922}
+.person strong{font-size:.97rem}.person small{display:block;font-size:.67rem}.person .activity{display:block;line-height:1.4;margin-top:5px;color:#c2dfe2;font-weight:480}
+#log{padding:0;margin:6px 0 0;list-style:none}li{padding:7px 0;border-top:1px solid var(--edge);font-size:.86rem}
+#log b{color:var(--mint);font-variant-numeric:tabular-nums}details{margin-top:14px}summary{cursor:pointer;font-weight:650}
+#sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:7px;margin:12px 0}
+.set{text-align:left}details p{margin-top:10px}#alerts{border-color:#a57943;background:#342e26;color:#ffd9a6}#alerts p{color:#ffd9a6}
+footer{padding:14px 0 8px}#status{margin-top:9px}#status.activity{color:var(--gold)}
+@media(max-width:850px){.columns{grid-template-columns:minmax(0,1fr)}#people{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}}
+@media(max-width:440px){header{gap:4px}button,select{font-size:.8rem;padding:9px}#play{min-width:76px}.keys{font-size:.6rem;gap:6px}.stats span{font-size:.77rem}aside,.clock,details{padding:12px}.stats{gap:6px;margin:9px 0}#focus{margin:6px 0}.person{padding:9px}}
+</style></head>
+<body><main>
+<header><div><div class="over">Level Design Master &nbsp; / &nbsp; Atelier</div><h1 id="title"></h1></div><div id="phase" class="tag"></div></header>
+<div id="stats" class="stats"></div>
+<div class="columns"><section aria-label="Plan et lecture">
+<svg id="board" role="img" aria-labelledby="mapTitle mapDesc" xmlns="http://www.w3.org/2000/svg"><title id="mapTitle">Plan de circulation</title><desc id="mapDesc"></desc><g id="room"></g><g id="markers"></g><g id="overlay"></g><g id="crew"></g></svg>
+<div class="keys"><span><i style="background:#d59561"></i>Mobilier</span><span><i style="background:#fff0c1"></i>Accessoire</span><span><i style="background:#58baba"></i>Poste</span><span><i style="background:#7d99ff"></i>Passage</span><span><i style="background:#ff7268"></i>Fermé</span></div>
+<div class="clock"><div class="row"><label for="slider"><small>Temps simulé</small></label><output id="time" for="slider"></output></div>
+<input type="range" id="slider" min="0" value="0" step="1">
+<div class="controls"><button id="play">Lecture</button><button id="reset">Rejouer</button><select id="speed" aria-label="Vitesse de lecture"><option value=".5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option><option value="4">× 4</option></select><button id="end">Fin</button></div>
+<nav id="jump" aria-label="Événements de la simulation"></nav>
+<p id="status" role="status"></p></div>
+</section>
+<aside aria-label="Équipe"><h2>Équipe et déplacements</h2><p id="focus">Sélectionne un agent pour suivre sa trace.</p><div id="people"></div>
+<h2>Derniers événements</h2><ul id="log"></ul></aside></div>
+<details id="alerts" open hidden><summary>Points à contrôler</summary><div id="issues"></div></details>
+<details open><summary id="catalog"></summary><p>Choisis un poste pour repérer son mobilier et sa case d’utilisation sur le plan.</p><div id="sets"></div><p id="floor"></p></details>
+<footer><p>Simulation sur grille à vitesse commune. La circulation tient compte des cases réservées et des fermetures. Vérifier les animations et collisions dans le moteur du jeu.</p></footer>
+</main><script id="data" type="application/json">__LIFE_DATA__</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id), txt=(id,str)=>$(id).textContent=str
+const [d,r]=JSON.parse($("data").textContent), actors=Object.keys(r.actors).sort(), frames=r.frames
+const w=d.grid[0].length,h=d.grid.length,total=r.elapsed_ticks
+const fmt=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:3})
+const time=t=>fmt(t*r.tick_ms/1000)+" s"
+const palette=["#9af4c7","#ffd476","#afbbff","#ffac9e","#8ee1ff","#ffc1f1"]
+const ns="http://www.w3.org/2000/svg"
+function node(parent,kind,text,cls){
+ const el=document.createElement(kind)
+ if(cls)el.className=cls
+ if(text!=null)el.textContent=text
+ parent.appendChild(el)
+ return el
+}
+function svg(parent,kind,attrs,title){
+ const el=document.createElementNS(ns,kind)
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+ if(title){const t=document.createElementNS(ns,"title");t.textContent=title;el.append(t)}
+ parent.appendChild(el)
+ return el
+}
+const box=(g,x,y,w,h,fill,rx=.05,title)=>svg(g,"rect",{x,y,width:w,height:h,fill,rx},title)
+const dot=(g,x,y,r,fill)=>svg(g,"circle",{cx:x,cy:y,r,fill})
+const line=(g,pts,color,width)=>svg(g,"polyline",{points:pts,fill:"none",stroke:color,"stroke-width":width,"stroke-linejoin":"round","stroke-linecap":"round"})
+const label=(g,x,y,value,size,fill)=>{svg(g,"text",{x,y,fill,"font-family":"system-ui","font-size":size,"text-anchor":"middle","font-weight":750}).textContent=value}
+const states={move:"Trajet",queue:"File",meet:"Rendez-vous",work:"Action",finished:"Terminé",unreachable:"Bloqué",scheduled:"En attente"}
+let tick=0, focus=null, group=null, playing=false, timer
+document.title=r.name
+txt("title",r.name)
+const stats=[actors.length+" personnes",d.groups.length+" postes",d.placements.length+" objets",fmt(d.area_m2)+" m²",fmt(d.fill_pct)+" % du sol occupé"]
+for(const s of stats)node($("stats"),"span",s)
+txt("catalog","Mobilier et supports · "+d.name)
+txt("floor","Emprise de "+d.used_cells+" cases sur "+d.floor_limit+" autorisées. Les objets posés sur un meuble utilisent la surface de leur support.")
+const board=$("board"), room=$("room")
+board.setAttribute("viewBox","-.1 -.1 "+(w+.2)+" "+(h+.2))
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+ const c=d.grid[y][x]
+ const fill=({"#":"#385663","D":"#415ea0","=":"#21525b"})[c]||"#173741"
+ box(room,x+.012,y+.012,.976,.976,fill)
+ if(c==="=")dot(room,x+.5,y+.5,.052,"#74acb0")
+ if(c==="D"){box(room,x+.06,y+.06,.88,.08,"#8cb3ff");box(room,x+.06,y+.86,.88,.08,"#8cb3ff")}
+}
+for(const p of d.placements)for(const [x,y] of p.cells){
+ if(p.on)box(room,x+.32,y+.32,.36,.36,"#fff0c1",.09,p.kind)
+ else box(room,x+.05,y+.06,.9,.88,"#d59561",.07,p.kind)
+}
+for(const [name,places] of Object.entries(r.waypoints))for(const [x,y] of places){
+ svg(room,"rect",{x:x+.18,y:y+.18,width:.64,height:.64,rx:.12,fill:"none",stroke:"#68858f","stroke-dasharray":".15 .09","stroke-width":.07},name)
+}
+for(const g of d.groups){
+ const [x,y]=g.use
+ svg(room,"circle",{cx:x+.5,cy:y+.5,r:.19,fill:"none",stroke:"#58baba","stroke-width":.09},g.recipe)
+}
+const setButtons=d.groups.map(g=>{
+ const button=node($("sets"),"button",null,"set")
+ const parts=d.placements.filter(p=>p.group===g.id)
+ node(button,"strong",g.recipe+" · "+g.id)
+ node(button,"p",parts.map(p=>p.kind).join(" · "))
+ button.onclick=()=>{group=group===g.id?null:g.id;focus=null;update();if(group)board.scrollIntoView({block:"center"})}
+ return button
+})
+const people=actors.map((name,i)=>{
+ const b=node($("people"),"button",null,"person"), circle=node(b,"b",i+1,"number")
+ circle.style.background=palette[i%palette.length]
+ const body=node(b,"span")
+ node(body,"strong",name)
+ node(body,"small",r.actors[name].role)
+ const story=node(body,"span",null,"activity")
+ b.onclick=()=>{focus=focus===name?null:name;group=null;update()}
+ return {b,story}
+})
+const issues=[...d.issues,...r.issues]
+$("alerts").hidden=!issues.length
+for(const i of issues)node($("issues"),"p",i.code+" · "+i.detail)
+const slider=$("slider")
+slider.max=total
+const actorNodes=actors.map((name,i)=>{
+ const el=svg($("crew"),"g",{},name)
+ dot(el,0,0,.49,"#0a1922")
+ dot(el,0,0,.402,palette[i%palette.length])
+ label(el,0,.17,i+1,i<9?.52:.4,"#0a1922")
+ return el
+})
+function position(part){
+ for(const [i,name] of actors.entries()){
+  const [x,y]=frames[tick].positions[name], [a,b]=frames[Math.min(total,tick+1)].positions[name]
+  actorNodes[i].setAttribute("transform","translate("+(x+.5+part*(a-x))+" "+(y+.5+part*(b-y))+")")
+  actorNodes[i].setAttribute("opacity",!focus||name===focus?1:.53)
+ }
+}
+function update(){
+ const f=frames[tick], alarm=r.incident&&tick>=r.incident.at
+ slider.value=tick
+ slider.setAttribute("aria-valuetext",time(tick))
+ txt("time",time(tick)+" / "+time(total))
+ txt("phase",alarm?r.incident.name:"Service normal")
+ $("phase").classList.toggle("alarm",Boolean(alarm))
+ const marks=$("markers")
+ marks.replaceChildren()
+ const selected=d.groups.find(g=>g.id===group)
+ if(selected){
+  const areas=d.placements.filter(p=>p.group===group&&!p.on).flatMap(p=>p.cells)
+  for(const [x,y] of [selected.use,...areas])svg(marks,"rect",{x:x+.03,y:y+.03,rx:.12,width:.94,height:.94,stroke:"#9af4c7","stroke-width":.11,fill:"none"})
+ }
+ setButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(group===d.groups[i].id)))
+ if(focus){
+  const prev=frames.slice(Math.max(0,tick-18),tick+1).map(s=>s.positions[focus])
+  const color=palette[actors.indexOf(focus)%palette.length]
+  if(prev.length>1)line(marks,prev.map(([x,y])=>(x+.5)+","+(y+.5)).join(" "),color,.105)
+  txt("focus",focus+" · case "+f.positions[focus].join(", ")+" · trace des "+fmt(Math.min(tick,18)*r.tick_ms/1000)+" dernières secondes")
+ }else txt("focus",selected?selected.recipe+" · accès en "+selected.use.join(", "):"Sélectionne un agent pour suivre sa trace.")
+ const overlay=$("overlay")
+ overlay.replaceChildren()
+ if(alarm)for(const [x,y] of r.incident.closed){
+  box(overlay,x+.04,y+.04,.92,.92,"#a83739")
+  for(const t of [-1,1])line(overlay,(x+.23)+","+(y+.5+t*.27)+" "+(x+.77)+","+(y+.5-t*.27),"#ffebc1",.10)
+ }
+ const show=[]
+ for(const [i,name] of actors.entries()){
+  const m=f.modes[name], info=people[i]
+  info.b.setAttribute("aria-pressed",String(focus===name))
+  const activity=(states[m]||"Départ")+(f.actions[name]?" · "+f.actions[name]:"")
+  info.story.textContent=activity
+  info.story.style.color=m==="queue"||m==="unreachable"?"#ffd476":""
+  show.push(name+" en "+f.positions[name].join(", ")+" · "+activity)
+ }
+ txt("mapDesc",show.join(". "))
+ position(0)
+ const log=$("log")
+ log.replaceChildren()
+ const recent=r.events.filter(e=>e.tick<=tick).slice(-3).reverse()
+ for(const e of recent){
+  const li=node(log,"li")
+  node(li,"b",time(e.tick)+" · ")
+  li.append(document.createTextNode(e.kind==="task"?e.actor+" · "+e.action:e.kind==="meet"?e.actors.join(" et ")+" · "+e.name:e.name))
+ }
+ if(!recent.length)node(log,"li","Les premières tâches démarrent.")
+ const queue=actors.filter(k=>f.modes[k]==="queue"||f.modes[k]==="unreachable")
+ const finished=actors.filter(k=>r.actors[k].done_at!==null&&r.actors[k].done_at<=tick)
+ let info="Choisis un instant ou lance la lecture."
+ if(playing)info="Déplacements et tâches en cours."
+ if(queue.length)info="Attente ou blocage · "+queue.join(", ")
+ if(alarm)info=r.incident.closed.length+" accès fermés · "+finished.length+" / "+actors.length+" réactions terminées"+(queue.length?" · attente de "+queue.join(", "):"")
+ if(!r.complete&&tick===total)info="Budget épuisé. Relecture partielle."
+ if(r.complete&&tick===total)info="Fin de la simulation · "+(issues.length?issues.length+" écarts à vérifier":"aucun écart détecté")+(alarm?" · "+finished.length+" / "+actors.length+" réactions terminées":"")
+ if($("status").textContent!==info)txt("status",info)
+ $("status").classList.toggle("activity",Boolean(queue.length||issues.length&&tick===total))
+}
+function pause(){
+ playing=false;cancelAnimationFrame(timer);txt("play","Lecture");update()
+}
+function seek(t){tick=Math.max(0,Math.min(total,t));pause()}
+function start(){
+ if(tick===total)tick=0
+ if(!total)return
+ playing=true;txt("play","Pause");update()
+ let current=tick, then=performance.now()
+ function animate(now){
+  if(!playing)return
+  current+=Math.max(0,now-then)*Number($("speed").value)/r.tick_ms
+  then=now
+  if(current>=total){seek(total);return}
+  if(Math.floor(current)!==tick){tick=Math.floor(current);update()}
+  position(window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:current-tick)
+  timer=requestAnimationFrame(animate)
+ }
+ timer=requestAnimationFrame(animate)
+}
+$("play").onclick=()=>playing?pause():start()
+$("reset").onclick=()=>{seek(0);start()}
+$("end").onclick=()=>seek(total)
+slider.oninput=()=>seek(Number(slider.value))
+for(const el of [$("play"),$("reset"),$("end"),slider])el.disabled=!total
+function jump(t,name){
+ if(t<=total)node($("jump"),"button",time(t)+" · "+name).onclick=()=>seek(t)
+}
+jump(0,"Départ")
+for(const e of r.events)if(e.kind==="meet"||e.kind==="incident")jump(e.tick,e.kind==="meet"?e.name:"Alerte")
+if(r.incident){
+ const ends=actors.map(k=>r.actors[k].done_at)
+ if(ends.every(t=>t!==null&&t>=r.incident.at))jump(Math.max(...ends),"Fin des réactions")
+ jump(r.incident.deadline,"Échéance")
+}
+update()
+</script></body></html>

@@ -9,9 +9,12 @@ Depuis le dossier du skill, conserver ensemble les fichiers de `scripts/` et lan
 ```sh
 python scripts/review.py assets/review.json --html revue-demo.html
 python scripts/review.py assets/review-failure.json --json
+python scripts/review.py assets/review-estuary.json --html revue-estuaire.html
 ```
 
 Le [premier manifeste](../assets/review.json) regroupe neuf études fictives. Son code attendu est 0, avec des réserves sur les essais humains. Le [second](../assets/review-failure.json) doit renvoyer 1. Il reproduit la compression du port, le blocage d’un chantier après un autre achat et les pénuries d’un itinéraire sans détour.
+
+La [revue Estuaire](../assets/review-estuary.json) illustre `expedition`, `storeys`, `dressing`, `routines` et `crisis`. Associer `dressing` et `routines` dans un même cas vérifie que les personnages circulent bien sur le décor résolu. Pour `agentsim`, fournir le fichier de réglages seul avec `blockout` dans le même cas, ou un objet contenant `layout` et `config` pour un essai isolé. Le [directeur](directeur.md) permet ensuite de rejouer après correction.
 
 Dans le projet, partir du plus petit manifeste utile. Remplacer les exemples par les exports de la scène, des règles et des sessions réelles. Un cas correspond à une version, une difficulté et un périmètre voués à rester comparables. Conserver les données de l’ancienne version avant les modifications. Ne pas additionner les temps d’itinéraires alternatifs ou de variantes d’une même mission.
 

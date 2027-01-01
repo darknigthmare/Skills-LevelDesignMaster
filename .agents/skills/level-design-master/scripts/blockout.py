@@ -43,7 +43,8 @@ def validate(spec):
           and len(set(need)) == len(need), "Objectifs requis inconnus ou répétés")
     positions = {}
     for key, room in rooms.items():
-        fields(room, "pos label shape purpose", "style watch", key)
+        fields(room, "pos label shape purpose", "style watch map_board", key)
+        check(type(room.get("map_board",False)) is bool, "map_board doit être un booléen")
         check(named(room["label"]) and named(room["purpose"]) and
               room["shape"] in ("hall","cross","pillars","cut","bays"), "Salle invalide • "+key)
         loc = point(room["pos"], 16, 16, key)
@@ -191,7 +192,7 @@ def audit(spec):
                 if local[y][x] == ".":
                     local[y][x] = "="
         section = sections[k] = dict(label=room["label"], purpose=room["purpose"], pos=room["pos"],
-                                     center=at(k,center), props=0, enemies=0)
+                                     center=at(k,center), props=0, enemies=0, map_board=room.get("map_board",False))
         local = list(map("".join, local))
         prefix = f"r{i}/"
         if "style" in room:

@@ -1,0 +1,335 @@
+{
+  "name": "Estuaire • Les feux de la relève",
+  "unit": "m",
+  "speed": 3,
+  "fast_speed": 5,
+  "targets": [
+    {
+      "minutes": 20,
+      "tolerance_s": 30,
+      "min_fast_s": 520,
+      "min_kinds": 5,
+      "max_hot": 2,
+      "min_distance": 1300,
+      "min_decisions": 3
+    },
+    {
+      "minutes": 45,
+      "tolerance_s": 30,
+      "min_fast_s": 1170,
+      "min_kinds": 5,
+      "max_hot": 2,
+      "min_distance": 2925,
+      "min_decisions": 4
+    },
+    {
+      "minutes": 60,
+      "tolerance_s": 30,
+      "min_fast_s": 1560,
+      "min_kinds": 5,
+      "max_hot": 2,
+      "min_distance": 3900,
+      "min_decisions": 4
+    },
+    {
+      "minutes": 90,
+      "tolerance_s": 30,
+      "min_fast_s": 2340,
+      "min_kinds": 5,
+      "max_hot": 2,
+      "min_distance": 5850,
+      "min_decisions": 4
+    }
+  ],
+  "stages": [
+    {
+      "id": "veille",
+      "zone": "Brise-lames",
+      "kind": "navigation",
+      "action": "Suivre les feux de détresse entre les brisants",
+      "effect": "Le sémaphore localise le radeau de relève.",
+      "distance": 315,
+      "active_s": 75,
+      "pressure": 1,
+      "fixed": true,
+      "escape": {
+        "action": "Couper par le chenal submergé",
+        "distance": 270,
+        "active_s": 58,
+        "pressure": 3
+      }
+    },
+    {
+      "id": "sonar",
+      "zone": "Banc des épaves",
+      "kind": "repérage",
+      "action": "Trianguler un écho mobile depuis les épaves",
+      "effect": "Une famille isolée est localisée sur un toit.",
+      "distance": 480,
+      "active_s": 110,
+      "pressure": 2
+    },
+    {
+      "id": "corde",
+      "zone": "Toits des salines",
+      "kind": "secours",
+      "action": "Tendre une ligne entre deux terrasses pour sortir la famille",
+      "effect": "Les rescapés rejoignent le canot municipal.",
+      "distance": 309,
+      "active_s": 227,
+      "pressure": 4,
+      "escape": {
+        "action": "Arrimer le canot directement à la terrasse",
+        "distance": 249,
+        "active_s": 160,
+        "pressure": 5
+      },
+      "needs": [
+        "sonar"
+      ]
+    },
+    {
+      "id": "abri",
+      "zone": "Hangar côtier",
+      "kind": "gestion",
+      "action": "Répartir le stock de couvertures entre deux convois exposés",
+      "effect": "Un convoi blessé peut attendre sous abri.",
+      "distance": 390,
+      "active_s": 110,
+      "pressure": 1
+    },
+    {
+      "id": "ponton",
+      "zone": "Pont éventré",
+      "kind": "secours",
+      "action": "Récupérer le pilote sur le radeau avant son passage sous le pont",
+      "effect": "Le pilote donne le cap du port de maintenance.",
+      "distance": 330,
+      "active_s": 120,
+      "pressure": 4,
+      "fixed": true,
+      "escape": {
+        "action": "Descendre par le treuil de la travée rompue",
+        "distance": 264,
+        "active_s": 95,
+        "pressure": 5
+      }
+    },
+    {
+      "id": "balises",
+      "zone": "Parc flottant",
+      "kind": "pilotage",
+      "action": "Guider les embarcations entre les éoliennes à la dérive",
+      "effect": "Le chenal de sortie est balisé pour les petits bateaux.",
+      "distance": 726,
+      "active_s": 118,
+      "pressure": 3
+    },
+    {
+      "id": "silos",
+      "zone": "Silos",
+      "kind": "infiltration",
+      "action": "Approcher le poste de commande derrière le convoi clandestin",
+      "effect": "Les projecteurs cessent de balayer la passerelle.",
+      "distance": 501,
+      "active_s": 133,
+      "pressure": 4,
+      "escape": {
+        "action": "Traverser sous le pont roulant en marche",
+        "distance": 345,
+        "active_s": 108,
+        "pressure": 5
+      }
+    },
+    {
+      "id": "vigie",
+      "zone": "Tour des signaux",
+      "kind": "enquête",
+      "action": "Retrouver l’origine de deux avis d’évacuation contradictoires",
+      "effect": "Le pilote prévient les habitants du faux embarcadère.",
+      "distance": 420,
+      "active_s": 115,
+      "pressure": 2
+    },
+    {
+      "id": "moteur",
+      "zone": "Atelier des turbines",
+      "kind": "réparation",
+      "action": "Isoler le rotor grippé en suivant les vibrations",
+      "effect": "Le treuil de la prise d’eau repart.",
+      "distance": 180,
+      "active_s": 120,
+      "pressure": 2,
+      "fixed": true
+    },
+    {
+      "id": "navette",
+      "zone": "Darse de service",
+      "kind": "pilotage",
+      "action": "Rattraper la navette emportée avant son entrée dans la turbine",
+      "effect": "Le chenal reste praticable pour la relève.",
+      "distance": 684,
+      "active_s": 117,
+      "pressure": 4,
+      "escape": {
+        "action": "Lancer le remorqueur de réserve",
+        "distance": 510,
+        "active_s": 94,
+        "pressure": 5
+      }
+    },
+    {
+      "id": "digues",
+      "zone": "Digue ouest",
+      "kind": "construction",
+      "action": "Choisir les ancrages qui dévient la poussée vers le déversoir",
+      "effect": "Le courant épargne les habitations basses.",
+      "distance": 510,
+      "active_s": 145,
+      "pressure": 3
+    },
+    {
+      "id": "depot",
+      "zone": "Dépôt ferroviaire",
+      "kind": "logistique",
+      "action": "Acheminer les pompes sur les wagonnets et franchir deux aiguillages",
+      "effect": "Les pompes mobiles sont disponibles sur le quai.",
+      "distance": 465,
+      "active_s": 70,
+      "pressure": 2
+    },
+    {
+      "id": "soussol",
+      "zone": "Galerie de refoulement",
+      "kind": "infiltration",
+      "action": "Passer la galerie pendant les interruptions de la ronde",
+      "effect": "Le pupitre de dérivation devient accessible.",
+      "distance": 375,
+      "active_s": 105,
+      "pressure": 4,
+      "fixed": true,
+      "escape": {
+        "action": "Forcer l’accès au pont de service exposé",
+        "distance": 294,
+        "active_s": 96,
+        "pressure": 5
+      }
+    },
+    {
+      "id": "trappe",
+      "zone": "Salle des clapets",
+      "kind": "réparation",
+      "action": "Équilibrer la pression des deux circuits pendant une fuite",
+      "effect": "La conduite reste stable pour les équipes de secours.",
+      "distance": 330,
+      "active_s": 220,
+      "pressure": 3
+    },
+    {
+      "id": "grue",
+      "zone": "Grue mobile",
+      "kind": "construction",
+      "action": "Déplacer le caisson qui retient une passerelle immergée",
+      "effect": "Les unités de secours peuvent traverser à pied.",
+      "distance": 360,
+      "active_s": 150,
+      "pressure": 2
+    },
+    {
+      "id": "refuge",
+      "zone": "Aile médicale",
+      "kind": "escorte",
+      "action": "Choisir une voie sèche pour évacuer les brancards",
+      "effect": "Les blessés atteignent le poste de triage.",
+      "distance": 648,
+      "active_s": 114,
+      "pressure": 4,
+      "escape": {
+        "action": "Déployer la rampe escamotable",
+        "distance": 510,
+        "active_s": 102,
+        "pressure": 5
+      }
+    },
+    {
+      "id": "poste",
+      "zone": "Poste de crue",
+      "kind": "gestion",
+      "action": "Arbitrer la réserve de courant entre ateliers et pompes",
+      "effect": "Le choix détermine les équipes mobilisables sur les quais.",
+      "distance": 300,
+      "active_s": 200,
+      "pressure": 2
+    },
+    {
+      "id": "rupture",
+      "zone": "Déversoir",
+      "kind": "urgence",
+      "action": "Ouvrir la dérivation et sortir l’équipe du local inondé",
+      "effect": "La crue se replie et libère la route du bac.",
+      "distance": 210,
+      "active_s": 160,
+      "pressure": 5,
+      "fixed": true
+    },
+    {
+      "id": "retour",
+      "zone": "Quais bas",
+      "kind": "repérage",
+      "action": "Retrouver le bateau disparu dans les canaux en décrue",
+      "effect": "L’équipage du bateau rejoint la dernière rotation.",
+      "distance": 630,
+      "active_s": 120,
+      "pressure": 3
+    },
+    {
+      "id": "bac",
+      "zone": "Bac de nuit",
+      "kind": "extraction",
+      "action": "Franchir le seuil du bassin et embarquer les rescapés",
+      "effect": "Les radeaux franchissent l’estuaire.",
+      "distance": 315,
+      "active_s": 45,
+      "pressure": 2,
+      "fixed": true
+    }
+  ],
+  "rewards": [
+    {
+      "id": "badge",
+      "at": "veille",
+      "target": "soussol",
+      "clue": "Le voyant du poste de relève clignote derrière le sémaphore.",
+      "action": "Secourir le gardien coincé dans la cabine",
+      "distance": 84,
+      "active_s": 32,
+      "pressure": 1,
+      "unlock": {
+        "action": "Prendre le passage protégé avec son badge",
+        "distance": 105,
+        "active_s": 45,
+        "pressure": 0
+      },
+      "min_net_s": 30,
+      "min_relief": 2
+    },
+    {
+      "id": "lampe",
+      "at": "moteur",
+      "target": "rupture",
+      "clue": "Une lumière de plongée passe derrière la vitre de l’atelier.",
+      "action": "Dégager la plongeuse du sas",
+      "distance": 75,
+      "active_s": 50,
+      "pressure": 1,
+      "unlock": {
+        "action": "Envoyer la plongeuse ouvrir la purge pendant le sauvetage",
+        "distance": 150,
+        "active_s": 110,
+        "pressure": 1
+      },
+      "min_net_s": 0,
+      "min_relief": 2
+    }
+  ]
+}

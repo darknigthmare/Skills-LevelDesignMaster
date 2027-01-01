@@ -1,0 +1,43 @@
+{
+  "layout": "blockout.json",
+  "bots": "bot-settings.json",
+  "policy": {
+    "budget": 9,
+    "validation_seeds": [40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63],
+    "edits": [
+      {
+        "id": "Accueil",
+        "cost": 2,
+        "boards": [
+          "cabine",
+          "tri"
+        ]
+      },
+      {
+        "id": "Maintenance",
+        "cost": 2,
+        "boards": [
+          "atelier",
+          "estacade"
+        ]
+      },
+      {
+        "id": "Fret",
+        "cost": 2,
+        "boards": [
+          "cales",
+          "grue"
+        ]
+      },
+      {
+        "id": "Aval",
+        "cost": 3,
+        "boards": [
+          "galerie",
+          "vannes",
+          "bac"
+        ]
+      }
+    ]
+  }
+}

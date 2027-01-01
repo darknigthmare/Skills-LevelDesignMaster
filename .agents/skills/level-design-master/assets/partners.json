@@ -1,0 +1,38 @@
+{
+  "name": "Port • échanges de production",
+  "engine": "Three.js",
+  "dimensions": "3D",
+  "story": {
+    "trajet": "Remettre la station en service puis quitter le bassin par le bac.",
+    "fact_goals": {
+      "sous_tension": "Courant",
+      "treuil_en_marche": "Treuil",
+      "sas_libre": "Vanne"
+    }
+  },
+  "tech": {
+    "cible": "Traversée de la passerelle sur mobile",
+    "risque": "Pic de chargement lors de la révélation du quai",
+    "controle": "Comparer les temps d’image à froid et lors du retour."
+  },
+  "prototype": {
+    "moteur": "Three.js",
+    "genre": "Infiltration",
+    "direction": "Port industriel pendant la crue",
+    "entrees": "Clavier et tactile",
+    "boucle": "Choisir un passage, activer les commandes, rejoindre le bac.",
+    "perimetre": "De la digue à la sortie du port",
+    "reussite": "Portes fonctionnelles et traversée possible sans détection."
+  },
+  "object": {
+    "nom": "Treuil de quai",
+    "dimensions": "Relever l’emprise en mètres auprès de l’équipe artistique.",
+    "pieces": "Tambour, axe, carter et commande",
+    "controle": "Vérifier la portée et l’accès à la manivelle."
+  },
+  "sprites": {
+    "type": "generate2dsprite",
+    "usage": "Pictogramme des commandes sur la carte de la station",
+    "echelle": "Lisible à 24 et 48 pixels"
+  }
+}
