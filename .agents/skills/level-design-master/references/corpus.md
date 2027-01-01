@@ -1,10 +1,10 @@
 # Atlas du level design
 
-Utiliser cette collection pour répondre à une question de conception précise. Le [corpus structuré](../assets/corpus.json) rassemble 145 jeux, 21 familles qui se recoupent, 25 comparaisons guidées et 345 liens annotés dont 80 avis individuels. Une fiche examine une situation d’un jeu. L’année correspond à la sortie complète du jeu ou de l’édition nommée, sauf mention explicite de l’accès anticipé. Les modes et tests peuvent être plus récents. Pour départager des solutions, poursuivre dans l’[atelier comparatif](atelier-atlas.md).
+Utiliser cette collection pour répondre à une question de conception précise. Le [corpus structuré](../assets/corpus.json) rassemble 165 jeux, 21 familles qui se recoupent, 30 comparaisons guidées et 393 liens annotés dont 84 avis individuels. Une fiche examine une situation d’un jeu. L’année correspond à la sortie complète du jeu ou de l’édition nommée, sauf mention explicite de l’accès anticipé. Les modes et tests peuvent être plus récents. Pour départager des solutions, poursuivre dans l’[atelier comparatif](atelier-atlas.md).
 
 ## Trouver deux exemples en peu de temps
 
-Depuis le dossier du guide, avec [corpus.py](../scripts/corpus.py) et Python 3.9 ou plus récent, sans paquet supplémentaire ni accès réseau. En accès distant, prendre ce script et les données de la même révision. Pour l’export HTML, prendre aussi le [gabarit](../scripts/corpus_view.html), les [contrôles](../scripts/atlas_controls.js) et le [moteur des essais](../scripts/atlas_lab.js). Le fichier final contient les trois éléments.
+Depuis le dossier du guide, avec [corpus.py](../scripts/corpus.py) et Python 3.9 ou plus récent, sans paquet supplémentaire ni accès réseau. En accès distant, prendre ce script et les données de la même révision. Pour l’export HTML, conserver ensemble le [gabarit](../scripts/corpus_view.html), les [contrôles](../scripts/atlas_controls.js), le [moteur des essais](../scripts/atlas_lab.js), les [plans](../assets/atlas-plans.json), le [moteur de parcours](../scripts/atlas_routes.js) et l’[éditeur](../scripts/atlas_editor.js). Le fichier final intègre ces éléments. Le [studio de parcours](studio-parcours.md) permet de tester les références sur des situations originales.
 
 ```sh
 python scripts/corpus.py --liste
@@ -54,6 +54,11 @@ Sans exécuter de script, ouvrir `topics` dans le JSON, lire le champ `duo` et r
 | Le décor transformé ne change rien au jeu | `surface` | [`scene`](../scripts/scene.py) · [`gates`](../scripts/gates.py) |
 | On a tout collecté sans comprendre le monde | `indices` | [`objectives`](../scripts/objectives.py) · [`choices`](../scripts/choices.py) |
 | La mission mobile devient une simple escorte | `convoi` | [`coop`](../scripts/coop.py) · [`logistics`](../scripts/logistics.py) |
+| Le joueur découvre trop tard où aller | `anticiper` | [`sightlines`](../scripts/sightlines.py) · [`framing`](../scripts/framing.py) |
+| Le second passage ressemble au premier | `revisite` | [`shortcuts`](../scripts/shortcuts.py) · [`checkpoints`](../scripts/checkpoints.py) |
+| La fin de mission tombe à plat | `exfiltration` | [`extraction`](../scripts/extraction.py) · [`coop`](../scripts/coop.py) |
+| Les usages d’un même lieu se gênent | `interference` | [`traffic`](../scripts/traffic.py) · [`routines`](../scripts/routines.py) |
+| Le suspense retombe dès que le danger disparaît | `suspense` | [`staging`](../scripts/staging.py) · [`pressure`](../scripts/pressure.py) |
 
 Pour trouver un style, utiliser `--famille`. Les jeux de construction sont dans `batir`, les mondes ouverts dans `traversees`, les jeux de rythme dans `rythme`, les TCG dans `cartes`, les jeux de combat dans `combats`, la géolocalisation et la VR dans `immersif`. Les autres familles figurent dans `--liste`. Pour un hybride, examiner chaque activité et la transition entre elles. Une partie de cartes peut bénéficier de la lisibilité d’une bifurcation de roguelite sans reprendre ses déplacements.
 

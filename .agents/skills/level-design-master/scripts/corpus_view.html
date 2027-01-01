@@ -169,17 +169,93 @@ button[disabled]{opacity:.55;cursor:default}
  #browse nav button{font-size:13px;padding:5px 10px}
  #project{font-size:16px}
 }
+body.planning #browse,body.planning header{display:none}
+body.planning main{max-width:1550px;padding-inline:clamp(14px,3vw,54px)}
+#studio{padding-block:18px 34px}
+#studio .row{gap:7px}
+#studio button{min-height:38px;padding:7px 11px}
+#studio .panel{border:1px solid var(--border);background:white;border-radius:12px;min-width:0;overflow:hidden}
+#studio .rhead{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+#studio h2{font-size:clamp(28px,3vw,44px);margin:7px 0}
+#studio h3{line-height:1.28;margin:5px 0 9px;font-size:19px}
+#studio .lead{max-width:940px;font-size:15px;margin-top:8px;color:#405957;overflow-wrap:anywhere}
+#routeContent{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(340px,1fr);align-items:start;gap:16px;margin-top:14px}
+#routeContent>div,#routeEdit label{min-width:0}
+#routeStats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:17px 0 10px}
+#routeStats>div{background:white;padding:11px 14px;border:1px solid var(--border);border-radius:8px}
+#routeStats strong{font:500 clamp(20px,2vw,29px)/1.35 Georgia,serif;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#routeStats .warn strong{color:var(--rust)}
+#routeStats .caption{color:var(--muted)}
+#planSelect{max-width:320px}
+#studio .rcontrols{padding:10px 12px;justify-content:space-between}
+#studio button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+#studio .legend{padding:8px 14px;font-size:12px;color:#455c57}
+#viewport{overflow-x:auto;background:var(--base);scrollbar-width:thin}
+#diagram{display:block;width:100%;min-width:590px;height:auto;user-select:none;touch-action:pan-x pan-y}
+#diagram g[tabindex]{cursor:grab;touch-action:none}
+#diagram g[tabindex]:focus-visible{outline:none}
+#diagram g[tabindex]:focus-visible circle,#diagram g[tabindex]:hover circle{stroke:white;stroke-width:4}
+#routeTabs{padding:9px 11px;gap:4px;background:#edf2ed;border-bottom:1px solid var(--border)}
+#routeTabs button{flex:1;font-size:13px;min-height:37px;padding:7px 8px}
+#routeBody{padding:17px;font-size:15px;overflow-wrap:anywhere}
+#routeBody .small,#routeBody .row{margin-top:11px}
+#routeBody .stepBox{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
+#routeBody .stepBox p{margin:6px 0}
+#routeBody .pathbutton{display:block;text-align:left;width:100%;margin-top:7px}
+#routeBody button:disabled{opacity:.72}
+#routeBody button strong{display:block}
+#routeBody .stripe{margin:12px 0;background:#f9eddb;border-left:3px solid #d78041;padding:10px 12px}
+#routeBody .advice{background:#e8f3ee;border-left:3px solid var(--pine);padding:11px;margin:12px 0}
+#routeInfo{min-height:17px;font-size:14px;font-weight:600;color:#805023;overflow-wrap:anywhere}
+#routeRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#routeMeter{padding:16px 18px;border-top:1px solid var(--border)}
+#routeMeter .band{display:flex;height:16px;gap:1px;margin-block:10px;overflow:hidden;border-radius:3px;background:#ebede6}
+#routeMeter .row{justify-content:space-between}
+#routeMeter .band i{display:block}
+#routeMeter ol{padding-left:22px;font-size:14px}
+#routeMeter details{margin-top:10px}
+#routeRefs{margin-top:12px}
+#routeRefs button{font-weight:500;font-size:13px}
+#routeBody table td,#routeBody table th{font-size:13px;padding:7px;overflow-wrap:anywhere}
+#routeEdit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;min-width:min(610px,72vw);max-width:760px;margin-top:8px}
+#routeEdit input:not([type=checkbox]),#routeEdit select,#routeEdit textarea{width:100%}
+#routeEdit .full{grid-column:1/-1}
+#routeEdit label{letter-spacing:.045em;font-size:12px}
+#routeEdit textarea{font:15px/1.45 system-ui;min-height:77px;display:block;letter-spacing:normal;color:var(--ink);margin-top:6px;padding:10px}
+#routeEdit .tick{display:flex;align-items:center;gap:9px}
+#routeEdit input[type=checkbox]{width:21px;height:21px;margin:0}
+#studio .footerNote{margin:12px 0;font-size:13px;color:var(--muted)}
+#studio button.solid.alt{background:#843d21;border-color:#843d21}
+#studio .rhead>div{min-width:0}
+#rpTitle{overflow-wrap:anywhere}
+@media(max-width:1070px){#routeContent{grid-template-columns:1fr}#routeStats{grid-template-columns:repeat(3,1fr)}#routeBody{min-height:150px}#studio .rhead{align-items:flex-start}}
+@media(max-width:620px){
+ #routeStats{grid-template-columns:1fr 1fr;gap:5px;margin-top:12px}
+ #routeStats>div{padding:7px 10px}
+ #routeStats>div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+ #studio .rhead{gap:6px}
+ #planSelect{width:100%;max-width:100%;font-size:16px}
+ #studio .rcontrols{padding:8px}
+ #studio .lead{font-size:14px}
+ #studio button{font-size:13px}
+ #studio .rhead>.row{width:100%}
+ #routeEdit{min-width:0}
+ #routeEdit input,#routeEdit select,#routeEdit textarea{font-size:16px}
+ #routeTabs button{flex:auto}
+ #routeContent{gap:10px}
+ #diagram{min-width:540px}
+}
 </style>
 <header><div>
 <svg id="map" viewBox="0 0 680 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
-<div class="intro"><div class="caption">Level Design Master &nbsp; / &nbsp; Collection 02</div>
+<div class="intro"><div class="caption">Level Design Master &nbsp; / &nbsp; Collection 03</div>
 <h1>Atlas du level design</h1>
 <div id="stats" class="row"></div></div></div></header>
 <main>
 <section id="browse">
 <nav>
 <label id="projectLabel" hidden>Projet<select id="project"></select></label>
-<div class="row"><button id="lab" class="solid">Atelier A/B</button><button id="bridge">Croiser deux genres</button><button id="book">Carnet · 0</button><button id="about">Méthode</button><button id="reset">Réinitialiser</button></div>
+<div class="row"><button id="route" class="solid">Studio de parcours</button><button id="lab">Atelier A/B</button><button id="bridge">Croiser deux genres</button><button id="book">Carnet · 0</button><button id="about">Méthode</button><button id="reset">Réinitialiser</button></div>
 </nav>
 <div id="pickers">
 <label>Recherche<input type="search" id="search" placeholder="Jeu, genre, objet, situation…"></label>
@@ -222,12 +298,41 @@ button[disabled]{opacity:.55;cursor:default}
     </section>
   </div>
 </section>
+<section id="studio" hidden>
+  <div class="rhead">
+    <div><div class="caption">Atlas 03 &nbsp; / &nbsp; Studio de parcours</div><h2 id="rpTitle" tabindex="-1"></h2></div>
+    <div class="row"><select id="planSelect" aria-label="Choisir un plan"></select><button id="newRoute">Nouveau</button><button id="optionsRoute">Réglages</button><button id="leaveRoute">← Atlas</button></div>
+  </div>
+  <p class="lead" id="routeLead"></p>
+  <div id="routeStats"></div>
+  <div id="routeInfo" role="status"></div>
+  <div id="routeContent">
+    <div>
+      <section class="panel">
+        <div class="row rcontrols"><div id="traces" class="row"></div><div class="row"><button id="undoRoute">Annuler</button><button id="redoRoute">Rétablir</button></div></div>
+        <div id="viewport"><svg id="diagram" viewBox="0 0 884 466" xmlns="http://www.w3.org/2000/svg" aria-label="Plan des étapes"></svg></div>
+        <div class="legend">◆ Objectif &nbsp; ● Reprise &nbsp; ! À vérifier &nbsp; · &nbsp; Glisser un point pour le déplacer. Sur mobile, faire défiler le plan.</div>
+        <div id="routeMeter"></div>
+      </section>
+      <div id="routeRow">
+        <button id="exportRoute">Exporter le plan</button><button id="importRoute">Importer</button><button id="routeSVG">Carte SVG</button>
+        <button id="reportRoute">Rapport JSON</button><button id="promptRoute" class="solid">Consigne pour l’agent</button>
+      </div>
+      <div id="routeRefs" class="row"></div>
+    </div>
+    <section class="panel" id="routeSide">
+      <div class="row" id="routeTabs"></div><div id="routeBody"></div>
+    </section>
+  </div>
+  <p class="footerNote">Les temps et les choix sont calculés sur ce modèle. Les exemples sont fictifs. Chaque plan reste en mémoire pendant la session. Exporte tes modifications avant de fermer.</p>
+</section>
 <input type="file" id="loader" accept=".json,application/json" hidden>
 </main>
 <dialog id="modal"><div class="row top"><h2 id="modalTitle"></h2><button id="close" aria-label="Fermer">Fermer ×</button></div><div id="body"></div><div class="row" id="bottom"></div></dialog>
 <script type="application/json" id="data">@@CORPUS@@</script>
 <script>
 @@LAB@@
+@@ROUTES@@
 </script>
 <script>
 "use strict";
@@ -339,7 +444,7 @@ function choose(g,scroll){
   else{pinned=pinned===g?null:g;choose(g,false)}
  }));
  const mark=button("",()=>toggleSaved(g,mark));mark.id="mark";markLabel(g,mark);
- actions.append(mark,button("Mesurer",()=>openLab(g)));
+ actions.append(mark,button("Mesurer",()=>openLab(g)),button("Essayer un parcours",()=>routeStudio.open(g)));
  h.append(meta,el("h2",g.game),el("p",g.scene,"scene"),actions);root.append(h);
  let grid=el("div",null,"grid");
  fields.forEach(([k,label],i)=>{let part=el("div",null,"part"),title=el("h3");title.append(el("em","0"+(i+1)),label);part.append(title,el("p",g[k]));grid.append(part)});
@@ -403,6 +508,7 @@ function download(name,data,type){
 }
 $("about").onclick=()=>{
  let n=dialog("Mode de lecture");
+ n.append(el("p","Le studio de parcours associe une étude à un plan original. Déplace les étapes, examine les routes rapides et essaie les bifurcations. Les exemples chiffrés sont fictifs. Certaines études décrivent des découvertes narratives du jeu étudié."));
  n.append(el("p","L’année indique la première sortie de l’édition étudiée, sauf mention explicite de l’accès anticipé. Les portages et aperçus peuvent documenter une autre version. Chaque fiche comporte un retour de presse ou de joueur. Deux liens ne garantissent pas deux points de vue indépendants."),
  el("p","La recherche étend les mots aux familles de jeu. Croiser deux genres privilégie les références communes et signale les cas hors diagnostic. Le carnet garde tes fiches pendant cette session. Exporte-le pour les retrouver après fermeture."),
  el("p","L’atelier A/B calcule des écarts sur deux variantes déclarées. Les exemples sont fictifs. L’outil ne joue pas au jeu et ne mesure aucune qualité universelle."));
@@ -429,6 +535,7 @@ $("search").oninput=filter;
 for(let id of ["family","topic","kind"])$(id).onchange=filter;
 $("project").onchange=()=>{for(let id of ["search","family","topic","kind"])$(id).value="";pinned=null;filter()};
 @@CONTROLS@@
+@@EDITOR@@
 filter();
 </script>
 </html>

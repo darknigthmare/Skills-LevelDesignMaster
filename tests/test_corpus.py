@@ -268,7 +268,8 @@ class CommandLine(unittest.TestCase):
 class Atlas(unittest.TestCase):
     def test_html_safe_round_trip_and_private_projects(self):
         template = (SKILL / "scripts" / "corpus_view.html").read_text(encoding="utf-8")
-        for token, name in (("@@LAB@@", "atlas_lab.js"), ("@@CONTROLS@@", "atlas_controls.js")):
+        for token, name in (("@@LAB@@", "atlas_lab.js"), ("@@CONTROLS@@", "atlas_controls.js"),
+                            ("@@ROUTES@@", "atlas_routes.js"), ("@@EDITOR@@", "atlas_editor.js")):
             template = template.replace(token, (SKILL / "scripts" / name).read_text(encoding="utf-8"))
         prefix, suffix = template.split("@@CORPUS@@")
         self.assertRegex(prefix, r'<script\b[^>]*type="application/json"[^>]*>\s*$')
@@ -283,7 +284,8 @@ class Atlas(unittest.TestCase):
             raw = page[len(prefix):len(page)-len(suffix)]
             self.assertNotRegex(raw, r"[<>&]")
             self.assertNotIn("<img src=x", page)
-            self.assertEqual(json.loads(raw), dict(db, labels=corpus.LABELS, projects=private or []))
+            plans = json.loads((SKILL / "assets" / "atlas-plans.json").read_text(encoding="utf-8"))
+            self.assertEqual(json.loads(raw), dict(db, labels=corpus.LABELS, projects=private or [], plans=plans))
             self.assertEqual("Projet secret" in page, bool(private))
 
     def test_dangling_project_and_damaged_template(self):

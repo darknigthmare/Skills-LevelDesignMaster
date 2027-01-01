@@ -139,10 +139,12 @@ def html(db, projects=None):
         ids = {x["id"] for x in db["games"]}
         for p in projects:
             check(ids.issuperset(p["cases"]), "Projet lié à une fiche absente")
-    data = json.dumps(dict(db, labels=LABELS, projects=projects or []), ensure_ascii=False)
+    plans = json.loads((HERE.parent / "assets" / "atlas-plans.json").read_text(encoding="utf-8"))
+    data = json.dumps(dict(db, labels=LABELS, projects=projects or [], plans=plans), ensure_ascii=False)
     template = (HERE / "corpus_view.html").read_text(encoding="utf-8")
     check(template.count("@@CORPUS@@") == 1, "Gabarit incomplet")
-    for token, name in (("@@LAB@@", "atlas_lab.js"), ("@@CONTROLS@@", "atlas_controls.js")):
+    for token, name in (("@@LAB@@", "atlas_lab.js"), ("@@CONTROLS@@", "atlas_controls.js"),
+                        ("@@ROUTES@@", "atlas_routes.js"), ("@@EDITOR@@", "atlas_editor.js")):
         code = (HERE / name).read_text(encoding="utf-8")
         check(template.count(token) == 1 and "</script" not in code.lower(), "Module HTML invalide")
         template = template.replace(token, code)

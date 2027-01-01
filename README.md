@@ -8,7 +8,9 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 ## Étudier des jeux de référence
 
-L’[atlas du level design](.agents/skills/level-design-master/references/corpus.md) confronte **145 jeux** dans **21 familles** autour de **25 problèmes de conception**. Les [fiches sourcées](.agents/skills/level-design-master/assets/corpus.json) distinguent observation, interprétation, composition visuelle, adaptation, essai et risque. Chaque fiche comporte au moins deux liens, dont un retour de presse ou de joueur. Les 345 liens comprennent 80 avis individuels.
+L’[atlas du level design](.agents/skills/level-design-master/references/corpus.md) confronte **165 jeux** dans **21 familles** autour de **30 problèmes de conception**. Les [fiches sourcées](.agents/skills/level-design-master/assets/corpus.json) distinguent observation, interprétation, composition visuelle, adaptation, essai et risque. Chaque fiche comporte au moins deux liens, dont un retour de presse ou de joueur. Les 393 liens comprennent 84 avis individuels.
+
+Le [studio de parcours et ses 20 améliorations](.agents/skills/level-design-master/references/studio-parcours.md) permet de dessiner un niveau ou une séquence de tours, puis de jouer chaque embranchement. Il fournit **12 plans modifiables** et **3 variantes**. Dans le fichier HTML, choisir **Studio de parcours → Comparer → Essayer la variante proposée** sur le plan FPS. Les deux parcours utilisent les mêmes vitesses et la même cible.
 
 La [deuxième édition et ses 20 améliorations](.agents/skills/level-design-master/references/atelier-atlas.md) relie les exemples à **12 mesures avant/après**. Ouvrir l’atelier pour comparer la durée utile, le chevauchement des attaques ou le nombre de caisses par poste, puis produire une consigne fondée sur les valeurs du projet.
 

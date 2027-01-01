@@ -21,7 +21,15 @@
         "abzu",
         "monster-hunter-world",
         "tunic",
-        "a-short-hike"
+        "a-short-hike",
+        "elden-ring",
+        "the-last-of-us-part-ii",
+        "the-long-dark",
+        "sea-of-stars",
+        "the-witness",
+        "the-legend-of-zelda-tears-of-the-kingdom",
+        "batman-arkham-asylum",
+        "returnal"
       ]
     },
     {
@@ -47,7 +55,14 @@
         "teardown",
         "neon-white",
         "splatoon-3",
-        "into-the-radius-vr"
+        "into-the-radius-vr",
+        "prey",
+        "control",
+        "dead-space-2",
+        "dishonored",
+        "helldivers-2",
+        "returnal",
+        "pistol-whip"
       ]
     },
     {
@@ -68,7 +83,10 @@
         "rain-world",
         "spelunky",
         "neon-white",
-        "a-short-hike"
+        "a-short-hike",
+        "mirrors-edge",
+        "sea-of-stars",
+        "the-legend-of-zelda-tears-of-the-kingdom"
       ]
     },
     {
@@ -86,7 +104,8 @@
         "hades",
         "splatoon-3",
         "rhythm-doctor",
-        "sifu"
+        "sifu",
+        "elden-ring"
       ]
     },
     {
@@ -110,7 +129,12 @@
         "inscryption",
         "pacific-drive",
         "into-the-radius-vr",
-        "lethal-company"
+        "lethal-company",
+        "dead-space-2",
+        "the-last-of-us-part-ii",
+        "helldivers-2",
+        "the-long-dark",
+        "rimworld"
       ]
     },
     {
@@ -128,7 +152,9 @@
         "tony-hawks-pro-skater-1-2",
         "rocket-league",
         "thumper",
-        "what-the-golf"
+        "what-the-golf",
+        "mirrors-edge",
+        "dirt-rally-2-0"
       ]
     },
     {
@@ -147,7 +173,9 @@
         "rocket-league",
         "hardspace-shipbreaker",
         "pacific-drive",
-        "void-crew"
+        "void-crew",
+        "dirt-rally-2-0",
+        "ftl-faster-than-light"
       ]
     },
     {
@@ -172,7 +200,9 @@
         "powerwash-simulator",
         "against-the-storm",
         "unrailed",
-        "strange-horticulture"
+        "strange-horticulture",
+        "anno-1800",
+        "rimworld"
       ]
     },
     {
@@ -190,7 +220,10 @@
         "world-of-tanks",
         "80-days",
         "mario-party-superstars",
-        "against-the-storm"
+        "against-the-storm",
+        "ftl-faster-than-light",
+        "monster-train",
+        "anno-1800"
       ]
     },
     {
@@ -208,7 +241,8 @@
         "hades",
         "mario-party-superstars",
         "inscryption",
-        "neon-white"
+        "neon-white",
+        "monster-train"
       ]
     },
     {
@@ -234,7 +268,10 @@
         "hades",
         "pacific-drive",
         "against-the-storm",
-        "unrailed"
+        "unrailed",
+        "ftl-faster-than-light",
+        "monster-train",
+        "returnal"
       ]
     },
     {
@@ -254,7 +291,8 @@
         "tetris-effect",
         "crypt-of-the-necrodancer",
         "warioware-move-it",
-        "rhythm-doctor"
+        "rhythm-doctor",
+        "pistol-whip"
       ]
     },
     {
@@ -280,7 +318,10 @@
         "tunic",
         "chants-of-sennaar",
         "lethal-company",
-        "strange-horticulture"
+        "strange-horticulture",
+        "prey",
+        "the-last-of-us-part-ii",
+        "dishonored"
       ]
     },
     {
@@ -305,7 +346,10 @@
         "tunic",
         "chants-of-sennaar",
         "the-talos-principle-2",
-        "viewfinder"
+        "viewfinder",
+        "prey",
+        "the-witness",
+        "batman-arkham-asylum"
       ]
     },
     {
@@ -327,7 +371,8 @@
         "splatoon-3",
         "void-crew",
         "unrailed",
-        "lethal-company"
+        "lethal-company",
+        "helldivers-2"
       ]
     },
     {
@@ -342,7 +387,8 @@
         "beat-saber",
         "rez-infinite",
         "warioware-move-it",
-        "into-the-radius-vr"
+        "into-the-radius-vr",
+        "pistol-whip"
       ]
     },
     {
@@ -360,7 +406,9 @@
         "rain-world",
         "monster-hunter-world",
         "dave-the-diver",
-        "strange-horticulture"
+        "strange-horticulture",
+        "dishonored",
+        "rimworld"
       ]
     },
     {
@@ -386,7 +434,13 @@
         "powerwash-simulator",
         "a-short-hike",
         "the-talos-principle-2",
-        "viewfinder"
+        "viewfinder",
+        "control",
+        "mirrors-edge",
+        "dead-space-2",
+        "the-long-dark",
+        "the-witness",
+        "the-legend-of-zelda-tears-of-the-kingdom"
       ]
     },
     {
@@ -405,7 +459,9 @@
         "snakebird",
         "hardspace-shipbreaker",
         "what-the-golf",
-        "viewfinder"
+        "viewfinder",
+        "control",
+        "dirt-rally-2-0"
       ]
     },
     {
@@ -426,7 +482,10 @@
         "monster-hunter-world",
         "hades",
         "tunic",
-        "sifu"
+        "sifu",
+        "elden-ring",
+        "sea-of-stars",
+        "batman-arkham-asylum"
       ]
     },
     {
@@ -478,7 +537,8 @@
         "neon-white",
         "pacific-drive",
         "a-short-hike",
-        "sifu"
+        "sifu",
+        "the-last-of-us-part-ii"
       ],
       "signal": "Chronométrer la route la plus rapide avec les capacités réellement disponibles. Distinguer jeu actif, lecture, attente et répétition.",
       "action": "Faire d’abord choisir entre deux itinéraires dont les conséquences diffèrent, puis exploiter ce choix plus loin. Conserver un retour rapide une fois le secteur maîtrisé.",
@@ -508,7 +568,8 @@
         "gris",
         "pacific-drive",
         "void-crew",
-        "rhythm-doctor"
+        "rhythm-doctor",
+        "dead-space-2"
       ],
       "signal": "Superposer les fenêtres de visée, lecture, interaction, attaque et apprentissage. Chercher où toutes réclament la même seconde.",
       "action": "Déplacer l’information critique avant l’engagement. Garder après le pic un espace pour choisir une nouvelle intention et reconstituer des ressources.",
@@ -540,7 +601,12 @@
         "powerwash-simulator",
         "hardspace-shipbreaker",
         "into-the-radius-vr",
-        "strange-horticulture"
+        "strange-horticulture",
+        "dead-space-2",
+        "the-long-dark",
+        "the-witness",
+        "anno-1800",
+        "rimworld"
       ],
       "signal": "Pour chaque famille d’objets, retrouver utilisateur, geste, fréquence, capacité de stockage et circulation nécessaire.",
       "action": "Partir du nombre de postes actifs et du stock entre deux réassorts. Regrouper outils et traces près de l’usage, séparer silhouettes utiles et décor lointain.",
@@ -577,7 +643,11 @@
         "metal-hellsinger",
         "the-house-of-the-dead-remake",
         "rain-world",
-        "sifu"
+        "sifu",
+        "dead-space-2",
+        "elden-ring",
+        "helldivers-2",
+        "monster-train"
       ],
       "signal": "Distinguer population totale, unités visibles, attaquants capables de toucher simultanément et voies de repli.",
       "action": "Distribuer rôles et provenances selon les lignes de vue. Décaler les attaques concurrentes jusqu’à rendre possible une réponse avec le contrôleur réel.",
@@ -618,7 +688,16 @@
         "chants-of-sennaar",
         "lethal-company",
         "the-talos-principle-2",
-        "viewfinder"
+        "viewfinder",
+        "prey",
+        "mirrors-edge",
+        "elden-ring",
+        "the-last-of-us-part-ii",
+        "dishonored",
+        "the-long-dark",
+        "the-legend-of-zelda-tears-of-the-kingdom",
+        "batman-arkham-asylum",
+        "ftl-faster-than-light"
       ],
       "signal": "Couper le guidage facultatif. Relever les hésitations avant chaque intersection, y compris au retour et à grande vitesse.",
       "action": "Placer une silhouette de destination, un indice à l’intersection et une confirmation après le virage. Donner une aide équivalente si le visuel ne suffit pas.",
@@ -652,7 +731,11 @@
         "gorogoa",
         "powerwash-simulator",
         "strange-horticulture",
-        "the-talos-principle-2"
+        "the-talos-principle-2",
+        "control",
+        "mirrors-edge",
+        "sea-of-stars",
+        "pistol-whip"
       ],
       "signal": "Comparer les valeurs du fond, des cibles et des issues sur une vue normale puis une vignette en niveaux de gris.",
       "action": "Choisir un foyer principal, un plan intermédiaire animé et une zone de repos. Réserver le plus fort contraste mobile à l’information urgente.",
@@ -687,7 +770,11 @@
         "inscryption",
         "hardspace-shipbreaker",
         "neon-white",
-        "against-the-storm"
+        "against-the-storm",
+        "elden-ring",
+        "dishonored",
+        "ftl-faster-than-light",
+        "monster-train"
       ],
       "signal": "Rejouer depuis le même état en inversant le choix. Repérer le premier changement persistant de coût, information, position ou réponse adverse.",
       "action": "Proposer une dépense immédiate contre un avantage différé. Rendre le risque prévisible et montrer le résultat lors de la prochaine décision.",
@@ -719,7 +806,10 @@
         "tony-hawks-pro-skater-1-2",
         "rocket-league",
         "thumper",
-        "neon-white"
+        "neon-white",
+        "mirrors-edge",
+        "dirt-rally-2-0",
+        "pistol-whip"
       ],
       "signal": "Mesurer le temps entre première lecture et point de non-retour à vitesse élevée. Inclure freinage, caméra et délai de commande.",
       "action": "Caractériser l’entrée, le point de corde ou d’impulsion et la sortie par trois formes visibles pendant le mouvement.",
@@ -747,7 +837,8 @@
         "mario-party-superstars",
         "void-crew",
         "unrailed",
-        "lethal-company"
+        "lethal-company",
+        "helldivers-2"
       ],
       "signal": "Tracer les périodes sans décision utile par rôle et distinguer observation active, préparation et attente forcée.",
       "action": "Permettre à chaque rôle de lancer au moins une étape et à un partenaire de récupérer une erreur. Donner un signal de relève compréhensible.",
@@ -780,7 +871,9 @@
         "papers-please",
         "dave-the-diver",
         "against-the-storm",
-        "unrailed"
+        "unrailed",
+        "anno-1800",
+        "rimworld"
       ],
       "signal": "Identifier la ressource qui borne réellement la croissance et les distances parcourues par travailleurs, matières et clientèle.",
       "action": "Faire d’un gain de capacité une nouvelle contrainte de flux. Réserver une voie de correction et un espace physique d’extension.",
@@ -808,7 +901,9 @@
         "deep-rock-galactic",
         "hades",
         "against-the-storm",
-        "unrailed"
+        "unrailed",
+        "dirt-rally-2-0",
+        "returnal"
       ],
       "signal": "Comparer les itinéraires, les solutions et les rencontres par graine après avoir retiré noms, couleurs et habillage.",
       "action": "Garder les règles de liaison et de survie stables. Varier le coût du chemin, la position d’une preuve ou le comportement des habitants.",
@@ -838,7 +933,8 @@
         "warioware-move-it",
         "into-the-radius-vr",
         "rhythm-doctor",
-        "what-the-golf"
+        "what-the-golf",
+        "pistol-whip"
       ],
       "signal": "Relever posture, position de départ, mouvement imposé et position finale avant le signal suivant.",
       "action": "Essayer le geste en série et avec amplitude réduite. Offrir un repère redondant et une alternative compatible avec la position choisie.",
@@ -873,7 +969,10 @@
         "chants-of-sennaar",
         "strange-horticulture",
         "the-talos-principle-2",
-        "viewfinder"
+        "viewfinder",
+        "prey",
+        "dishonored",
+        "the-witness"
       ],
       "signal": "Demander de justifier la solution. Chercher les indices uniques trop discrets et les indices involontaires fournis par l’interface.",
       "action": "Relier deux observations indépendantes à la règle. Donner un moyen de contredire une fausse piste et de réexaminer les preuves.",
@@ -900,7 +999,10 @@
         "untitled-goose-game",
         "abzu",
         "monster-hunter-world",
-        "dave-the-diver"
+        "dave-the-diver",
+        "dishonored",
+        "anno-1800",
+        "rimworld"
       ],
       "signal": "Relever pour chaque rôle un point d’origine, un besoin, une destination et le chemin réellement praticable entre eux.",
       "action": "Dimensionner les populations selon les postes, ressources, espaces de repos et horaires. Montrer traces ou conséquences avant de multiplier les figurants.",
@@ -938,7 +1040,12 @@
         "tunic",
         "a-short-hike",
         "lethal-company",
-        "sifu"
+        "sifu",
+        "dead-space-2",
+        "helldivers-2",
+        "the-long-dark",
+        "batman-arkham-asylum",
+        "returnal"
       ],
       "signal": "Mesurer ce qu’il faut rejouer sans décision nouvelle après un échec, une collecte, une déconnexion ou un déblocage.",
       "action": "Ouvrir une liaison de retour après la maîtrise de la zone. Restaurer les ressources et indices cohérents avec l’état sauvegardé.",
@@ -976,7 +1083,10 @@
         "chants-of-sennaar",
         "rhythm-doctor",
         "what-the-golf",
-        "viewfinder"
+        "viewfinder",
+        "sea-of-stars",
+        "the-witness",
+        "pistol-whip"
       ],
       "signal": "Séparer découverte de la commande, compréhension de son résultat et premier usage sous pression.",
       "action": "Faire voir la conséquence depuis une position sûre, permettre un essai à faible coût puis intégrer une variation de contexte.",
@@ -1029,7 +1139,11 @@
         "lovers-in-a-dangerous-spacetime",
         "dave-the-diver",
         "void-crew",
-        "lethal-company"
+        "lethal-company",
+        "prey",
+        "control",
+        "sea-of-stars",
+        "the-legend-of-zelda-tears-of-the-kingdom"
       ],
       "signal": "Repérer l’état perdu au changement de mode, la dernière action avant la coupure et la première au retour.",
       "action": "Rendre la destination perceptible avant le transfert, conserver un repère et un état utile, puis permettre la reprise au même endroit si la fiction le prévoit.",
@@ -1055,7 +1169,13 @@
         "tony-hawks-pro-skater-1-2",
         "monument-valley",
         "hardspace-shipbreaker",
-        "viewfinder"
+        "viewfinder",
+        "control",
+        "mirrors-edge",
+        "sea-of-stars",
+        "the-legend-of-zelda-tears-of-the-kingdom",
+        "monster-train",
+        "returnal"
       ],
       "signal": "Tracer une coupe et relever ce que chaque hauteur permet de découvrir, éviter ou atteindre.",
       "action": "Annoncer le niveau supérieur depuis le bas et réserver une liaison rapide vers une position déjà comprise.",
@@ -1079,7 +1199,14 @@
         "80-days",
         "monster-hunter-world",
         "hades",
-        "a-short-hike"
+        "a-short-hike",
+        "elden-ring",
+        "the-last-of-us-part-ii",
+        "helldivers-2",
+        "the-legend-of-zelda-tears-of-the-kingdom",
+        "batman-arkham-asylum",
+        "ftl-faster-than-light",
+        "returnal"
       ],
       "signal": "Comparer ce que coûte l’écart de route à ce qu’il permet effectivement de changer plus tard.",
       "action": "Annoncer le gain potentiel depuis la bifurcation, puis concevoir une occasion de l’utiliser sur le trajet suivant.",
@@ -1147,7 +1274,10 @@
         "far-cry-2",
         "mechwarrior-5-mercenaries",
         "teardown",
-        "hardspace-shipbreaker"
+        "hardspace-shipbreaker",
+        "prey",
+        "control",
+        "dirt-rally-2-0"
       ],
       "signal": "Lister les surfaces modifiables et les connexions, coûts de déplacement ou opportunités qu’elles changent réellement.",
       "action": "Conserver un repère inchangé, rendre visible la nouvelle limite et recalculer passages, collisions et possibilités de retour.",
@@ -1171,7 +1301,10 @@
         "her-story",
         "shadows-of-doubt",
         "inscryption",
-        "strange-horticulture"
+        "strange-horticulture",
+        "the-last-of-us-part-ii",
+        "the-witness",
+        "batman-arkham-asylum"
       ],
       "signal": "Retrouver la décision que l’on peut prendre après une découverte et vérifier si le décor invite à revenir sur une première hypothèse.",
       "action": "Placer une première observation sans danger, une variation qui lève un doute et une utilisation autonome plus loin.",
@@ -1204,6 +1337,120 @@
         "logistics"
       ],
       "duo": "Unrailed! rend visible la réserve de voie devant le train. Void Crew fait payer les incidents en temps de déplacement entre postes. Décider quelle marge l’équipage doit réellement voir avant une intervention."
+    },
+    {
+      "id": "anticiper",
+      "title": "Le joueur découvre trop tard où aller",
+      "games": [
+        "the-legend-of-zelda-tears-of-the-kingdom",
+        "mirrors-edge",
+        "the-long-dark",
+        "subnautica",
+        "sea-of-thieves",
+        "tony-hawks-pro-skater-1-2",
+        "tunic",
+        "a-short-hike",
+        "dirt-rally-2-0",
+        "pistol-whip"
+      ],
+      "signal": "Identifier le dernier instant où le joueur peut encore changer de route et ce qu’il distingue à cet instant.",
+      "action": "Choisir d’abord une destination reconnaissable parmi les masses lointaines. Placer ensuite un rappel de direction avant le dernier point de décision.",
+      "test": "Masquer le marqueur facultatif et demander au joueur de prédire le prochain geste. Recommencer à sa vitesse maximale puis avec un contraste réduit.",
+      "tools": [
+        "sightlines",
+        "framing"
+      ],
+      "duo": "Dans Tears of the Kingdom, la descente depuis les hauteurs permet d’inspecter le sol. Mirror’s Edge met en valeur l’objet utile au prochain appui. Tester un repère de destination lointain puis un repère d’exécution proche."
+    },
+    {
+      "id": "revisite",
+      "title": "Le second passage ressemble au premier",
+      "games": [
+        "batman-arkham-asylum",
+        "returnal",
+        "hollow-knight",
+        "dark-souls",
+        "prey",
+        "dead-space-2",
+        "tunic",
+        "sifu"
+      ],
+      "signal": "Rejouer dès l’obtention d’un outil et compter les occasions de réinterpréter un lieu déjà connu.",
+      "action": "Montrer une possibilité depuis un premier point de vue, puis renouer avec ce lieu à l’arrivée du pouvoir. Prévoir une voie qui reste praticable après restauration.",
+      "test": "Filmer le premier passage et la reprise avec le pouvoir. Relever les erreurs d’orientation, le moment de reconnaissance et le temps économisé.",
+      "tools": [
+        "shortcuts",
+        "checkpoints"
+      ],
+      "duo": "Batman: Arkham Asylum montre une destination derrière une grille avant son accès. Returnal fait gagner un biome entier sur le retour. Le même outil peut résoudre une attente locale et modifier le coût d’une nouvelle tentative."
+    },
+    {
+      "id": "exfiltration",
+      "title": "La fin de mission tombe à plat",
+      "games": [
+        "helldivers-2",
+        "ftl-faster-than-light",
+        "xcom-2",
+        "hunt-showdown",
+        "dredge",
+        "80-days",
+        "pacific-drive",
+        "lethal-company"
+      ],
+      "signal": "Repérer la dernière décision risquée avant la sortie. Observer ce que l’on peut encore gagner ou perdre au moment de partir.",
+      "action": "Distinguer validation de la tâche et sortie effective. Rendre visible ce qui change après engagement et offrir une dernière occasion de regroupement.",
+      "test": "Faire partir un groupe immédiatement puis après un détour. Rejouer avec un membre retardé et des ressources faibles. Vérifier les conditions exactes de fin et la reprise après interruption.",
+      "tools": [
+        "extraction",
+        "coop"
+      ],
+      "duo": "Helldivers 2 transforme une zone de départ en périmètre à défendre. FTL fait peser l’avancée de la flotte sur la tentation de faire une dernière halte. Donner à l’extraction un coût lisible et une décision de départ."
+    },
+    {
+      "id": "interference",
+      "title": "Les usages d’un même lieu se gênent",
+      "games": [
+        "anno-1800",
+        "rimworld",
+        "two-point-hospital",
+        "plateup",
+        "factorio",
+        "frostpunk",
+        "overcooked",
+        "void-crew",
+        "unrailed"
+      ],
+      "signal": "Établir le calendrier des traversées, files, pauses et postes nécessaires dans une même zone.",
+      "action": "Isoler le passage fréquent, déporter le stockage d’attente et conserver une voie courte vers le seul poste urgent.",
+      "test": "Comparer deux implantations avec le même nombre de personnes et d’objets. Mesurer attente, traversées parasites et accès bloqués au pic d’activité.",
+      "tools": [
+        "traffic",
+        "routines"
+      ],
+      "duo": "Anno 1800 met à l’épreuve les quais de livraison. RimWorld rend perceptible le coût d’une circulation qui traverse le repos des habitants. Dans les deux cas, la distance la plus courte peut dégrader une autre activité."
+    },
+    {
+      "id": "suspense",
+      "title": "Le suspense retombe dès que le danger disparaît",
+      "games": [
+        "dead-space-2",
+        "prey",
+        "alien-isolation",
+        "dead-space",
+        "the-exit-8",
+        "five-nights-at-freddys",
+        "into-the-radius-vr",
+        "lethal-company",
+        "the-last-of-us-part-ii"
+      ],
+      "signal": "Distinguer le temps d’observation utile du temps passé à chercher sans indice. Nommer la prochaine décision que le silence rend possible.",
+      "action": "Faire remarquer une absence ou une anomalie dans un lieu déjà compris, puis offrir deux manières de s’en approcher ou de l’éviter.",
+      "test": "Rejouer avec les menaces temporairement désactivées. Demander ce que le joueur soupçonne et quelle précaution il prend. Ajouter un indice si la scène paraît simplement vide.",
+      "tools": [
+        "staging",
+        "pressure"
+      ],
+      "duo": "Dead Space 2 exploite le souvenir d’un vaisseau familier avant la première attaque. Prey conduit à réexaminer une pièce ordinaire. Une contradiction lisible peut soutenir la tension avant toute rencontre."
     }
   ],
   "games": [
@@ -6002,6 +6249,673 @@
           "by": "Push Square",
           "type": "critique",
           "note": "Le test décrit le remplacement du volume selon la perspective et regrette le retrait de l’appareil dans certains niveaux."
+        }
+      ]
+    },
+    {
+      "id": "prey",
+      "game": "Prey",
+      "year": 2017,
+      "genres": [
+        "fps",
+        "simulation-immersive",
+        "exploration"
+      ],
+      "scene": "L’appartement de la séquence d’ouverture",
+      "design": "En brisant ce qui ressemble à une baie vitrée, le joueur ouvre un passage derrière le décor et découvre le dispositif qui simulait la vue extérieure.",
+      "appeal": "On peut se sentir responsable de la révélation puisque le geste qui dévoile l’illusion est aussi celui qui permet de quitter la pièce.",
+      "art": "Compose un premier plan domestique crédible. Laisse un défaut de raccord perceptible depuis un second angle et prolonge le sol derrière la paroi.",
+      "transfer": "Présente une limite apparemment fixe, puis donne un indice matériel pour la contester avec une action connue. Fais du revers de cette limite un vrai trajet.",
+      "test": "Sans flèche, relève ce que le joueur essaie de modifier en premier. Après la découverte, demande quel détail lui a permis de reconnaître l’ancienne pièce depuis l’envers.",
+      "trap": "Une seule surface destructible au milieu de surfaces identiques sans indice de différence incite à frapper tous les murs au hasard.",
+      "sources": [
+        {
+          "url": "https://researcher.itu.dk/ws/files/83561966/Backe_Metareferentiality_through_in_game_images_preprint.pdf#page=5",
+          "by": "Hans-Joachim Backe · IT University of Copenhagen",
+          "type": "analyse",
+          "note": "Décrit le passage de la simulation au décor technique en brisant un écran qui imitait une fenêtre."
+        },
+        {
+          "url": "https://www.inverse.com/article/31392-prey-video-game-beginning-twist-simulation-easter-eggs-opening",
+          "by": "Inverse",
+          "type": "critique",
+          "note": "Attribue la force de l’introduction à la manière dont le jeu déjoue ce qu’on croyait comprendre en sortant de l’appartement."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "game": "Control",
+      "year": 2019,
+      "genres": [
+        "tir-troisieme-personne",
+        "action",
+        "transformation"
+      ],
+      "scene": "Le labyrinthe du Cendrier",
+      "design": "Des murs s’écartent, des pans de sol se déplacent et des salles changent de hauteur pendant que les ennemis arrivent. De nouvelles ouvertures relancent la progression.",
+      "appeal": "Traverser une architecture qui se recompose peut donner le sentiment de faire partie du spectacle, surtout lorsqu’on continue de maîtriser ses mouvements.",
+      "art": "Garde une bande de sol stable au premier plan pendant que les volumes du fond s’ouvrent. Distingue la prochaine ouverture des motifs décoratifs en mouvement.",
+      "transfer": "Transforme d’abord un espace visible à distance. Réutilise ensuite le mouvement pour changer une liaison praticable, en laissant au joueur un point d’appui pendant la transition.",
+      "test": "Déclenche chaque transformation depuis le centre, le bord et en revenant sur ses pas. Contrôle les collisions, puis demande où repartir sans son ni indication de direction.",
+      "trap": "Dissimuler l’ouverture utile derrière des effets aussi saillants que les cibles oblige à attendre la fin du spectacle pour retrouver son chemin.",
+      "sources": [
+        {
+          "url": "https://masao_ogino.artstation.com/projects/YaZyEd",
+          "by": "Masao Ogino · Remedy",
+          "type": "conception",
+          "note": "L’artiste décrit son travail sur les volumes de départ, le mobilier, les matériaux et les collisions du labyrinthe."
+        },
+        {
+          "url": "https://www.gamepressure.com/editorials/10-best-video-game-moments-of-2019/the-ashtray-maze-in-control/z7214",
+          "by": "Gamepressure",
+          "type": "critique",
+          "note": "Retient le caractère spectaculaire des changements de hauteur, des passages cachés et des affrontements pendant les transformations."
+        }
+      ]
+    },
+    {
+      "id": "mirrors-edge",
+      "game": "Mirror’s Edge",
+      "year": 2008,
+      "genres": [
+        "plateforme-3d",
+        "premiere-personne",
+        "parkour"
+      ],
+      "scene": "Les trajectoires de toit en toit avec la vision de coursier",
+      "design": "La vision de coursier fait ressortir en rouge certains objets utilisables. Le regard peut ainsi passer du point d’impulsion à l’appui suivant au fil de la course.",
+      "appeal": "Anticiper le prochain geste sans ralentir peut faire ressentir une maîtrise de la ville avant même de connaître tout le parcours.",
+      "art": "Aligne dans le champ de vision la prise proche et la silhouette du prochain toit. Donne au premier appui une forme distinctive en plus de la couleur.",
+      "transfer": "Compose une ligne rapide avec un repère visible avant chaque engagement irréversible. Laisse un replat où retrouver la direction après une réception imprécise.",
+      "test": "Filme une traversée à pleine vitesse avec puis sans pression ennemie. Note si le prochain appui est identifié avant le dernier instant où le joueur peut corriger sa course.",
+      "trap": "Sous la pression, un petit repère décentré arrive trop tard. Le joueur peut rater un saut qu’il aurait pourtant su exécuter.",
+      "sources": [
+        {
+          "url": "https://www.gamedeveloper.com/design/the-philosophy-of-faith-a-mirror-s-edge-interview",
+          "by": "Game Developer · entretien avec DICE",
+          "type": "conception",
+          "note": "Le studio présente les éléments rouges comme des appuis que la coursière reconnaît dans l’environnement urbain."
+        },
+        {
+          "url": "https://www.destructoid.com/destructoid-review-mirrors-edge/",
+          "by": "Destructoid",
+          "type": "critique",
+          "note": "Le test relève qu’il devient difficile de repérer des objets rouges sous les tirs et que le guidage peut induire en erreur à l’intérieur."
+        }
+      ]
+    },
+    {
+      "id": "dead-space-2",
+      "game": "Dead Space 2",
+      "year": 2011,
+      "genres": [
+        "survival-horror",
+        "tir-troisieme-personne"
+      ],
+      "scene": "Chapitre 10, retour à bord de l’Ishimura",
+      "design": "Le vaisseau est visible bien avant la visite. En retrouvant ses couloirs, le joueur parcourt une première section silencieuse avant que les menaces attendues ne se manifestent.",
+      "appeal": "Dans un lieu déjà associé au danger, le seul fait de franchir une porte peut devenir une décision saisissante. L’attente laisse au joueur le temps d’imaginer ce qui l’attend.",
+      "art": "Conserve des silhouettes familières dans la profondeur. Signale les changements récents par quelques traces d’intervention au voisinage des passages connus.",
+      "transfer": "Annonce tôt un lieu de retour, puis décale la première rencontre au-delà d’un seuil où elle semblait acquise. Donne entre-temps une raison concrète d’inspecter les lieux.",
+      "test": "Compare une entrée avec et sans menace immédiate. Note les arrêts volontaires, les vérifications d’issues et les moments où un joueur se croit simplement perdu.",
+      "trap": "Un joueur qui n’a jamais vu le lieu peut manquer la tension attendue. Donne-lui une raison locale d’anticiper un danger.",
+      "sources": [
+        {
+          "url": "https://www.mclibre.org/descargar/docs/revistas/wireframe/wireframe-67-en-202210.pdf#page=31",
+          "by": "Wireframe n° 67 · Ian Milham",
+          "type": "conception",
+          "note": "Le directeur artistique raconte comment le réemploi du vaisseau a conduit à annoncer son retour puis à différer l’assaut attendu."
+        },
+        {
+          "url": "https://gameinformer.com/2021/08/19/dead-space-2-is-at-its-best-when-it-finally-shuts-up",
+          "by": "Game Informer",
+          "type": "critique",
+          "note": "L’auteur, d’abord sceptique face au retour dans le vaisseau, décrit l’angoisse grandissante que provoque la longue accalmie."
+        }
+      ]
+    },
+    {
+      "id": "elden-ring",
+      "game": "Elden Ring",
+      "year": 2022,
+      "genres": [
+        "soulslike",
+        "action-rpg",
+        "monde-ouvert"
+      ],
+      "scene": "Château de Voilorage, la grande porte ou la brèche",
+      "design": "L’entrée principale est rapide mais exposée aux tirs et aux gardes. Un personnage signale un passage latéral qui longe la falaise et rejoint une brèche dans les murs.",
+      "appeal": "Choisir entre une entrée risquée et un détour plus progressif peut donner envie de tenter l’autre voie avec davantage de maîtrise.",
+      "art": "Cadre l’axe principal depuis la zone de décision et détache le profil de la corniche sur le ciel. Fais percevoir la provenance des tirs avant le seuil.",
+      "transfer": "Oppose une traversée courte très exposée à un détour qui répartit les menaces dans le temps. Donne aux deux trajets un point de convergence reconnaissable.",
+      "test": "Rejoue les deux accès avec le même équipement. Compare temps actif, nombre maximal de menaces simultanées et possibilités de repli avant le premier engagement.",
+      "trap": "Si la voie recommandée est présentée comme sûre alors qu’elle ne fait qu’espacer les ennemis, un échec peut rendre le conseil trompeur.",
+      "sources": [
+        {
+          "url": "https://www.gamesradar.com/elden-ring-stormveil-castle-main-gate-opening/",
+          "by": "GamesRadar+",
+          "type": "analyse",
+          "note": "Compare le gain de temps et les dangers de la porte principale à la progression par la corniche jusqu’à la brèche."
+        },
+        {
+          "url": "https://steamcommunity.com/app/1245620/discussions/0/601909079151031159/",
+          "by": "Steam · discussion de joueurs",
+          "type": "joueur",
+          "note": "Une personne précise que le détour reste difficile et que son principal avantage tient à l’espacement des rencontres."
+        }
+      ]
+    },
+    {
+      "id": "the-last-of-us-part-ii",
+      "game": "The Last of Us Part II",
+      "year": 2020,
+      "genres": [
+        "tir-troisieme-personne",
+        "exploration",
+        "survie"
+      ],
+      "scene": "Seattle, premier jour dans le centre-ville",
+      "design": "La recherche de carburant mène au tribunal et à la synagogue. Entre ces bâtiments, des indices invitent à explorer d’autres intérieurs à pied après une traversée du quartier à cheval.",
+      "appeal": "Des lieux qui permettent de trouver une ressource ou de comprendre une histoire secondaire peuvent justifier une halte même quand le but principal est clair.",
+      "art": "Différencie les destinations majeures par leur silhouette à l’échelle de la rue. Réserve les indices de proximité aux entrées que le joueur peut examiner à pied.",
+      "transfer": "Relie deux destinations nécessaires par plusieurs rues. Sur un trajet, place une piste facultative qui mène à un intérieur bref, puis offre une sortie orientée vers le prochain repère.",
+      "test": "Parcours le quartier en restant sur la route directe puis en suivant une piste. Chronomètre séparément trajet principal et visite annexe. Vérifie que le but reste identifiable en ressortant.",
+      "trap": "Si une découverte facultative cache l’unique ressource nécessaire pour progresser, l’exploration libre se change en fouille exhaustive imposée.",
+      "sources": [
+        {
+          "url": "https://toddfoster.artstation.com/projects/68a9A6",
+          "by": "Todd Foster · Naughty Dog",
+          "type": "conception",
+          "note": "L’artiste d’environnement décrit un grand espace traversable à pied ou à cheval et des intérieurs accessibles."
+        },
+        {
+          "url": "https://www.gamesradar.com/the-last-of-us-2-map-seattle-downtown-all-locations/",
+          "by": "GamesRadar+",
+          "type": "analyse",
+          "note": "Répertorie les lieux à inspecter pour le carburant et plusieurs découvertes qui donnent du contexte au trajet."
+        },
+        {
+          "url": "https://www.engadget.com/the-last-of-us-part-ii-review-070140792.html",
+          "by": "Engadget",
+          "type": "critique",
+          "note": "Le test distingue l’intérêt des ressources et celui des détails narratifs que l’on peut manquer en suivant le chemin le plus direct."
+        }
+      ]
+    },
+    {
+      "id": "dishonored",
+      "game": "Dishonored",
+      "year": 2012,
+      "genres": [
+        "infiltration",
+        "simulation-immersive",
+        "enquete"
+      ],
+      "scene": "La dernière fête des Boyle",
+      "design": "Le bal masqué autorise la circulation parmi les invités. Il faut identifier la bonne personne parmi trois sœurs. Les conversations et les journaux offrent des indices de nature différente.",
+      "appeal": "Un lieu où l’on peut s’attarder sans déclencher d’alarme permet de préparer une approche personnelle et de changer de plan en cours d’enquête.",
+      "art": "Sépare les espaces de réception des couloirs privés par la lumière, la fréquentation et la disposition des portes. Garde des points d’observation en retrait du flux principal.",
+      "transfer": "Crée une zone sociale où l’on peut vérifier une hypothèse sans danger et une seconde piste dans une pièce moins accessible. Autorise plusieurs façons de confirmer l’information.",
+      "test": "Joue une fois sans accéder aux chambres, puis sans utiliser les conversations. Vérifie que les indices sont suffisants et demande où l’invité pense perdre le droit de circuler.",
+      "trap": "Un changement de statut invisible à la première porte privée peut transformer une enquête en alerte sans que le joueur comprenne sa faute.",
+      "sources": [
+        {
+          "url": "https://www.pcgamer.com/the-making-of-dishonoreds-greatest-mission-lady-boyles-last-party/",
+          "by": "PC Gamer · entretien avec Arkane",
+          "type": "conception",
+          "note": "L’équipe explique le croisement entre un bal costumé et trois cibles possibles, puis le rôle des journaux dans l’identification."
+        },
+        {
+          "url": "https://www.superjumpmagazine.com/every-level-in-dishonored-ranked/",
+          "by": "SUPERJUMP",
+          "type": "critique",
+          "note": "L’auteur apprécie la variété des entrées et des comportements pris en compte, tout en critiquant la résolution non létale de la mission."
+        }
+      ]
+    },
+    {
+      "id": "helldivers-2",
+      "game": "Helldivers 2",
+      "year": 2024,
+      "genres": [
+        "tir-troisieme-personne",
+        "cooperation",
+        "extraction"
+      ],
+      "scene": "Le terminal et la défense de la zone d’extraction",
+      "design": "Après l’objectif principal, l’escouade peut encore explorer. L’appel au terminal transforme ensuite la zone d’extraction en position à défendre jusqu’à l’arrivée de la navette.",
+      "appeal": "Décider ensemble de renoncer à un dernier détour puis couvrir le retour des retardataires peut donner une fin collective à des explorations séparées.",
+      "art": "Détacher la silhouette du terminal sur le ciel. Garder les axes d’approche lisibles depuis la périphérie et préserver un couloir de retour au centre.",
+      "transfer": "Annoncer le point de sortie dès le départ. Placer un objectif facultatif à portée de vue sur le chemin du retour et réserver une voie de regroupement.",
+      "test": "Comparer une évacuation directe et une sortie après détour. Relever le temps restant à l’appel, les directions d’attaque simultanées et les équipiers encore éloignés à l’embarquement.",
+      "trap": "Si les renforts surgissent sur le seul chemin de retour, un équipier resté en arrière pour aider le groupe risque de n’avoir aucune chance de le rejoindre.",
+      "sources": [
+        {
+          "url": "https://www.gamesradar.com/helldivers-2-extraction-extract/",
+          "by": "GamesRadar+",
+          "type": "analyse",
+          "note": "Le guide détaille l’appel au terminal, la défense du périmètre et le délai d’embarquement."
+        },
+        {
+          "url": "https://www.newgamenetwork.com/article/2746/helldivers-2-review/",
+          "by": "New Game Network",
+          "type": "critique",
+          "note": "Le test apprécie la marge offerte aux objectifs secondaires et le changement de rythme des missions plus courtes."
+        }
+      ]
+    },
+    {
+      "id": "dirt-rally-2-0",
+      "game": "DiRT Rally 2.0",
+      "year": 2019,
+      "genres": [
+        "course",
+        "tout-terrain",
+        "simulation"
+      ],
+      "scene": "Argentine, la spéciale Valle de los Puentes",
+      "design": "Les parois rocheuses bordent de près la piste. Sur les surfaces meubles, le rang de départ fait varier les conditions entre gravier libre, piste balayée et ornières.",
+      "appeal": "Retrouver les mêmes virages sur une piste creusée peut récompenser la capacité à adapter sa trajectoire après avoir mémorisé le tracé.",
+      "art": "Éclairer les arêtes rocheuses du côté intérieur et prolonger les traces de roues jusqu’au point de freinage pour rendre visible le changement de surface.",
+      "transfer": "Conserver le relief principal et les repères de virage. Décliner une section étroite en plusieurs états de sol dont les effets correspondent aux indices visibles.",
+      "test": "Rejouer les états avec le même véhicule et les mêmes réglages. Comparer première correction au volant, vitesse d’entrée et contacts avec les parois sur chaque tronçon.",
+      "trap": "Une ornière dont l’effet physique commence avant la marque visible peut faire passer une variation de terrain pour un défaut de contrôle.",
+      "sources": [
+        {
+          "url": "https://www.gtplanet.net/dirt-rally-2-0-track-surfaces-will-degrade-with-every-run/",
+          "by": "GTPlanet · Jon Armstrong",
+          "type": "conception",
+          "note": "Le conseiller de Codemasters explique l’évolution de la piste selon la position dans l’ordre des départs."
+        },
+        {
+          "url": "https://www.gtplanet.net/dirt-rally-2-0-review-the-new-rally-sim-standard/",
+          "by": "GTPlanet",
+          "type": "critique",
+          "note": "Le test décrit les murs rocheux de cette spéciale et juge perceptibles les grands états de surface mais moins évidente la gradation entre eux."
+        },
+        {
+          "url": "https://www.newgamenetwork.com/article/2081/dirt-rally-20-review/",
+          "by": "New Game Network",
+          "type": "critique",
+          "note": "La critique relie les bosses des pistes argentines au risque de heurter les parois et au réglage de la suspension."
+        }
+      ]
+    },
+    {
+      "id": "the-long-dark",
+      "game": "The Long Dark",
+      "year": 2017,
+      "genres": [
+        "survie",
+        "exploration",
+        "navigation"
+      ],
+      "scene": "Mystery Lake, du barrage au bureau du camp",
+      "design": "La voie ferrée partage la région. En s’éloignant du barrage le long des rails, une ligne électrique indique la bifurcation vers le bureau du camp, proche des cabanes de pêche.",
+      "appeal": "Apprendre à relier des infrastructures ordinaires peut donner au joueur le sentiment de savoir rentrer quand la neige efface les vues lointaines.",
+      "art": "Contraster les traverses au sol et les câbles en hauteur. À la bifurcation, cadrer le poteau suivant sans révéler immédiatement le refuge.",
+      "transfer": "Relier un axe de déplacement continu à un repère transversal cohérent avec la desserte du refuge. Prévoir un indice permettant de retrouver le bon sens après une sortie de piste.",
+      "test": "Faire rejoindre l’abri par temps clair puis dans le brouillard depuis un autre point de l’axe. Noter le premier repère reconnu, les bifurcations ratées et les retours au dernier point sûr.",
+      "trap": "Un même repère répété à intervalles réguliers permet de suivre une direction sans savoir dans quel sens se trouve le refuge.",
+      "sources": [
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=822680889",
+          "by": "Steam · guide de survie",
+          "type": "communaute",
+          "note": "Le guide situe la voie ferrée, le lac et les cabanes de pêche et décrit les difficultés d’orientation par mauvais temps."
+        },
+        {
+          "url": "https://steamcommunity.com/app/305620/discussions/0/3053986690328032167/",
+          "by": "Steam · avis individuel",
+          "type": "joueur",
+          "note": "Un joueur recommande le bureau du camp comme base et explique comment le rejoindre depuis les rails en suivant les lignes électriques."
+        },
+        {
+          "url": "https://www.shacknews.com/article/127061/the-long-dark-review-pinnacle-of-survival",
+          "by": "Shacknews",
+          "type": "critique",
+          "note": "Le journaliste associe ses souvenirs de tempête et de séjour dans une cabane du lac à l’attrait de la survie dans ce monde."
+        }
+      ]
+    },
+    {
+      "id": "sea-of-stars",
+      "game": "Sea of Stars",
+      "year": 2023,
+      "genres": [
+        "rpg",
+        "exploration",
+        "tour-par-tour"
+      ],
+      "scene": "L’apprentissage de la nage au bout de la planche",
+      "design": "Après un bref combat, le chemin débouche sur une planche au-dessus d’une eau turquoise. Le seul passage vers la suite invite à sauter et fait découvrir la nage.",
+      "appeal": "Le premier plongeon peut transformer une limite supposée du décor en nouvelle possibilité que le joueur cherchera à reconnaître par lui-même.",
+      "art": "Faire converger les lignes de la rive vers une ouverture dégagée. Montrer la surface de l’eau et un point de sortie accessible dans le même cadre.",
+      "transfer": "Après un affrontement simple, inviter à franchir un obstacle perçu comme infranchissable. Proposer plus tard une seconde traversée facultative sans reproduire le tremplin initial.",
+      "test": "Sans guider la première partie, relever les hésitations avant le saut puis vérifier si le joueur identifie le second passage aquatique sans la planche.",
+      "trap": "Si les mêmes reflets accompagnent ensuite une eau mortelle, le premier apprentissage encourage une erreur que le décor ne permet pas de prévoir.",
+      "sources": [
+        {
+          "url": "https://infinitestart.com/2023/07/sea-of-stars-demo-now-available-will-launch-on-playstation-plus-game-catalog/",
+          "by": "Infinite Start · Philippe Dionne",
+          "type": "conception",
+          "note": "La publication relaie l’explication du concepteur sur le combat, la planche et la couleur de l’eau qui introduisent la nage sans fenêtre de tutoriel."
+        },
+        {
+          "url": "https://www.nintendoworldreport.com/review/64700/sea-of-stars-switch-review",
+          "by": "Nintendo World Report",
+          "type": "critique",
+          "note": "Le test Switch apprécie le dynamisme que les changements de hauteur, les sauts et les prises donnent aux déplacements entre les combats."
+        }
+      ]
+    },
+    {
+      "id": "the-witness",
+      "game": "The Witness",
+      "year": 2016,
+      "genres": [
+        "puzzle",
+        "observation",
+        "exploration"
+      ],
+      "scene": "Le verger et les panneaux ramifiés",
+      "design": "Les embranchements des panneaux rappellent la silhouette des pommiers voisins. Situer le fruit donne une première solution, puis une branche manquante oblige à comparer plus finement le dessin et l’arbre.",
+      "appeal": "Découvrir que la réponse se trouve à côté du panneau peut modifier durablement l’attention portée à tout le paysage.",
+      "art": "Isoler la forme utile sur un fond simple et prévenir les superpositions trompeuses du feuillage. Matérialiser une cassure par sa forme et sa texture.",
+      "transfer": "Construire une première correspondance évidente entre un objet du lieu et sa représentation. Introduire ensuite une seule divergence explicable par un événement visible dans le décor.",
+      "test": "Demander au joueur de montrer l’indice décisif avant de valider la solution. Comparer les explications depuis deux angles et avec les détails graphiques réduits.",
+      "trap": "Une absence sans trace matérielle peut être attribuée à un oubli de modélisation. Le joueur se met alors à deviner où le décor devrait être différent.",
+      "sources": [
+        {
+          "url": "https://www.gosunoob.com/witness/pink-trees-puzzle-solutions/",
+          "by": "GosuNoob",
+          "type": "analyse",
+          "note": "Le parcours du verger détaille les changements de point de vue et les branches cassées au fil des panneaux."
+        },
+        {
+          "url": "https://worthplaying.com/article/2016/2/8/reviews/98373-ps4-review-the-witness/",
+          "by": "WorthPlaying",
+          "type": "critique",
+          "note": "Le test PS4 cite la pomme voisine comme exemple de solution à chercher dans l’environnement."
+        },
+        {
+          "url": "https://www.reddit.com/r/patientgamers/comments/1ycktpo/the_witness_challenging_rewarding_and_a_bit/",
+          "by": "Reddit · avis individuel",
+          "type": "joueur",
+          "note": "Dans les commentaires, une personne juge frustrant de devoir supposer une branche manquante après une série où les indices semblaient fiables."
+        }
+      ]
+    },
+    {
+      "id": "the-legend-of-zelda-tears-of-the-kingdom",
+      "game": "The Legend of Zelda: Tears of the Kingdom",
+      "year": 2023,
+      "genres": [
+        "monde-ouvert",
+        "exploration",
+        "navigation"
+      ],
+      "scene": "Des tours de reconnaissance aux archipels célestes",
+      "design": "La propulsion depuis une tour ouvre une vue sur les îles et le sol. Le joueur peut rejoindre une île en planant ou profiter de la descente pour choisir une destination au sol.",
+      "appeal": "Une montée qui révèle plusieurs destinations peut donner envie de changer de projet en plein trajet et transformer la descente en moment de décision.",
+      "art": "Séparer les couches par contraste atmosphérique. Donner aux lieux d’arrivée une silhouette identifiable depuis le ciel et un second repère visible à hauteur du sol.",
+      "transfer": "Aménager un point haut qui révèle deux destinations de coûts distincts. Préserver une possibilité de réorientation avant l’atterrissage et une sortie depuis les zones de réception imparfaites.",
+      "test": "Demander quelle destination est choisie au sommet puis vérifier où le joueur atterrit. Distinguer une bifurcation volontaire d’une cible perdue lors du changement de perspective.",
+      "trap": "Si les repères proches apparaissent trop tard pendant la chute, un choix clair en altitude devient impossible à exécuter pendant la descente.",
+      "sources": [
+        {
+          "url": "https://www.nintendo.com/ph/interview/totk/index.html",
+          "by": "Nintendo · entretien avec les développeurs",
+          "type": "conception",
+          "note": "L’équipe explique que le plongeon continu permet aussi de recueillir des informations sur la surface."
+        },
+        {
+          "url": "https://www.respawnstation.com/2023/06/the-legend-of-zelda-tears-of-the-kingdom-review/",
+          "by": "Respawn Station",
+          "type": "critique",
+          "note": "Le test raconte un détour depuis une tour et souligne le plaisir de choisir comment rejoindre les îles."
+        },
+        {
+          "url": "https://www.digitallydownloaded.net/2023/05/review-the-legend-of-zelda-tears-of-the-kingdom-nintendo-switch.html",
+          "by": "Digitally Downloaded",
+          "type": "critique",
+          "note": "La critique relie le spectacle de la chute à la découverte d’éléments plus faciles à repérer depuis les airs."
+        }
+      ]
+    },
+    {
+      "id": "batman-arkham-asylum",
+      "game": "Batman: Arkham Asylum",
+      "year": 2009,
+      "genres": [
+        "action",
+        "infiltration",
+        "metroidvania"
+      ],
+      "scene": "Le bureau derrière la grille du bâtiment médical",
+      "design": "Dans le bâtiment médical, un bureau est visible avant que le joueur puisse ôter une grille en hauteur près de l’ascenseur. Le Batclaw obtenu plus tard permet d’emprunter le conduit.",
+      "appeal": "Un outil nouvellement acquis peut rappeler un lieu déjà traversé et donner au joueur une raison personnelle de revenir y chercher une récompense.",
+      "art": "Cadrer l’objet convoité dans l’ouverture du bureau. Donner aux fixations de la grille une silhouette que les joueurs reverront au moment de découvrir le nouvel outil.",
+      "transfer": "Montrer une récompense facultative depuis un point de passage obligé. Relier son accès différé à une nouvelle capacité et offrir un trajet de retour plus court après la découverte.",
+      "test": "Sans réactiver de marqueur, demander quelle ancienne pièce mérite une visite après acquisition. Mesurer le retour, le nombre de fausses grilles essayées et la durée rejouée sans décision.",
+      "trap": "Un long retour qui répète les mêmes rencontres pour une récompense mineure peut faire abandonner la recherche malgré une bonne lecture du verrou.",
+      "sources": [
+        {
+          "url": "https://www.gamesradar.com/batman-arkham-asylum-riddler-guide/",
+          "by": "GamesRadar+",
+          "type": "analyse",
+          "note": "La septième énigme du bâtiment médical relie le bureau aperçu à la première visite, la grille près de l’ascenseur et l’usage différé du Batclaw."
+        },
+        {
+          "url": "https://arstechnica.com/gaming/2009/08/welcome-to-the-ha-ha-hacienda-batman-arkham-asylum-review/",
+          "by": "Ars Technica",
+          "type": "critique",
+          "note": "Le test observe que le retour volontaire dans des salles connues avec une capacité nouvelle prolonge l’exploration."
+        },
+        {
+          "url": "https://www.wired.com/2009/09/batman-arkham-asylum-review/",
+          "by": "WIRED",
+          "type": "critique",
+          "note": "La critique associe l’exploration des recoins aux gadgets de déplacement et aux récompenses qui alimentent les améliorations."
+        }
+      ]
+    },
+    {
+      "id": "ftl-faster-than-light",
+      "game": "FTL: Faster Than Light",
+      "year": 2012,
+      "genres": [
+        "spatial",
+        "roguelike",
+        "strategie"
+      ],
+      "scene": "Le détour par une boutique avant la sortie du secteur",
+      "design": "Chaque secteur relie des balises par des sauts. La flotte rebelle avance pendant que le joueur cherche de quoi renforcer son vaisseau.",
+      "appeal": "Un dernier détour peut sembler superflu avec une coque intacte et devenir tentant si la seule boutique accessible permet de réparer une avarie.",
+      "art": "Distinguer les liaisons praticables des simples proximités sur la carte. Dessiner le front de poursuite sans couvrir le symbole de sortie.",
+      "transfer": "Placer une station de réparation sur une branche qui rejoint la route principale juste avant la limite de poursuite. Montrer le coût du retour avant le départ.",
+      "test": "Rejouer le même réseau avec deux états de coque. Noter la route choisie, les sauts avant interception et les liaisons supposées à tort.",
+      "trap": "Deux balises proches mais non reliées peuvent transformer un risque accepté en impasse découverte trop tard.",
+      "sources": [
+        {
+          "url": "https://sullla.com/FTL/ftladvancedstrategy.html",
+          "by": "Sullla · guide de stratégie",
+          "type": "communaute",
+          "note": "Le guide décrit le détour au-delà de la sortie pour rejoindre une boutique et le coût d’une liaison mal lue."
+        },
+        {
+          "url": "https://www.pcgamer.com/ftl-faster-than-light-review/",
+          "by": "PC Gamer",
+          "type": "critique",
+          "note": "La critique souligne la tension entre le temps laissé par la flotte et la récupération de matériaux pour les améliorations."
+        }
+      ]
+    },
+    {
+      "id": "monster-train",
+      "game": "Monster Train",
+      "year": 2020,
+      "genres": [
+        "cartes",
+        "deckbuilder",
+        "tower-defense"
+      ],
+      "scene": "La montée des assaillants vers le brasier",
+      "design": "Les ennemis entrent au bas du train. Sur chacun des trois étages sous le brasier, la taille cumulée des défenseurs est limitée.",
+      "appeal": "Laisser passer un adversaire peut devenir un choix calculé si l’étage suivant donne le temps de préparer une meilleure réponse.",
+      "art": "Présenter les étages en coupe et garder visibles les places restantes ainsi que la prochaine destination des survivants pendant la sélection d’une carte.",
+      "transfer": "Donner à la première ligne un moyen de ralentir une vague et à la suivante une capacité limitée de finition. Laisser au joueur le choix de leur répartition.",
+      "test": "Avec la même pioche et la même vague, comparer une défense concentrée et une défense répartie. Compter les places inutilisables, les survivants et les dégâts à l’objectif.",
+      "trap": "Un étage central capable d’éliminer seul toutes les vagues retire leur intérêt aux décisions sur les autres niveaux.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1102190/Monster_Train/",
+          "by": "Shiny Shoe · Steam",
+          "type": "officiel",
+          "note": "La présentation du jeu indique trois zones de défense superposées."
+        },
+        {
+          "url": "https://www.rpgfan.com/review/monster-train/",
+          "by": "RPGFan",
+          "type": "critique",
+          "note": "Le test explique la capacité des salles et raconte une combinaison qui a suffi à neutraliser les ennemis au deuxième étage."
+        }
+      ]
+    },
+    {
+      "id": "anno-1800",
+      "game": "Anno 1800",
+      "year": 2019,
+      "genres": [
+        "urbanisme",
+        "logistique",
+        "gestion"
+      ],
+      "scene": "Le parvis de chargement d’un entrepôt insulaire",
+      "design": "Les livraisons empruntent la voirie. Quand trop de chariots arrivent ensemble, les quais disponibles limitent le déchargement et une file se forme devant l’entrepôt.",
+      "appeal": "Voir la file s’allonger donne une raison de parcourir le quartier et de chercher où une modification locale pourrait relancer toute la production.",
+      "art": "Dégager le parvis dans la vue de gestion. Orienter les chariots en attente vers les quais et différencier ceux qui repartent à vide.",
+      "transfer": "Faire converger deux ateliers vers un dépôt. Réserver du terrain pour un quai supplémentaire et un emplacement alternatif pour désengorger un seul trajet.",
+      "test": "Conserver les mêmes cadences puis modifier séparément la longueur de la route et le nombre de quais. Mesurer trajet, attente et volume réellement livré sur un cycle complet.",
+      "trap": "Si l’interface affiche seulement le stock total, le joueur risque de construire un atelier de plus et d’aggraver le bouchon.",
+      "sources": [
+        {
+          "url": "https://www.anno-union.com/devblog-pushing-carts/",
+          "by": "Équipe d’Anno 1800 · Anno Union",
+          "type": "conception",
+          "note": "Le studio détaille les distances routières, les files visibles et l’augmentation du nombre de quais disponibles."
+        },
+        {
+          "url": "https://waywardstrategy.com/2020/01/16/anno-1800-review/",
+          "by": "Wayward Strategy",
+          "type": "critique",
+          "note": "L’auteur apprécie les arbitrages de placement entre emprise au sol, coût des améliorations et saturation des quais."
+        }
+      ]
+    },
+    {
+      "id": "rimworld",
+      "game": "RimWorld",
+      "year": 2018,
+      "genres": [
+        "colonie",
+        "simulation",
+        "narration"
+      ],
+      "scene": "Le dortoir des premières nuits de la colonie",
+      "design": "Les colons réagissent à l’exiguïté et au partage de leur chambre. Les déplacements près des lits peuvent perturber le sommeil des autres occupants.",
+      "appeal": "La mauvaise humeur d’un colon peut raconter la vie nocturne du bâtiment et donner un sens concret à la décision de déplacer une porte.",
+      "art": "Marquer les circulations fréquentes par l’usure du sol. Depuis la vue d’ensemble, faire ressortir les lits placés au bord de ces trajets.",
+      "transfer": "Faire cohabiter deux équipes aux horaires décalés. Prévoir un itinéraire court par le dortoir et un couloir extérieur aménageable pour préserver le repos.",
+      "test": "Avec les mêmes lits et horaires, déplacer une porte. Relever les passages près des dormeurs, les nuits perturbées et l’allongement du trajet des travailleurs.",
+      "trap": "Si les variations de moral restent anonymes, le joueur peut attribuer au hasard un problème de circulation qu’il pourrait résoudre.",
+      "sources": [
+        {
+          "url": "https://rimworldgame.com/",
+          "by": "Ludeon Studios",
+          "type": "officiel",
+          "note": "Le studio décrit l’influence de l’environnement, de l’espace disponible et du sommeil partagé sur l’humeur des personnages."
+        },
+        {
+          "url": "https://www.rimworldwiki.com/wiki/Colony_Building_Guide",
+          "by": "RimWorld Wiki",
+          "type": "communaute",
+          "note": "Le guide signale le coût des passages dans les dortoirs et l’intérêt des aménagements de confort."
+        },
+        {
+          "url": "https://steamcommunity.com/app/294100/discussions/0/3199242034530905196/",
+          "by": "Steam · avis individuel",
+          "type": "joueur",
+          "note": "Une personne juge difficile de garder les lits loin de plusieurs portes et préfère compenser les perturbations en améliorant la salle commune."
+        }
+      ]
+    },
+    {
+      "id": "returnal",
+      "game": "Returnal",
+      "year": 2021,
+      "genres": [
+        "tir-troisieme-personne",
+        "roguelite",
+        "exploration"
+      ],
+      "scene": "Des Ruines luxuriantes à la Citadelle délabrée",
+      "design": "Après avoir vaincu le deuxième boss, le grappin permet de rejoindre un passage en hauteur du premier biome et de gagner le troisième sans retraverser le deuxième.",
+      "appeal": "Le relief déjà aperçu prend un nouveau sens. Le joueur peut décider de reprendre vite son défi ou de consacrer un détour à son équipement.",
+      "art": "Conserver au point d’accroche une silhouette stable malgré le réagencement des salles. Montrer brièvement la destination depuis le bord du passage.",
+      "transfer": "Révéler une passerelle inaccessible dès les premières minutes. Après le déblocage d’un outil, la relier à la zone avancée et prévoir de quoi y reprendre le combat.",
+      "test": "Sur plusieurs graines, comparer route longue et raccourci. Chronométrer la recherche de l’accès puis le trajet restant et relever les moyens disponibles au premier combat avancé.",
+      "trap": "Un raccourci placé trop loin du départ ou presque introuvable selon la graine peut laisser intacte la fatigue des reprises.",
+      "sources": [
+        {
+          "url": "https://www.gamepressure.com/returnal/shortcuts-are-they-in-the-game/z0e623",
+          "by": "Gamepressure",
+          "type": "analyse",
+          "note": "Le guide situe la liaison du premier au troisième biome, le grappin requis et le rattrapage de maîtrise des armes à l’arrivée."
+        },
+        {
+          "url": "https://www.techradar.com/reviews/returnal-review",
+          "by": "TechRadar",
+          "type": "critique",
+          "note": "Le test apprécie le raccourci et son gain de maîtrise, tout en regrettant la longueur de certaines reprises selon la position des salles."
+        },
+        {
+          "url": "https://blog.playstation.com/2021/04/01/returnal-hands-on-preview/",
+          "by": "PlayStation Blog · aperçu",
+          "type": "officiel",
+          "note": "L’aperçu décrit le réagencement des zones et la possibilité d’éviter les boss déjà vaincus."
+        }
+      ]
+    },
+    {
+      "id": "pistol-whip",
+      "game": "Pistol Whip",
+      "year": 2019,
+      "genres": [
+        "vr",
+        "rythme",
+        "rail"
+      ],
+      "scene": "L’esquive entre les piliers en défilement automatique",
+      "design": "La scène avance automatiquement. Les projectiles laissent un délai pour déplacer la tête et le tir en rythme rapporte un bonus sans imposer un ordre unique aux cibles.",
+      "appeal": "La personne qui débute peut chercher à traverser la scène. Avec la pratique, elle peut anticiper le prochain déplacement et y intégrer sa visée.",
+      "art": "Stabiliser le contour des piliers qui bloquent le passage. Réserver les pulsations du décor aux surfaces éloignées pour préserver la lecture des volumes.",
+      "transfer": "Introduire séparément l’esquive et la visée, puis proposer un passage où deux ordres de tir restent viables. Prévoir une variante à amplitude réduite.",
+      "test": "Rejouer avec puis sans animation du décor. Comparer les contacts avec les piliers et demander à quel moment le prochain projectile devient visible.",
+      "trap": "Quand un obstacle semble gonfler en rythme, sa limite visuelle peut cesser de correspondre à sa collision.",
+      "sources": [
+        {
+          "url": "https://blog.playstation.com/archive/2020/04/28/action-rhythm-fps-pistol-whip-is-coming-to-ps-vr-this-summer",
+          "by": "Cloudhead Games · PlayStation Blog",
+          "type": "conception",
+          "note": "Le studio explique pour la version PS VR le bonus de précision rythmique et la liberté d’ordre entre les cibles."
+        },
+        {
+          "url": "https://roadtovr.com/pistol-whip-review-oculus-quest-steam-pc/",
+          "by": "Road to VR",
+          "type": "critique",
+          "note": "La critique de 2019 apprécie le passage de la réaction à l’anticipation, mais relève que les piliers animés compliquent la lecture des collisions."
         }
       ]
     }
