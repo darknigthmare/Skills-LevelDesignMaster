@@ -19,7 +19,9 @@
         "80-days",
         "journey",
         "abzu",
-        "monster-hunter-world"
+        "monster-hunter-world",
+        "tunic",
+        "a-short-hike"
       ]
     },
     {
@@ -42,7 +44,10 @@
         "left-4-dead",
         "metal-hellsinger",
         "deep-rock-galactic",
-        "teardown"
+        "teardown",
+        "neon-white",
+        "splatoon-3",
+        "into-the-radius-vr"
       ]
     },
     {
@@ -61,7 +66,9 @@
         "hi-fi-rush",
         "gris",
         "rain-world",
-        "spelunky"
+        "spelunky",
+        "neon-white",
+        "a-short-hike"
       ]
     },
     {
@@ -76,7 +83,10 @@
         "cuphead",
         "dark-souls",
         "hi-fi-rush",
-        "hades"
+        "hades",
+        "splatoon-3",
+        "rhythm-doctor",
+        "sifu"
       ]
     },
     {
@@ -96,7 +106,11 @@
         "the-house-of-the-dead-remake",
         "the-exit-8",
         "five-nights-at-freddys",
-        "rain-world"
+        "rain-world",
+        "inscryption",
+        "pacific-drive",
+        "into-the-radius-vr",
+        "lethal-company"
       ]
     },
     {
@@ -113,7 +127,8 @@
         "wipeout-omega-collection",
         "tony-hawks-pro-skater-1-2",
         "rocket-league",
-        "thumper"
+        "thumper",
+        "what-the-golf"
       ]
     },
     {
@@ -129,7 +144,10 @@
         "world-of-tanks",
         "mechwarrior-5-mercenaries",
         "lovers-in-a-dangerous-spacetime",
-        "rocket-league"
+        "rocket-league",
+        "hardspace-shipbreaker",
+        "pacific-drive",
+        "void-crew"
       ]
     },
     {
@@ -150,7 +168,11 @@
         "cookie-clicker",
         "overcooked",
         "papers-please",
-        "dave-the-diver"
+        "dave-the-diver",
+        "powerwash-simulator",
+        "against-the-storm",
+        "unrailed",
+        "strange-horticulture"
       ]
     },
     {
@@ -167,7 +189,8 @@
         "teamfight-tactics",
         "world-of-tanks",
         "80-days",
-        "mario-party-superstars"
+        "mario-party-superstars",
+        "against-the-storm"
       ]
     },
     {
@@ -183,7 +206,9 @@
         "teamfight-tactics",
         "tetris-effect",
         "hades",
-        "mario-party-superstars"
+        "mario-party-superstars",
+        "inscryption",
+        "neon-white"
       ]
     },
     {
@@ -206,7 +231,10 @@
         "shadows-of-doubt",
         "spelunky",
         "deep-rock-galactic",
-        "hades"
+        "hades",
+        "pacific-drive",
+        "against-the-storm",
+        "unrailed"
       ]
     },
     {
@@ -225,7 +253,8 @@
         "ikaruga",
         "tetris-effect",
         "crypt-of-the-necrodancer",
-        "warioware-move-it"
+        "warioware-move-it",
+        "rhythm-doctor"
       ]
     },
     {
@@ -246,7 +275,12 @@
         "the-stanley-parable",
         "80-days",
         "shadows-of-doubt",
-        "unpacking"
+        "unpacking",
+        "inscryption",
+        "tunic",
+        "chants-of-sennaar",
+        "lethal-company",
+        "strange-horticulture"
       ]
     },
     {
@@ -265,7 +299,13 @@
         "monument-valley",
         "gorogoa",
         "snakebird",
-        "baba-is-you"
+        "baba-is-you",
+        "inscryption",
+        "hardspace-shipbreaker",
+        "tunic",
+        "chants-of-sennaar",
+        "the-talos-principle-2",
+        "viewfinder"
       ]
     },
     {
@@ -283,7 +323,11 @@
         "warioware-move-it",
         "deep-rock-galactic",
         "drawful",
-        "mario-party-superstars"
+        "mario-party-superstars",
+        "splatoon-3",
+        "void-crew",
+        "unrailed",
+        "lethal-company"
       ]
     },
     {
@@ -297,7 +341,8 @@
         "octodad-dadliest-catch",
         "beat-saber",
         "rez-infinite",
-        "warioware-move-it"
+        "warioware-move-it",
+        "into-the-radius-vr"
       ]
     },
     {
@@ -314,7 +359,8 @@
         "abzu",
         "rain-world",
         "monster-hunter-world",
-        "dave-the-diver"
+        "dave-the-diver",
+        "strange-horticulture"
       ]
     },
     {
@@ -336,7 +382,11 @@
         "abzu",
         "monument-valley",
         "gorogoa",
-        "drawful"
+        "drawful",
+        "powerwash-simulator",
+        "a-short-hike",
+        "the-talos-principle-2",
+        "viewfinder"
       ]
     },
     {
@@ -352,7 +402,10 @@
         "rocket-league",
         "katamari-damacy",
         "teardown",
-        "snakebird"
+        "snakebird",
+        "hardspace-shipbreaker",
+        "what-the-golf",
+        "viewfinder"
       ]
     },
     {
@@ -371,7 +424,36 @@
         "the-stanley-parable",
         "80-days",
         "monster-hunter-world",
-        "hades"
+        "hades",
+        "tunic",
+        "sifu"
+      ]
+    },
+    {
+      "id": "hybrides",
+      "title": "Hybrides et changements de mode",
+      "games": [
+        "inscryption",
+        "neon-white",
+        "pacific-drive",
+        "splatoon-3",
+        "void-crew",
+        "unrailed",
+        "lethal-company",
+        "titanfall-2",
+        "dishonored-2",
+        "slay-the-spire",
+        "outer-wilds",
+        "dredge",
+        "lovers-in-a-dangerous-spacetime",
+        "hi-fi-rush",
+        "metal-hellsinger",
+        "tetris-effect",
+        "crypt-of-the-necrodancer",
+        "papers-please",
+        "unpacking",
+        "hades",
+        "dave-the-diver"
       ]
     }
   ],
@@ -392,7 +474,11 @@
         "slay-the-spire",
         "forza-horizon-5",
         "spelunky",
-        "teardown"
+        "teardown",
+        "neon-white",
+        "pacific-drive",
+        "a-short-hike",
+        "sifu"
       ],
       "signal": "Chronométrer la route la plus rapide avec les capacités réellement disponibles. Distinguer jeu actif, lecture, attente et répétition.",
       "action": "Faire d’abord choisir entre deux itinéraires dont les conséquences diffèrent, puis exploiter ce choix plus loin. Conserver un retour rapide une fois le secteur maîtrisé.",
@@ -419,7 +505,10 @@
         "metal-hellsinger",
         "crypt-of-the-necrodancer",
         "five-nights-at-freddys",
-        "gris"
+        "gris",
+        "pacific-drive",
+        "void-crew",
+        "rhythm-doctor"
       ],
       "signal": "Superposer les fenêtres de visée, lecture, interaction, attaque et apprentissage. Chercher où toutes réclament la même seconde.",
       "action": "Déplacer l’information critique avant l’engagement. Garder après le pic un espace pour choisir une nouvelle intention et reconstituer des ressources.",
@@ -447,7 +536,11 @@
         "katamari-damacy",
         "return-of-the-obra-dinn",
         "papers-please",
-        "monster-hunter-world"
+        "monster-hunter-world",
+        "powerwash-simulator",
+        "hardspace-shipbreaker",
+        "into-the-radius-vr",
+        "strange-horticulture"
       ],
       "signal": "Pour chaque famille d’objets, retrouver utilisateur, geste, fréquence, capacité de stockage et circulation nécessaire.",
       "action": "Partir du nombre de postes actifs et du stock entre deux réassorts. Regrouper outils et traces près de l’usage, séparer silhouettes utiles et décor lointain.",
@@ -483,7 +576,8 @@
         "left-4-dead",
         "metal-hellsinger",
         "the-house-of-the-dead-remake",
-        "rain-world"
+        "rain-world",
+        "sifu"
       ],
       "signal": "Distinguer population totale, unités visibles, attaquants capables de toucher simultanément et voies de repli.",
       "action": "Distribuer rôles et provenances selon les lignes de vue. Décaler les attaques concurrentes jusqu’à rendre possible une réponse avec le contrôleur réel.",
@@ -517,7 +611,14 @@
         "shadows-of-doubt",
         "journey",
         "abzu",
-        "monster-hunter-world"
+        "monster-hunter-world",
+        "hardspace-shipbreaker",
+        "splatoon-3",
+        "a-short-hike",
+        "chants-of-sennaar",
+        "lethal-company",
+        "the-talos-principle-2",
+        "viewfinder"
       ],
       "signal": "Couper le guidage facultatif. Relever les hésitations avant chaque intersection, y compris au retour et à grande vitesse.",
       "action": "Placer une silhouette de destination, un indice à l’intersection et une confirmation après le virage. Donner une aide équivalente si le visuel ne suffit pas.",
@@ -548,7 +649,10 @@
         "journey",
         "abzu",
         "monument-valley",
-        "gorogoa"
+        "gorogoa",
+        "powerwash-simulator",
+        "strange-horticulture",
+        "the-talos-principle-2"
       ],
       "signal": "Comparer les valeurs du fond, des cibles et des issues sur une vue normale puis une vignette en niveaux de gris.",
       "action": "Choisir un foyer principal, un plan intermédiaire animé et une zone de repos. Réserver le plus fort contraste mobile à l’information urgente.",
@@ -579,7 +683,11 @@
         "the-house-of-the-dead-remake",
         "the-stanley-parable",
         "hades",
-        "mario-party-superstars"
+        "mario-party-superstars",
+        "inscryption",
+        "hardspace-shipbreaker",
+        "neon-white",
+        "against-the-storm"
       ],
       "signal": "Rejouer depuis le même état en inversant le choix. Repérer le premier changement persistant de coût, information, position ou réponse adverse.",
       "action": "Proposer une dépense immédiate contre un avantage différé. Rendre le risque prévisible et montrer le résultat lors de la prochaine décision.",
@@ -610,7 +718,8 @@
         "wipeout-omega-collection",
         "tony-hawks-pro-skater-1-2",
         "rocket-league",
-        "thumper"
+        "thumper",
+        "neon-white"
       ],
       "signal": "Mesurer le temps entre première lecture et point de non-retour à vitesse élevée. Inclure freinage, caméra et délai de commande.",
       "action": "Caractériser l’entrée, le point de corde ou d’impulsion et la sortie par trois formes visibles pendant le mouvement.",
@@ -635,7 +744,10 @@
         "keep-talking-and-nobody-explodes",
         "deep-rock-galactic",
         "drawful",
-        "mario-party-superstars"
+        "mario-party-superstars",
+        "void-crew",
+        "unrailed",
+        "lethal-company"
       ],
       "signal": "Tracer les périodes sans décision utile par rôle et distinguer observation active, préparation et attente forcée.",
       "action": "Permettre à chaque rôle de lancer au moins une étape et à un partenaire de récupérer une erreur. Donner un signal de relève compréhensible.",
@@ -666,7 +778,9 @@
         "cookie-clicker",
         "overcooked",
         "papers-please",
-        "dave-the-diver"
+        "dave-the-diver",
+        "against-the-storm",
+        "unrailed"
       ],
       "signal": "Identifier la ressource qui borne réellement la croissance et les distances parcourues par travailleurs, matières et clientèle.",
       "action": "Faire d’un gain de capacité une nouvelle contrainte de flux. Réserver une voie de correction et un espace physique d’extension.",
@@ -692,7 +806,9 @@
         "warioware-move-it",
         "rain-world",
         "deep-rock-galactic",
-        "hades"
+        "hades",
+        "against-the-storm",
+        "unrailed"
       ],
       "signal": "Comparer les itinéraires, les solutions et les rencontres par graine après avoir retiré noms, couleurs et habillage.",
       "action": "Garder les règles de liaison et de survie stables. Varier le coût du chemin, la position d’une preuve ou le comportement des habitants.",
@@ -719,7 +835,10 @@
         "rez-infinite",
         "ikaruga",
         "crypt-of-the-necrodancer",
-        "warioware-move-it"
+        "warioware-move-it",
+        "into-the-radius-vr",
+        "rhythm-doctor",
+        "what-the-golf"
       ],
       "signal": "Relever posture, position de départ, mouvement imposé et position finale avant le signal suivant.",
       "action": "Essayer le geste en série et avec amplitude réduite. Offrir un repère redondant et une alternative compatible avec la position choisie.",
@@ -748,7 +867,13 @@
         "monument-valley",
         "gorogoa",
         "snakebird",
-        "baba-is-you"
+        "baba-is-you",
+        "inscryption",
+        "tunic",
+        "chants-of-sennaar",
+        "strange-horticulture",
+        "the-talos-principle-2",
+        "viewfinder"
       ],
       "signal": "Demander de justifier la solution. Chercher les indices uniques trop discrets et les indices involontaires fournis par l’interface.",
       "action": "Relier deux observations indépendantes à la règle. Donner un moyen de contredire une fausse piste et de réexaminer les preuves.",
@@ -805,7 +930,15 @@
         "snowrunner",
         "spelunky",
         "teardown",
-        "hades"
+        "hades",
+        "inscryption",
+        "powerwash-simulator",
+        "pacific-drive",
+        "splatoon-3",
+        "tunic",
+        "a-short-hike",
+        "lethal-company",
+        "sifu"
       ],
       "signal": "Mesurer ce qu’il faut rejouer sans décision nouvelle après un échec, une collecte, une déconnexion ou un déblocage.",
       "action": "Ouvrir une liaison de retour après la maîtrise de la zone. Restaurer les ressources et indices cohérents avec l’état sauvegardé.",
@@ -838,7 +971,12 @@
         "ikaruga",
         "warioware-move-it",
         "monument-valley",
-        "snakebird"
+        "snakebird",
+        "tunic",
+        "chants-of-sennaar",
+        "rhythm-doctor",
+        "what-the-golf",
+        "viewfinder"
       ],
       "signal": "Séparer découverte de la commande, compréhension de son résultat et premier usage sous pression.",
       "action": "Faire voir la conséquence depuis une position sûre, permettre un essai à faible coût puis intégrer une variation de contexte.",
@@ -865,7 +1003,8 @@
         "mario-kart-8",
         "pubg-battlegrounds",
         "world-of-tanks",
-        "mechwarrior-5-mercenaries"
+        "mechwarrior-5-mercenaries",
+        "splatoon-3"
       ],
       "signal": "Contrôler depuis chaque départ le temps vers les ressources, les angles de domination et les possibilités de sortir d’un coin.",
       "action": "Maintenir un accès comparable à la première décision utile. Varier ensuite la forme des approches et l’exposition des raccourcis.",
@@ -875,6 +1014,196 @@
         "cover"
       ],
       "duo": "Rocket League stabilise la géométrie pour la compétition. Tekken 8 modifie certaines limites au cours d’un combat. Garder les mêmes distances quand la précision doit se transférer entre parties. Signaler un changement de forme lorsqu’il constitue une nouvelle phase à maîtriser."
+    },
+    {
+      "id": "transition",
+      "title": "Le passage entre deux modes casse la continuité",
+      "games": [
+        "pacific-drive",
+        "inscryption",
+        "titanfall-2",
+        "dishonored-2",
+        "outer-wilds",
+        "no-mans-sky",
+        "elite-dangerous",
+        "lovers-in-a-dangerous-spacetime",
+        "dave-the-diver",
+        "void-crew",
+        "lethal-company"
+      ],
+      "signal": "Repérer l’état perdu au changement de mode, la dernière action avant la coupure et la première au retour.",
+      "action": "Rendre la destination perceptible avant le transfert, conserver un repère et un état utile, puis permettre la reprise au même endroit si la fiction le prévoit.",
+      "test": "Franchir la liaison dans les deux sens, interrompre le chargement et reprendre une sauvegarde. Comparer position, équipement et objectifs attendus.",
+      "tools": [
+        "streaming",
+        "checkpoints"
+      ],
+      "duo": "Pacific Drive transporte les dommages du véhicule jusqu’au garage. Inscryption fait circuler des indices entre livret et cabane. Essayer un passage où une information ou un objet acquis dans une activité change la suivante."
+    },
+    {
+      "id": "verticalite",
+      "title": "Les étages se confondent ou restent inutiles",
+      "games": [
+        "a-short-hike",
+        "doom",
+        "titanfall-2",
+        "super-metroid",
+        "celeste",
+        "the-legend-of-zelda-breath-of-the-wild",
+        "marvels-spider-man",
+        "dark-souls",
+        "tony-hawks-pro-skater-1-2",
+        "monument-valley",
+        "hardspace-shipbreaker",
+        "viewfinder"
+      ],
+      "signal": "Tracer une coupe et relever ce que chaque hauteur permet de découvrir, éviter ou atteindre.",
+      "action": "Annoncer le niveau supérieur depuis le bas et réserver une liaison rapide vers une position déjà comprise.",
+      "test": "Faire désigner la prochaine destination depuis deux hauteurs et chronométrer les retours après chute. Vérifier la lisibilité des paliers superposés.",
+      "tools": [
+        "storeys",
+        "jumps"
+      ],
+      "duo": "A Short Hike permet de gagner de la hauteur à mesure que l’on progresse. Les arènes de DOOM en font une échappée immédiate. Choisir si la hauteur doit récompenser une préparation ou résoudre une urgence."
+    },
+    {
+      "id": "detour",
+      "title": "Le détour ne vaut pas le trajet",
+      "games": [
+        "neon-white",
+        "satisfactory",
+        "slay-the-spire",
+        "the-legend-of-zelda-breath-of-the-wild",
+        "death-stranding",
+        "dredge",
+        "80-days",
+        "monster-hunter-world",
+        "hades",
+        "a-short-hike"
+      ],
+      "signal": "Comparer ce que coûte l’écart de route à ce qu’il permet effectivement de changer plus tard.",
+      "action": "Annoncer le gain potentiel depuis la bifurcation, puis concevoir une occasion de l’utiliser sur le trajet suivant.",
+      "test": "Rejouer avec puis sans le détour. Mesurer coût réel, usage du gain et temps jusqu’à la première décision différente.",
+      "tools": [
+        "detours",
+        "expedition"
+      ],
+      "duo": "Neon White permet de sacrifier un outil pour couper une trajectoire. Satisfactory invite à s’écarter de l’usine pour obtenir un avantage. Opposer une économie de temps immédiate à une possibilité différée."
+    },
+    {
+      "id": "boss",
+      "title": "Le boss empile des attaques sans faire apprendre",
+      "games": [
+        "rhythm-doctor",
+        "sekiro-shadows-die-twice",
+        "street-fighter-6",
+        "streets-of-rage-4",
+        "cuphead",
+        "thumper",
+        "hi-fi-rush",
+        "sifu"
+      ],
+      "signal": "Relever ce que le joueur a déjà pu essayer avant la phase décisive et les règles qui ne sont introduites que sous pression.",
+      "action": "Répéter le signal d’une attaque simple dans un contexte modifié. Prévoir une occasion lisible de se ressaisir avant la combinaison suivante.",
+      "test": "Inspecter les erreurs à la première transition puis à la suivante. Demander quel détail annonce le geste correct et mesurer le temps pour le réessayer.",
+      "tools": [
+        "waves",
+        "pressure"
+      ],
+      "duo": "Rhythm Doctor bouscule une pulsation connue. Sekiro force à réviser la lecture d’un adversaire familier. Pour surprendre, garder au moins un indice ou un geste déjà maîtrisé lorsque la phase change."
+    },
+    {
+      "id": "prise",
+      "title": "Les interactions ratent leur cible",
+      "games": [
+        "into-the-radius-vr",
+        "powerwash-simulator",
+        "half-life-alyx",
+        "i-expect-you-to-die",
+        "save-room-organization-puzzle",
+        "octodad-dadliest-catch",
+        "beat-saber",
+        "unpacking",
+        "hardspace-shipbreaker",
+        "strange-horticulture"
+      ],
+      "signal": "Comparer ce que le joueur montre, ce que le jeu sélectionne et la possibilité de reprendre un geste accidentel.",
+      "action": "Écarter les zones de sélection concurrentes et prévisualiser le choix avant une action irréversible. Proposer une inspection stable.",
+      "test": "Essayer avec l’espace rempli, en petite résolution et depuis les positions extrêmes prises en charge. Compter objets visés mais non sélectionnés.",
+      "tools": [
+        "reach",
+        "clearance"
+      ],
+      "duo": "Into the Radius expose le coût des objets qui se chevauchent. PowerWash Simulator aide à localiser les éléments restants. Vérifier d’abord que chaque cible est accessible, puis décider quand la révéler."
+    },
+    {
+      "id": "surface",
+      "title": "Le décor transformé ne change rien au jeu",
+      "games": [
+        "splatoon-3",
+        "viewfinder",
+        "titanfall-2",
+        "dishonored-2",
+        "far-cry-2",
+        "mechwarrior-5-mercenaries",
+        "teardown",
+        "hardspace-shipbreaker"
+      ],
+      "signal": "Lister les surfaces modifiables et les connexions, coûts de déplacement ou opportunités qu’elles changent réellement.",
+      "action": "Conserver un repère inchangé, rendre visible la nouvelle limite et recalculer passages, collisions et possibilités de retour.",
+      "test": "Rejouer la même trajectoire avant et après transformation puis après sauvegarde. Vérifier le point exact où la navigation diverge.",
+      "tools": [
+        "scene",
+        "gates"
+      ],
+      "duo": "Splatoon 3 change la mobilité sur un terrain connu. Viewfinder réécrit le volume praticable. Pour chaque changement d’aspect, montrer s’il modifie un coût ou ouvre une nouvelle liaison."
+    },
+    {
+      "id": "indices",
+      "title": "On a tout collecté sans comprendre le monde",
+      "games": [
+        "chants-of-sennaar",
+        "tunic",
+        "metroid-prime",
+        "outer-wilds",
+        "return-of-the-obra-dinn",
+        "the-case-of-the-golden-idol",
+        "her-story",
+        "shadows-of-doubt",
+        "inscryption",
+        "strange-horticulture"
+      ],
+      "signal": "Retrouver la décision que l’on peut prendre après une découverte et vérifier si le décor invite à revenir sur une première hypothèse.",
+      "action": "Placer une première observation sans danger, une variation qui lève un doute et une utilisation autonome plus loin.",
+      "test": "Présenter la dernière situation sans marqueur et demander ce qui justifie la décision. Noter les indices accessibles mais oubliés.",
+      "tools": [
+        "objectives",
+        "choices"
+      ],
+      "duo": "Chants of Sennaar répète des signes dans plusieurs contextes. TUNIC laisse retrouver un savoir dans les pages du livret. Alterner apprentissage sur place et réexamen dans un support consultable."
+    },
+    {
+      "id": "convoi",
+      "title": "La mission mobile devient une simple escorte",
+      "games": [
+        "unrailed",
+        "void-crew",
+        "death-stranding",
+        "sea-of-thieves",
+        "snowrunner",
+        "mechwarrior-5-mercenaries",
+        "lovers-in-a-dangerous-spacetime",
+        "pacific-drive",
+        "lethal-company"
+      ],
+      "signal": "Comparer la progression du véhicule au temps nécessaire pour produire, se déplacer et intervenir à bord ou sur la route.",
+      "action": "Rendre le temps restant tangible par un repère de terrain. Donner à un rôle éloigné une façon d’anticiper ou de demander de l’aide.",
+      "test": "Refaire le passage avec un équipier retardé et une ressource manquante. Vérifier les choix possibles avant le blocage et le temps de reprise.",
+      "tools": [
+        "coop",
+        "logistics"
+      ],
+      "duo": "Unrailed! rend visible la réserve de voie devant le train. Void Crew fait payer les incidents en temps de déplacement entre postes. Décider quelle marge l’équipage doit réellement voir avant une intervention."
     }
   ],
   "games": [
@@ -971,6 +1300,12 @@
           "by": "Gamereactor",
           "type": "conception",
           "note": "Marty Stratton décrit les possibilités de fuite, la verticalité, le double saut et la saisie des rebords en multijoueur."
+        },
+        {
+          "by": "Gamereactor",
+          "url": "https://www.gamereactor.eu/doom-quakecon-handson-impressions/",
+          "type": "critique",
+          "note": "Lors d’un essai avant la sortie à la QuakeCon 2015, le journaliste apprécie la facilité de changer d’étage pour fondre sur un adversaire."
         }
       ],
       "id": "doom"
@@ -1002,6 +1337,12 @@
           "by": "Red Bull",
           "type": "conception",
           "note": "Minh Le et Dave Johnston commentent la taille des voies, les zones de confrontation et les connexions entre itinéraires."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/GlobalOffensive/comments/1clh70q/are_yall_already_sick_of_watchingplaying_dust_ii/",
+          "type": "joueur",
+          "note": "Dans Counter-Strike 2, cette personne trouve Dust 2 trop exiguë à cinq contre cinq et les rotations des attaquants entre sites trop faciles."
         }
       ],
       "id": "counter-strike"
@@ -1267,6 +1608,12 @@
           "by": "Game Developer",
           "type": "analyse",
           "note": "L’analyse décrit la démonstration des Etecoons, le tunnel accessible après un saut mural et la réserve de bombes au sommet."
+        },
+        {
+          "by": "GameFAQs · avis individuel",
+          "url": "https://gamefaqs.gamespot.com/snes/588741-super-metroid/answers/618100-is-there-a-way-to-get-permanent-stuck-in-an-area-in-this-game-",
+          "type": "joueur",
+          "note": "Cette personne juge le puits des Etecoons particulièrement sévère pour qui ne maîtrise encore ni le saut mural ni le saut à la bombe."
         }
       ],
       "id": "super-metroid"
@@ -1393,6 +1740,12 @@
           "by": "Nintendo",
           "type": "conception",
           "note": "Shigeru Miyamoto décrit le premier Goomba et la façon de faire comprendre qu’un champignon mobile peut aider le joueur."
+        },
+        {
+          "by": "Creative Bloq",
+          "url": "https://www.creativebloq.com/3d/video-game-design/why-super-mario-bros-is-still-a-fantastic-lesson-in-game-design",
+          "type": "critique",
+          "note": "La rédaction apprécie que le début du monde 1-1 apprenne à distinguer ennemis et champignons bénéfiques sans donner l’impression de suivre une leçon."
         }
       ],
       "id": "super-mario-bros"
@@ -1453,6 +1806,12 @@
           "by": "Destructoid",
           "type": "analyse",
           "note": "Le guide rappelle le danger de bloquer près du coin et présente plusieurs réponses possibles à cette attaque."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/1364780/discussions/0/4407416886087780004/?l=french",
+          "type": "joueur",
+          "note": "Dans le coin en état de Burnout, cette personne trouve l’étourdissement presque inévitable face au Drive Impact sans super attaque pour riposter."
         }
       ],
       "id": "street-fighter-6"
@@ -1484,6 +1843,12 @@
           "by": "TekkenZone",
           "type": "communaute",
           "note": "L’inventaire des terrains associe explicitement la mécanique Floor Blast à la carte Into the Stratosphere."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/Tekken/comments/1jfc6fg/whats_the_best_stage_in_tekken_8/",
+          "type": "joueur",
+          "note": "Cette personne préfère Into the Stratosphere pour la façon dont la musique accompagne l’explosion du sol à la manche décisive."
         }
       ],
       "id": "tekken-8"
@@ -1601,6 +1966,12 @@
           "by": "Digital Trends",
           "type": "analyse",
           "note": "Le guide décrit le mouvement des nuages, les dégâts de chute et la difficulté supplémentaire créée par la queue du dragon."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/268910/discussions/0/1488861734108402103/",
+          "type": "joueur",
+          "note": "Lors de deux essais contre le dragon, cette personne rapporte avoir subi des dégâts supplémentaires faute de nuage assez bas pour se rattraper."
         }
       ],
       "id": "cuphead"
@@ -2123,6 +2494,12 @@
           "by": "GamesRadar+",
           "type": "analyse",
           "note": "La présentation décrit la capture d’une zone centrale qui interrompt le ravitaillement de plusieurs secteurs ennemis."
+        },
+        {
+          "by": "Blendo Blog · avis individuel",
+          "url": "https://www.blendogames.com/news/post/2017-05-25-on-company-of-heroes/",
+          "type": "joueur",
+          "note": "L’auteur apprécie que la possibilité de couper le ravitaillement suscite des affrontements intenses pour une minuscule colline."
         }
       ],
       "id": "company-of-heroes"
@@ -2244,6 +2621,12 @@
           "by": "George Fan relayé par ComicBook",
           "type": "conception",
           "note": "Les croquis commentés par George Fan documentent le passage du prototype classique à des voies séparées et le choix de cinq lignes."
+        },
+        {
+          "by": "First Hour",
+          "url": "https://firsthour.net/full-review/plants-vs-zombies-steve/",
+          "type": "critique",
+          "note": "Le critique trouve la défense sur cinq voies accessible aux débutants et souligne que les tondeuses accordent un droit à l’erreur."
         }
       ],
       "id": "plants-vs-zombies"
@@ -2298,6 +2681,12 @@
           "by": "Blizzard Entertainment",
           "type": "officiel",
           "note": "La présentation originale de l’Arène précise la taille du paquet et le choix d’une carte par groupe de trois."
+        },
+        {
+          "by": "Destructoid",
+          "url": "https://www.destructoid.com/reviews/review-hearthstone-heroes-of-warcraft/",
+          "type": "critique",
+          "note": "Le critique aime devoir composer avec des choix de cartes parfois médiocres, tout en reconnaissant qu’un tirage adverse exceptionnel peut déséquilibrer la partie."
         }
       ],
       "id": "hearthstone"
@@ -2360,6 +2749,12 @@
           "by": "Wiki Slay the Spire",
           "type": "communaute",
           "note": "Le répertoire des lieux confirme les sites de repos et la relique obtenue après la victoire contre une élite."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/slaythespire/comments/1lugqnh/are_there_best_practices_or_guidelines_in_pathing/",
+          "type": "joueur",
+          "note": "Cette personne apprécie particulièrement les feux de camp situés entre deux élites, car ils permettent de poursuivre les combats difficiles."
         }
       ],
       "id": "slay-the-spire"
@@ -2494,6 +2889,12 @@
           "by": "Riot Games",
           "type": "officiel",
           "note": "Les notes de la version 13.12 documentent le panneau d’inspection indiquant portée et position recommandée pour une unité."
+        },
+        {
+          "by": "PC Gamer",
+          "url": "https://www.pcgamer.com/teamfight-tactics-basic-overview/",
+          "type": "critique",
+          "note": "Le journaliste préfère les manches où il réorganise sa formation en urgence pour déjouer les intentions du seul adversaire restant."
         }
       ],
       "id": "teamfight-tactics"
@@ -2525,6 +2926,12 @@
           "by": "MetaLoreGuide",
           "type": "analyse",
           "note": "Le guide de parcours situe le tome à l’ouest et le masque à l’est dans la bibliothèque."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/VampireSurvivors/comments/ul6mfb/why_is_inlaid_library_everones_fav_map/",
+          "type": "joueur",
+          "note": "Pendant l’accès anticipé, cette personne juge la bibliothèque monotone, avec l’impression de pouvoir passer toute la partie à avancer vers la gauche."
         }
       ],
       "id": "vampire-survivors"
@@ -2587,6 +2994,12 @@
           "by": "PC Gamer",
           "type": "analyse",
           "note": "L’article revient sur la progression qui mène du clic manuel aux producteurs automatisés, aux usines puis aux machines temporelles."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/CookieClicker/comments/uh3c08/how_is_cookie_clicker_so_addicting/",
+          "type": "joueur",
+          "note": "Cette personne décrit le plaisir de voir le compteur continuer à grimper après les améliorations, même quand elle cesse de cliquer."
         }
       ],
       "id": "cookie-clicker"
@@ -2784,6 +3197,12 @@
           "by": "Super Mario Wiki",
           "type": "communaute",
           "note": "Le relevé du circuit décrit sa forme de ruban de Möbius et le chemin unique de la piste."
+        },
+        {
+          "by": "VGChartz",
+          "url": "https://www.vgchartz.com/article/463652/ranking-all-96-tracks-in-mario-kart-8-deluxe-part-1/",
+          "type": "critique",
+          "note": "Dans Mario Kart 8 Deluxe, la critique salue le château inversé et le ruban de Möbius, mais trouve le tracé en huit peu stimulant."
         }
       ],
       "id": "mario-kart-8"
@@ -2815,6 +3234,12 @@
           "url": "https://pokemongo.com/news/routes-new-feature-blaze-new-trails?hl=fr",
           "type": "officiel",
           "note": "Annonce de lancement des Routes en juillet 2023."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/TheSilphRoad/comments/1afqdgs/brutally_obnoxious_route_pausing_glitch/",
+          "type": "joueur",
+          "note": "Cette personne déplore les pauses automatiques répétées en début de Route, alors que la localisation lui paraît fonctionner normalement ailleurs dans le jeu."
         }
       ],
       "id": "pokemon-go"
@@ -2970,6 +3395,12 @@
           "by": "The Guardian",
           "type": "conception",
           "note": "Dave Curd explique les intervalles entre villes, les ponts qui concentrent les passages et les grands repères verticaux."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/PUBATTLEGROUNDS/comments/tz3ka7/erangel_2022/",
+          "type": "joueur",
+          "note": "Cette personne regrette les anciens ponts d’Erangel, où traverser en voiture procurait le frisson de risquer une embuscade."
         }
       ],
       "id": "pubg-battlegrounds"
@@ -3094,6 +3525,12 @@
           "by": "Rare Thief",
           "type": "communaute",
           "note": "Le guide confirme que des fragments peuvent suffire à retrouver la clé avant la reconstitution complète de la carte."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/1172620/discussions/5/596267508946735657/",
+          "type": "joueur",
+          "note": "Après le premier fragment, cette personne a cru à un dysfonctionnement de la quête en voyant la boussole pointer vers le large."
         }
       ],
       "id": "sea-of-thieves"
@@ -3119,6 +3556,12 @@
           "by": "PC Gamer",
           "type": "critique",
           "note": "Le test décrit les congères, les lacs gelés et la différence de contrôle entre boue et glace."
+        },
+        {
+          "url": "https://www.reddit.com/r/snowrunner/comments/1mjbcax",
+          "by": "Reddit · discussion SnowRunner",
+          "type": "joueur",
+          "note": "Un commentaire conseille de distinguer les routes gelées des zones enneigées et décrit le blocage d’un camion sur une pente glacée."
         }
       ],
       "id": "snowrunner"
@@ -3181,6 +3624,12 @@
           "by": "PC Gamer",
           "type": "analyse",
           "note": "La promenade critique observe le contraste architectural et social entre les ruelles de The Bits et les hauteurs de Gildorf."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/witcher/comments/1lj5loe/is_novigrad_the_best_city_in_videogames/",
+          "type": "joueur",
+          "note": "Cette personne apprécie le contraste entre la gaieté du centre de Novigrad et la misère des quartiers pauvres, renforcé par la musique."
         }
       ],
       "id": "the-witcher-3-wild-hunt"
@@ -3212,6 +3661,12 @@
           "by": "GamesRadar+",
           "type": "analyse",
           "note": "Le guide du trajet facultatif confirme le fonctionnement de l’ascenseur dans le sens opposé, du sanctuaire vers la Paroisse."
+        },
+        {
+          "by": "Let’s Talk FromSoftware · avis individuel",
+          "url": "https://videogamesletstalk.blogspot.com/2024/10/the-interconnected-world-of-dark-souls.html",
+          "type": "joueur",
+          "note": "Cette personne décrit le soulagement de retrouver le sanctuaire et sa musique familière en descendant par l’ascenseur après des heures difficiles."
         }
       ],
       "id": "dark-souls"
@@ -3243,6 +3698,12 @@
           "by": "Windows Central",
           "type": "analyse",
           "note": "Le guide présente les défis comme un moyen de comparer le comportement de différents avions à l’atterrissage."
+        },
+        {
+          "by": "Forums Microsoft Flight Simulator · avis individuel",
+          "url": "https://forums.flightsimulator.com/t/as-attested-by-many-bug-reports-the-landing-challenges-are-a-total-mess/458947",
+          "type": "joueur",
+          "note": "En 2021, cette personne trouvait déroutant le pictogramme du score de roulage, qu’elle associait à l’écart par rapport à l’axe de piste."
         }
       ],
       "id": "microsoft-flight-simulator"
@@ -3268,6 +3729,12 @@
           "by": "Roguey",
           "type": "communaute",
           "note": "Le guide illustre l’autorisation d’amarrage, la porte bleue des stations et la sélection de l’aire numérotée."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/359320/discussions/0/6660355571253804682/",
+          "type": "joueur",
+          "note": "Cette personne juge très efficace le repère du tableau de bord qui indique si la plateforme attribuée se trouve derrière le vaisseau."
         }
       ],
       "id": "elite-dangerous"
@@ -3330,6 +3797,12 @@
           "by": "World of Tanks Modern Armor",
           "type": "officiel",
           "note": "Le guide de la version console décrit l’usage des ondulations de la crête par les chars légers."
+        },
+        {
+          "by": "Reddit · avis individuel",
+          "url": "https://www.reddit.com/r/WorldofTanks/comments/1ph2ri0/how_to_play_prokhorovka_on_heavy_tank/",
+          "type": "joueur",
+          "note": "Cette personne apprécie la position centrale de Prokhorovka pour surveiller à la fois le passage à niveau et le flanc occidental."
         }
       ],
       "id": "world-of-tanks"
@@ -3355,6 +3828,12 @@
           "by": "Unreal Engine",
           "type": "conception",
           "note": "Le studio détaille l’assemblage de terrains préparés à la main et la destruction indépendante des composants architecturaux."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/784080/discussions/0/565919955802923893/?l=english",
+          "type": "joueur",
+          "note": "Dans le mode Carrière ajouté après la sortie, cette personne se lasse de retrouver les mêmes cartes malgré la variété des machines."
         }
       ],
       "id": "mechwarrior-5-mercenaries"
@@ -3380,6 +3859,12 @@
           "by": "TechRadar",
           "type": "analyse",
           "note": "Le guide montre comment les plaques bleues signalent les trajectoires rapides et évoque les plaques disposées par paires."
+        },
+        {
+          "by": "GamesRadar+",
+          "url": "https://www.gamesradar.com/wipeout-omega-collection-review/",
+          "type": "critique",
+          "note": "La critique souligne la sensation de vitesse produite par l’enchaînement des accélérateurs et des chicanes serrées devant un paysage urbain qui défile."
         }
       ],
       "id": "wipeout-omega-collection"
@@ -3405,6 +3890,12 @@
           "by": "Push Square",
           "type": "analyse",
           "note": "Le guide localise la cassette dans la pièce haute et confirme son accès depuis chaque côté de la rampe."
+        },
+        {
+          "by": "Shacknews",
+          "url": "https://www.shacknews.com/article/120498/tony-hawks-pro-skater-1-2-best-and-worst-levels",
+          "type": "critique",
+          "note": "La critique retrouve le frisson du jeu original en franchissant le half-pipe et en brisant la vitre pour atteindre la cassette de Warehouse."
         }
       ],
       "id": "tony-hawks-pro-skater-1-2"
@@ -3541,6 +4032,12 @@
           "by": "Manuel du jeu",
           "type": "officiel",
           "note": "Présente l’organisation des modules et le coût des erreurs."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/341800/discussions/0/483367798500376667/",
+          "type": "joueur",
+          "note": "Dans le rôle d’expert, cette personne apprécie de pouvoir barrer les étapes sur une copie du manuel pour reprendre après une interruption."
         }
       ],
       "id": "keep-talking-and-nobody-explodes"
@@ -3566,6 +4063,12 @@
           "by": "PC Gamer",
           "type": "critique",
           "note": "Décrit le décalage entre huit salles fonctionnelles et deux membres d’équipage."
+        },
+        {
+          "url": "https://www.loversinadangerousspacetime.com/",
+          "by": "Asteroid Base",
+          "type": "officiel",
+          "note": "Présente les déplacements des équipiers entre moteurs, boucliers et armes."
         }
       ],
       "id": "lovers-in-a-dangerous-spacetime"
@@ -3591,6 +4094,12 @@
           "by": "House House dans Game Developer",
           "type": "conception",
           "note": "Explique les motivations des personnages et les premiers essais de vol d’objets."
+        },
+        {
+          "by": "Game Informer",
+          "url": "https://gameinformer.com/review/untitled-goose-game/untitled-goose-game-review-the-joys-of-goosing-around",
+          "type": "critique",
+          "note": "La critique trouve les poursuites amusantes mais se lasse de répéter les mêmes vols, déplacements d’objets et fuites en fin de partie."
         }
       ],
       "id": "untitled-goose-game"
@@ -3616,6 +4125,12 @@
           "by": "PC Gamer",
           "type": "critique",
           "note": "Décompose le trajet du lait et les difficultés de manipulation."
+        },
+        {
+          "url": "https://store.steampowered.com/app/224480/",
+          "by": "Young Horses · Steam",
+          "type": "officiel",
+          "note": "Présente la difficulté à maîtriser les membres et leur partage possible en coopération."
         }
       ],
       "id": "octodad-dadliest-catch"
@@ -3641,6 +4156,12 @@
           "by": "Psyonix",
           "type": "conception",
           "note": "Explique la recherche de règles et d’interactions cohérentes en compétition."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/252950/discussions/0/154644045356797914/",
+          "type": "joueur",
+          "note": "En 2016, cette personne acceptait Starbase ARC et Wasteland en partie rapide mais refusait que ces arènes influencent son classement."
         }
       ],
       "id": "rocket-league"
@@ -3666,6 +4187,12 @@
           "by": "GamesRadar+",
           "type": "critique",
           "note": "Décrit la croissance progressive et la taille cible chronométrée."
+        },
+        {
+          "url": "https://store.steampowered.com/app/848350/",
+          "by": "Bandai Namco · Steam",
+          "type": "officiel",
+          "note": "L’édition REROLL reprend la croissance de la boule par ramassage."
         }
       ],
       "id": "katamari-damacy"
@@ -3697,6 +4224,12 @@
           "by": "Beat Saber Modding Group",
           "type": "communaute",
           "note": "Propose des ressources de création et de vérification des cartes."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/620980/discussions/0/2284960483096630519/",
+          "type": "joueur",
+          "note": "Cette personne trouve naturel d’enchaîner une coupe descendante et une remontée dans le prolongement du geste, même à grande vitesse."
         }
       ],
       "id": "beat-saber"
@@ -3728,6 +4261,12 @@
           "by": "Drool · PlayStation Blog",
           "type": "officiel",
           "note": "Présente les gestes de base et leur combinaison."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/356400/discussions/0/2568689796948788406/",
+          "type": "joueur",
+          "note": "Au niveau 3-2, cette personne échoue systématiquement aux deux premiers virages malgré ses tentatives de combiner la direction et le bouton d’action."
         }
       ],
       "id": "thumper"
@@ -3759,6 +4298,12 @@
           "by": "Unreal Engine · Tango Gameworks",
           "type": "conception",
           "note": "Présente la conception du jeu d’action rythmique et sa direction artistique."
+        },
+        {
+          "by": "Shacknews",
+          "url": "https://www.shacknews.com/article/134104/hi-fi-rush-review-score",
+          "type": "critique",
+          "note": "La critique apprécie les animations du décor qui, avec les vibrations et les repères sonores, aident à garder le rythme."
         }
       ],
       "id": "hi-fi-rush"
@@ -3821,6 +4366,12 @@
           "by": "PlayStation Blog",
           "type": "conception",
           "note": "Présente la genèse du contenu additionnel Area X."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/id/endyo/recommended/636450",
+          "type": "joueur",
+          "note": "Sur PC, le vol libre d’Area X lui donne l’impression de redécouvrir Rez, malgré des commandes par défaut peu naturelles."
         }
       ],
       "id": "rez-infinite"
@@ -3877,6 +4428,12 @@
           "by": "Treasure · Steam",
           "type": "officiel",
           "note": "Documente l’absorption par changement de polarité et les bonus de chaîne."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/id/Stoneth/recommended/253750",
+          "type": "joueur",
+          "note": "Sur PC, cette personne apprécie l’absorption des tirs de même couleur et trouve le défi assez équitable pour avoir envie de recommencer."
         }
       ],
       "id": "ikaruga"
@@ -3902,6 +4459,12 @@
           "by": "PlayStation LifeStyle",
           "type": "critique",
           "note": "Décrit l’accélération puis le ralentissement associés au décor animé."
+        },
+        {
+          "url": "https://tetriseffect.game/",
+          "by": "Enhance",
+          "type": "officiel",
+          "note": "La présentation de Connected situe le mode Voyage et sa traversée de 32 tableaux."
         }
       ],
       "id": "tetris-effect"
@@ -3933,6 +4496,12 @@
           "by": "Nintendo",
           "type": "officiel",
           "note": "Présente le déplacement et les combats en rythme."
+        },
+        {
+          "by": "Forum Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/247080/discussions/0/620712364022785980/",
+          "type": "joueur",
+          "note": "Cette personne peine à anticiper les déplacements des chauves-souris et perd le fil quand un second ennemi réclame son attention."
         }
       ],
       "id": "crypt-of-the-necrodancer"
@@ -3958,6 +4527,12 @@
           "by": "Nintendo France",
           "type": "officiel",
           "note": "Présente les gestes et la variété de plus de deux cents microjeux."
+        },
+        {
+          "by": "Nintendo Life",
+          "url": "https://www.nintendolife.com/reviews/nintendo-switch/warioware-move-it",
+          "type": "critique",
+          "note": "La critique s’amuse du contraste entre la présentation très solennelle de chaque posture et le geste absurde qui suit aussitôt."
         }
       ],
       "id": "warioware-move-it"
@@ -4014,6 +4589,12 @@
           "by": "PC Gamer",
           "type": "critique",
           "note": "Décrit la collecte des termes et le changement de vue pour reconstituer les faits."
+        },
+        {
+          "url": "https://store.steampowered.com/app/1677770/",
+          "by": "Color Gray Games · Steam",
+          "type": "officiel",
+          "note": "Présente les douze chapitres et le principe de reconstitution par texte à compléter."
         }
       ],
       "id": "the-case-of-the-golden-idol"
@@ -4039,6 +4620,12 @@
           "by": "PC Gamer",
           "type": "critique",
           "note": "Souligne l’intérêt de repérer des erreurs dans des documents en apparence routiniers."
+        },
+        {
+          "url": "https://papersplea.se/presskit/",
+          "by": "Lucas Pope",
+          "type": "officiel",
+          "note": "Le dossier de presse présente les pièces fournies et les outils d’inspection du guichet."
         }
       ],
       "id": "papers-please"
@@ -4132,6 +4719,12 @@
           "by": "PC Gamer",
           "type": "critique",
           "note": "Relève l’épuisement continu de la réserve et la défense des accès."
+        },
+        {
+          "url": "https://store.steampowered.com/app/319510/",
+          "by": "Scott Cawthon · Steam",
+          "type": "officiel",
+          "note": "Décrit le lien entre épuisement de l’énergie et perte des portes et de la lumière."
         }
       ],
       "id": "five-nights-at-freddys"
@@ -4157,6 +4750,12 @@
           "by": "That Shelf · Davey Wreden",
           "type": "conception",
           "note": "Le créateur situe le point de départ du jeu dans cette alternative."
+        },
+        {
+          "by": "Ars Technica",
+          "url": "https://arstechnica.com/gaming/2013/10/the-stanley-parable-review-you-are-in-a-room-there-are-two-doors/",
+          "type": "critique",
+          "note": "Dès les deux portes, la critique apprécie la simplicité du choix qui permet de contrarier le narrateur sans résoudre une énigme."
         }
       ],
       "id": "the-stanley-parable"
@@ -4182,6 +4781,12 @@
           "by": "inkle",
           "type": "officiel",
           "note": "Présente les transports, la diversité des itinéraires et le délai du voyage."
+        },
+        {
+          "by": "Pocket Gamer",
+          "url": "https://www.pocketgamer.com/80-days/review/",
+          "type": "critique",
+          "note": "Le critique apprécie de pouvoir refaire le voyage pour découvrir d’autres villes et éprouver les conséquences des choix écartés au premier passage."
         }
       ],
       "id": "80-days"
@@ -4337,6 +4942,12 @@
           "by": "Unreal Engine",
           "type": "conception",
           "note": "Décrit les arches, les espaces à ranimer et la progression aquatique."
+        },
+        {
+          "by": "Push Square",
+          "url": "https://www.pushsquare.com/reviews/ps4/abzu",
+          "type": "critique",
+          "note": "La critique trouve particulièrement évocateurs le mouvement des bancs traversés à la nage et les nuages de sable soulevés au passage."
         }
       ],
       "id": "abzu"
@@ -4368,6 +4979,12 @@
           "by": "PocketGamer.biz",
           "type": "conception",
           "note": "Raconte les arbitrages d’élégance dans la sélection des niveaux."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/id/Synikx/recommended/1927720",
+          "type": "joueur",
+          "note": "Dans la Panoramic Edition sur PC, la rotation du décor pour former un pont lui paraît inventive malgré le peu d’actions disponibles."
         }
       ],
       "id": "monument-valley"
@@ -4399,6 +5016,12 @@
           "by": "Annapurna Interactive · Steam",
           "type": "officiel",
           "note": "Présente l’agencement et la combinaison des cases."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/id/davekyubey/recommended/557600",
+          "type": "joueur",
+          "note": "Les raccords entre images lui ont procuré de beaux déclics, mais les essais successifs suffisent souvent à ses yeux pour trouver la solution."
         }
       ],
       "id": "gorogoa"
@@ -4424,6 +5047,12 @@
           "by": "Videocult · PlayStation Blog",
           "type": "conception",
           "note": "Décrit l’activité autonome des espèces à la recherche de nourriture et d’abri."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/id/Screen_Lady/recommended/312520/",
+          "type": "joueur",
+          "note": "Cette personne apprécie que les créatures poursuivent leur activité hors écran et imagine un lézard la traquant sur plusieurs tableaux."
         }
       ],
       "id": "rain-world"
@@ -4455,6 +5084,12 @@
           "by": "Game Maker’s Toolkit",
           "type": "analyse",
           "note": "Examine l’équilibre entre contenu écrit et génération dans la série."
+        },
+        {
+          "by": "GamesBeat",
+          "url": "https://gamesbeat.com/indie-game-review-spelunky/",
+          "type": "critique",
+          "note": "Dans son essai de la version gratuite en 2009, le critique raconte avec plaisir comment un piège a écrasé l’araignée bloquant la sortie."
         }
       ],
       "id": "spelunky"
@@ -4517,6 +5152,12 @@
           "by": "Capcom · manuel en ligne",
           "type": "officiel",
           "note": "Décrit l’examen des traces et le guidage progressif des grands monstres."
+        },
+        {
+          "by": "Forum Steam · avis individuel",
+          "url": "https://steamcommunity.com/app/582010/discussions/0/1696095261002504214/",
+          "type": "joueur",
+          "note": "Cette personne voudrait désactiver les insectes guides, car leur éclat vert encombre la vue et désigne des destinations déjà évidentes."
         }
       ],
       "id": "monster-hunter-world"
@@ -4604,6 +5245,12 @@
           "by": "PC Gamer",
           "type": "critique",
           "note": "Relève le rythme jour et nuit et apprécie la variété des activités."
+        },
+        {
+          "url": "https://store.steampowered.com/app/1868140/",
+          "by": "MINTROCKET · Steam",
+          "type": "officiel",
+          "note": "Décrit la pêche dans le Trou Bleu et la gestion du restaurant le soir."
         }
       ],
       "id": "dave-the-diver"
@@ -4629,6 +5276,12 @@
           "by": "Thinky Games",
           "type": "analyse",
           "note": "Présente la croissance, les formes corporelles et les obstacles sur grille."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/id/macwh/recommended/357300",
+          "type": "joueur",
+          "note": "Dans ces puzzles où la queue grandissante devient un obstacle, cette personne apprécie l’ingéniosité des niveaux mais juge certaines solutions inutilement complexes."
         }
       ],
       "id": "snakebird"
@@ -4654,6 +5307,12 @@
           "by": "Jackbox Games",
           "type": "officiel",
           "note": "Explique les sujets, le dessin sans gomme et les propositions anonymes."
+        },
+        {
+          "by": "SideQuesting",
+          "url": "https://www.sidequesting.com/2014/12/the-jackbox-party-pack-review/",
+          "type": "critique",
+          "note": "Lors d’une soirée sur le premier Jackbox Party Pack, la rédaction apprécie que la vitesse du dessin réduise l’écart entre novices et artistes."
         }
       ],
       "id": "drawful"
@@ -4679,6 +5338,12 @@
           "by": "Play Nintendo",
           "type": "officiel",
           "note": "Présente les cases événement et les fraises de Peach’s Birthday Cake."
+        },
+        {
+          "by": "GameFAQs · avis individuel",
+          "url": "https://gamefaqs.gamespot.com/boards/323655-mario-party-superstars/79744085",
+          "type": "joueur",
+          "note": "Face à des adversaires de niveau Master sur le gâteau, cette personne s’étonne de voir les vols d’étoiles par les plantes bouleverser si souvent le classement."
         }
       ],
       "id": "mario-party-superstars"
@@ -4704,9 +5369,664 @@
           "by": "Game Developer",
           "type": "conception",
           "note": "Décrit la création de puzzles fondés sur la manipulation de mots et de règles."
+        },
+        {
+          "by": "Steam · avis individuel",
+          "url": "https://steamcommunity.com/id/Sv_Prolivije/recommended/736260",
+          "type": "joueur",
+          "note": "Cette personne apprécie que les nouveaux mots soient introduits progressivement et que chaque objet de la salle semble contribuer à la solution."
         }
       ],
       "id": "baba-is-you"
+    },
+    {
+      "id": "inscryption",
+      "game": "Inscryption",
+      "year": 2021,
+      "genres": [
+        "cartes",
+        "escape-game",
+        "horreur"
+      ],
+      "scene": "Le livret de règles de la cabane",
+      "design": "Dans le premier acte, le livret d’une partie de cartes contient aussi un indice qui sert à résoudre une énigme de la pièce.",
+      "appeal": "Trouver dans la cabane une carte à ajouter au paquet peut donner envie de quitter la table pour résoudre la prochaine énigme.",
+      "art": "Garder le livre accessible depuis le siège. Rappeler une forme de la page sur un objet manipulable à l’écart de la table.",
+      "transfer": "Donner une fonction d’enquête à un support de règles déjà utile. Faire revenir le résultat de la fouille sur le plateau sans effacer le tour en cours.",
+      "test": "Interrompre une manche et revenir après la découverte. Vérifier la main, les coûts déjà payés et le nouvel usage compris du livret.",
+      "trap": "Une information obligatoire dans une page jusque-là purement décorative sera prise pour un oubli de tutoriel.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1092790/",
+          "by": "Daniel Mullins Games · Steam",
+          "type": "officiel",
+          "note": "Présente le croisement entre construction de deck, énigmes et horreur."
+        },
+        {
+          "url": "https://www.pcgamer.com/inscryption-review/",
+          "by": "PC Gamer",
+          "type": "critique",
+          "note": "Décrit le gain d’une carte et déplore que les deux progressions puissent se bloquer mutuellement."
+        }
+      ]
+    },
+    {
+      "id": "powerwash-simulator",
+      "game": "PowerWash Simulator",
+      "year": 2022,
+      "genres": [
+        "simulation",
+        "entretien",
+        "observation"
+      ],
+      "scene": "La dernière surface à nettoyer",
+      "design": "Les parties nettoyées reçoivent une confirmation distincte. Un repérage temporaire aide à trouver les traces restantes.",
+      "appeal": "Voir émerger la matière d’origine permet de mesurer le progrès à l’œil. Un son peut donner une ponctuation à une opération longue.",
+      "art": "Rendre les limites des pièces visibles par un joint ou une variation de matière, y compris derrière le mobilier.",
+      "transfer": "Diviser le chantier par éléments fonctionnels. Prévoir un moyen de localiser les derniers fragments sans révéler immédiatement tout le travail.",
+      "test": "Chronométrer les derniers pourcents du chantier et compter les activations de l’aide. Rechercher les surfaces inaccessibles depuis une position normale.",
+      "trap": "Une trace cachée sous un objet fixe peut occuper plus de temps que toutes les surfaces principales.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/news/app/1290000/view/4588693747026283654",
+          "by": "FuturLab",
+          "type": "conception",
+          "note": "Le journal de développement explique le réglage de la durée du repérage de la saleté."
+        },
+        {
+          "url": "https://www.pushsquare.com/reviews/ps5/powerwash-simulator",
+          "by": "Push Square",
+          "type": "critique",
+          "note": "Identifie la satisfaction procurée par le contraste retrouvé et le signal de fin d’un objet."
+        }
+      ]
+    },
+    {
+      "id": "hardspace-shipbreaker",
+      "game": "Hardspace: Shipbreaker",
+      "year": 2022,
+      "genres": [
+        "spatial",
+        "simulation",
+        "destruction"
+      ],
+      "scene": "Le démontage d’une coque pressurisée",
+      "design": "La position des attaches et la pression intérieure changent l’ordre dans lequel on peut libérer puis déplacer les pièces.",
+      "appeal": "Le joueur commence à reconnaître une logique de construction et peut planifier une intervention plus efficace sur une structure familière.",
+      "art": "Différencier les raccords structurels, les panneaux et les conduites. Donner un repère d’orientation stable en apesanteur.",
+      "transfer": "Construire un module avec deux ordres de démontage et un espace où faire pivoter le volume libéré. Garder une sortie identifiable après séparation.",
+      "test": "Retirer les mêmes modules dans deux ordres. Comparer les pièces récupérables, les collisions et les accès qui subsistent dans la simulation.",
+      "trap": "Une paroi déclarée amovible dont la collision persiste rend le raisonnement spatial inutile.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1161580/",
+          "by": "Blackbird Interactive · Steam",
+          "type": "officiel",
+          "note": "Présente la séparation des matériaux et le déplacement des pièces à récupérer."
+        },
+        {
+          "url": "https://www.pcgamer.com/hardspace-shipbreaker-review/",
+          "by": "PC Gamer",
+          "type": "critique",
+          "note": "Décrit la maîtrise des attaches, de la décompression et du déplacement de plaques lourdes."
+        }
+      ]
+    },
+    {
+      "id": "neon-white",
+      "game": "Neon White",
+      "year": 2022,
+      "genres": [
+        "fps",
+        "cartes",
+        "contre-la-montre"
+      ],
+      "scene": "La carte qui sert à tirer ou à franchir un vide",
+      "design": "Une carte peut servir d’arme ou être défaussée pour obtenir un déplacement particulier. Dépenser la carte change donc le trajet disponible.",
+      "appeal": "Une seconde lecture du niveau fait émerger des raccourcis à partir des outils que l’on utilisait d’abord pour combattre.",
+      "art": "Aligner la silhouette d’une corniche avec le lieu de prise de la carte. Garder une trajectoire ordinaire visible derrière le détour technique.",
+      "transfer": "Proposer un trajet de base et une coupe qui consomme une ressource également utile au combat. Placer un moyen de reprise après une dépense prématurée.",
+      "test": "Rejouer en utilisant la carte dès sa découverte puis en la réservant. Mesurer l’écart de temps et vérifier que les deux trajectoires se terminent.",
+      "trap": "Une défausse obligatoire que rien n’annonce transforme une optimisation séduisante en recommencement imposé.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1533420/",
+          "by": "Angel Matrix · Steam",
+          "type": "officiel",
+          "note": "Présente les usages offensifs et de déplacement des cartes."
+        },
+        {
+          "url": "https://gameinformer.com/review/neon-white/holy-hell",
+          "by": "Game Informer",
+          "type": "critique",
+          "note": "Détaille les différents vecteurs de déplacement selon la carte sacrifiée."
+        }
+      ]
+    },
+    {
+      "id": "pacific-drive",
+      "game": "Pacific Drive",
+      "year": 2024,
+      "genres": [
+        "vehicule",
+        "survie",
+        "extraction"
+      ],
+      "scene": "L’expédition entre deux passages au garage",
+      "design": "La voiture rassemble les conséquences de la sortie. Les éléments récupérés dans la zone servent aux réparations et améliorations au retour.",
+      "appeal": "Revoir au garage une pièce endommagée pendant le trajet donne une histoire personnelle au véhicule.",
+      "art": "Donner à la carrosserie un langage de dommages reconnaissable depuis le siège et depuis l’établi. Garder une place de retour familière.",
+      "transfer": "Faire survivre un dommage identifiable à la transition entre exploration et atelier. Permettre un prochain départ viable même après une sortie peu rentable.",
+      "test": "Rentrer avec une pièce abîmée puis avec la même pièce intacte. Comparer les tâches de remise en état et l’itinéraire prévu au départ suivant.",
+      "trap": "Des réparations identiques après chaque sortie peuvent faire du garage une taxe répétitive.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1458140/",
+          "by": "Ironwood Studios · Steam",
+          "type": "officiel",
+          "note": "Relie les dangers de la zone à la réparation et à l’amélioration du véhicule au garage."
+        },
+        {
+          "url": "https://www.gamesradar.com/pacific-drive-review/",
+          "by": "GamesRadar+",
+          "type": "critique",
+          "note": "Apprécie les améliorations de la voiture mais relève la difficulté à mi-parcours et des dangers imprévisibles."
+        }
+      ]
+    },
+    {
+      "id": "splatoon-3",
+      "game": "Splatoon 3",
+      "year": 2022,
+      "genres": [
+        "tir-troisieme-personne",
+        "territoire",
+        "competitif"
+      ],
+      "scene": "La reconquête du sol dans Guerre de territoire",
+      "design": "L’encre alliée accélère la nage et permet de refaire sa réserve. Peindre le sol modifie à la fois le score du mode et les trajets.",
+      "appeal": "Même sans gagner un duel, on peut ouvrir une nouvelle approche à son équipe.",
+      "art": "Rendre l’appartenance d’une surface lisible depuis un promontoire et au ras du sol. Ajouter des signes de bord aux différences de couleur.",
+      "transfer": "Concevoir un sol dont l’état change la mobilité. Ajouter un itinéraire de secours pour éviter de condamner le retour d’une équipe en difficulté.",
+      "test": "Comparer le temps d’accès au centre pour les deux camps avant puis après perte du secteur médian. Essayer de reprendre une aile sans victoire frontale.",
+      "trap": "Un avantage de vitesse cumulatif sur la seule voie de sortie peut empêcher toute reconquête.",
+      "sources": [
+        {
+          "url": "https://splatoon.nintendo.com/en/gameplay/",
+          "by": "Nintendo",
+          "type": "officiel",
+          "note": "Explique la nage, le franchissement et la recharge dans l’encre de son équipe."
+        },
+        {
+          "url": "https://gameinformer.com/review/splatoon-3/multicolored-mayhem",
+          "by": "Game Informer",
+          "type": "critique",
+          "note": "Décrit la couverture de la carte et relève les effets de la rotation des terrains."
+        }
+      ]
+    },
+    {
+      "id": "into-the-radius-vr",
+      "game": "Into the Radius VR",
+      "year": 2020,
+      "genres": [
+        "vr",
+        "survie",
+        "inventaire"
+      ],
+      "scene": "Le sac à dos et la préparation des chargeurs",
+      "design": "La préparation du matériel passe par des manipulations manuelles. Sur Quest 2, le test de 2022 décrit des saisies difficiles lorsque les objets du sac se chevauchent.",
+      "appeal": "Une organisation préparée au calme peut faire la différence quand il faut retrouver un objet rapidement.",
+      "art": "Découper le rangement en prises distinctes par leur forme. Afficher la main qui va saisir un objet avant de masquer celui-ci.",
+      "transfer": "Séparer le rangement fréquent de la réserve. Prévoir un accès équivalent pour les deux mains et une position assise.",
+      "test": "Remplir le sac puis chercher trois objets dans deux ordres. Compter les saisies voisines, les reprises et les pertes de suivi.",
+      "trap": "Une grande capacité théorique ne sert à rien si plusieurs volumes de préhension se recouvrent.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1012790/",
+          "by": "CM Games · Steam",
+          "type": "officiel",
+          "note": "Décrit les interactions manuelles et la préparation des chargeurs."
+        },
+        {
+          "url": "https://roadtovr.com/into-the-radius-quest-2-review/",
+          "by": "Road to VR",
+          "type": "critique",
+          "note": "Le test sur Quest 2 relève la difficulté de saisir les objets superposés dans le sac."
+        }
+      ]
+    },
+    {
+      "id": "against-the-storm",
+      "game": "Against the Storm",
+      "year": 2023,
+      "genres": [
+        "construction",
+        "colonie",
+        "roguelite"
+      ],
+      "scene": "L’ouverture des clairières dangereuses",
+      "design": "Une clairière promet des ressources mais peut révéler un événement exigeant des moyens d’intervention. L’ouverture modifie les priorités du village.",
+      "appeal": "L’expansion devient un pari que le joueur peut préparer, même si le contenu exact reste inconnu.",
+      "art": "Faire lire la classe de danger sur la lisière sans montrer les ressources précises du centre.",
+      "transfer": "Préparer deux fronts d’expansion avec des coûts logistiques distincts et une occasion de constituer une réserve avant ouverture.",
+      "test": "Ouvrir tôt puis tard sur la même graine. Mesurer le transport jusqu’au site et les commandes que l’on doit différer pour intervenir.",
+      "trap": "Si la résolution exige un matériau dont aucune source n’est accessible, le risque annoncé devient une loterie.",
+      "sources": [
+        {
+          "url": "https://wiki.hoodedhorse.com/Against_the_Storm/Glades",
+          "by": "Hooded Horse · wiki du jeu",
+          "type": "officiel",
+          "note": "Distingue les découvertes et les événements de clairières et décrit des moyens de préparation."
+        },
+        {
+          "url": "https://www.gamewatcher.com/against-the-storm/review",
+          "by": "GameWatcher",
+          "type": "critique",
+          "note": "Lors du test de l’accès anticipé en 2022, la critique relie la taille de la clairière, les ressources et le danger."
+        }
+      ]
+    },
+    {
+      "id": "tunic",
+      "game": "TUNIC",
+      "year": 2022,
+      "genres": [
+        "exploration",
+        "enigme",
+        "metroidvania"
+      ],
+      "scene": "Les pages retrouvées du manuel",
+      "design": "Le livret s’assemble au fil des découvertes. Les pages consultables et agrandissables contiennent des informations sur un monde déjà parcouru.",
+      "appeal": "Revoir un chemin familier à la lumière d’un dessin permet d’éprouver un progrès de compréhension.",
+      "art": "Dessiner une forme distinctive dans le paysage et conserver son orientation sur l’illustration qui l’explique.",
+      "transfer": "Montrer d’abord un obstacle qu’on peut contourner. Plus loin, donner une information permettant d’utiliser une possibilité déjà présente.",
+      "test": "Après la découverte, demander où retourner et pourquoi. Vérifier qu’aucun changement caché d’équipement n’est nécessaire à la solution attendue.",
+      "trap": "Une page qui réclame un zoom indisponible sur petit écran transforme une déduction en test d’acuité.",
+      "sources": [
+        {
+          "url": "https://blog.playstation.com/2022/09/21/the-creation-of-tunics-invaluable-in-game-manual/",
+          "by": "Andrew Shouldice · PlayStation Blog",
+          "type": "conception",
+          "note": "Le créateur explique le rôle et la fabrication du manuel intégré."
+        },
+        {
+          "url": "https://www.pockettactics.com/tunic/review",
+          "by": "Pocket Tactics",
+          "type": "critique",
+          "note": "Remarque l’attention graphique donnée aux pages collectées et à leur examen en détail."
+        }
+      ]
+    },
+    {
+      "id": "a-short-hike",
+      "game": "A Short Hike",
+      "year": 2019,
+      "genres": [
+        "monde-ouvert",
+        "escalade",
+        "contemplation"
+      ],
+      "scene": "La montée vers le sommet de Hawk Peak",
+      "design": "Le sommet donne un but stable. Les plumes collectées augmentent les possibilités de saut et d’ascension sur les trajets qui y conduisent.",
+      "appeal": "S’écarter du chemin principal peut redonner de l’élan à la prochaine tentative de montée.",
+      "art": "Laisser revoir le sommet depuis les détours et cadrer un replat proche avant chaque montée longue.",
+      "transfer": "Installer un gain d’autonomie sur une branche latérale et une occasion immédiate de l’essayer pour rejoindre la montée principale.",
+      "test": "Comparer la montée avec le minimum de ressources puis après deux détours. Observer les raccourcis découverts et les retours inutiles.",
+      "trap": "Un détour obligatoire annoncé comme facultatif peut laisser les joueurs chercher en vain la suite directe.",
+      "sources": [
+        {
+          "url": "https://www.ashorthike.com/",
+          "by": "adamgryu",
+          "type": "officiel",
+          "note": "Situe les chemins balisés et l’exploration libre autour de l’objectif du sommet."
+        },
+        {
+          "url": "https://www.gamespew.com/2021/11/a-short-hike-review/",
+          "by": "GameSpew",
+          "type": "critique",
+          "note": "Précise comment la collecte de plumes facilite saut et escalade."
+        }
+      ]
+    },
+    {
+      "id": "void-crew",
+      "game": "Void Crew",
+      "year": 2024,
+      "genres": [
+        "spatial",
+        "cooperation",
+        "simulation"
+      ],
+      "scene": "Les affectations à bord pendant une avarie",
+      "design": "Pendant que certains membres assurent pilotage et tir, les avaries exigent des interventions à bord. Les spécialisations rendent certains déplacements plus efficaces.",
+      "appeal": "Le trajet d’un équipier qui traverse le vaisseau pour intervenir devient une partie de la manœuvre collective.",
+      "art": "Garder les accès techniques visibles depuis la coursive principale. Afficher l’état du poste que l’on vient de quitter.",
+      "transfer": "Placer deux commandes régulièrement utilisées sur un trajet court et réserver une réparation plus éloignée à un moment annoncé au groupe.",
+      "test": "Simuler la même panne avec l’effectif minimal et maximal. Mesurer la durée sans pilote et la première possibilité de relève.",
+      "trap": "Un incident qui exige simultanément tous les spécialistes bloque les petites équipes.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1063420/",
+          "by": "Hutlihut Games · Steam",
+          "type": "officiel",
+          "note": "Présente le pilotage, les tourelles et les réparations d’urgence à bord."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/action/void-crew-review/",
+          "by": "PC Gamer",
+          "type": "critique",
+          "note": "L’ingénieur court et répare plus vite, au point de réduire le rôle du récupérateur lors des brèches."
+        }
+      ]
+    },
+    {
+      "id": "chants-of-sennaar",
+      "game": "Chants of Sennaar",
+      "year": 2023,
+      "genres": [
+        "enquete",
+        "langage",
+        "puzzle"
+      ],
+      "scene": "Les inscriptions qui expliquent un lieu",
+      "design": "Les signes aperçus sur les panneaux et dans le carnet prennent sens en comparant plusieurs contextes. Leur compréhension change la lecture du chemin.",
+      "appeal": "Un symbole jusque-là opaque devient une compétence de navigation que le joueur emporte vers le secteur suivant.",
+      "art": "Répéter le même signe sur deux objets de silhouettes différentes mais de fonction commune. Prévoir un agrandissement du carnet.",
+      "transfer": "Construire une première occurrence observable en action, une seconde qui lève un doute et une troisième qui demande de choisir un accès.",
+      "test": "Demander une traduction provisoire, puis montrer un contre-exemple et noter si le joueur corrige son hypothèse sans aide externe.",
+      "trap": "Répéter le mot dans trois scènes identiques renforce aussi bien une erreur que la bonne interprétation.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1931770/",
+          "by": "Rundisc · Steam",
+          "type": "officiel",
+          "note": "Présente le déchiffrage de langues à partir d’indices et de l’observation."
+        },
+        {
+          "url": "https://www.slantmagazine.com/games/chants-of-sennaar-review/",
+          "by": "Slant Magazine",
+          "type": "critique",
+          "note": "Relève le rôle des signes affichés et des indices dispersés dans l’espace."
+        }
+      ]
+    },
+    {
+      "id": "rhythm-doctor",
+      "game": "Rhythm Doctor",
+      "year": 2025,
+      "genres": [
+        "rythme",
+        "reflexes",
+        "boss"
+      ],
+      "scene": "Le septième temps et la perturbation des repères",
+      "design": "La règle initiale demande une entrée sur le septième temps. Des perturbations éprouvent ensuite la capacité à conserver la cadence avec une seule commande.",
+      "appeal": "Le geste reste familier tandis que la difficulté se déplace vers l’anticipation et la concentration.",
+      "art": "Garder une pulsation stable dans une zone calme pendant qu’un autre repère est momentanément perturbé.",
+      "transfer": "Enseigner une série régulière puis altérer une seule source d’information. Préparer une variante sans perturbation visuelle intense.",
+      "test": "Comparer les décalages avant et après perturbation, en distinguant erreurs constantes de calibration et pertes momentanées de cadence.",
+      "trap": "Une latence fixe du périphérique peut passer pour une mauvaise maîtrise de la règle.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/774181/",
+          "by": "7th Beat Games · Steam",
+          "type": "officiel",
+          "note": "Date la version complète de 2025 et présente les interventions des boss sur le rythme."
+        },
+        {
+          "url": "https://www.pcgamer.com/rhythm-doctor-has-the-best-distraction-mechanics-ive-seen-in-any-rhythm-game/",
+          "by": "PC Gamer · aperçu de 2019",
+          "type": "analyse",
+          "note": "Décrit la consigne du septième temps et les distractions pendant le développement."
+        },
+        {
+          "url": "https://www.pcgamer.com/games/rhythm/rhythm-doctor-review/",
+          "by": "PC Gamer",
+          "type": "critique",
+          "note": "Apprécie l’alternance entre situations exceptionnelles et niveaux plus sobres."
+        }
+      ]
+    },
+    {
+      "id": "unrailed",
+      "game": "Unrailed!",
+      "year": 2020,
+      "genres": [
+        "cooperation",
+        "construction",
+        "logistique"
+      ],
+      "scene": "La fabrique de rails en mouvement",
+      "design": "Le groupe collecte des matériaux et les achemine au wagon de fabrication tout en prolongeant une voie que le train continue de parcourir.",
+      "appeal": "La voie déjà posée matérialise la réserve de temps. La valeur d’un raccourci de livraison se voit immédiatement.",
+      "art": "Faire ressortir la fin du rail et garder un couloir lisible autour du wagon de dépôt, même lorsque le train tourne.",
+      "transfer": "Concevoir un détour de collecte et un passage rapide pour le livreur. Garder une tâche locale utile quand le front se déplace.",
+      "test": "Chronométrer un aller-retour à la ressource et la consommation de voie pendant ce cycle. Comparer deux répartitions des rôles.",
+      "trap": "Un goulot bloqué par deux personnages peut rendre la livraison impossible même si la production est suffisante.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1016920/",
+          "by": "Indoor Astronaut · Steam",
+          "type": "officiel",
+          "note": "Présente la construction collective et les mondes générés."
+        },
+        {
+          "url": "https://www.nintendoworldreport.com/review/55152/unrailed-switch-review",
+          "by": "Nintendo World Report",
+          "type": "critique",
+          "note": "Détaille le dépôt des ressources et leur transformation en voie par le wagon."
+        }
+      ]
+    },
+    {
+      "id": "lethal-company",
+      "game": "Lethal Company",
+      "year": 2023,
+      "genres": [
+        "extraction",
+        "cooperation",
+        "horreur"
+      ],
+      "scene": "Le poste de veille du vaisseau, accès anticipé de 2023",
+      "design": "Un membre peut rester au vaisseau pour observer le radar et agir sur des portes à distance, ou accompagner l’expédition en personne.",
+      "appeal": "Le choix d’un poste à distance devient intéressant quand une information reçue à temps peut changer le trajet du groupe.",
+      "art": "Associer chaque porte à un code spatial lisible aussi bien depuis le poste de veille que dans le couloir.",
+      "transfer": "Créer une décision utile à distance et une solution plus lente sur place. Faire confirmer l’effet aux deux extrémités de la liaison.",
+      "test": "Faire la sortie avec puis sans opérateur. Mesurer le délai entre alerte et compréhension et vérifier la possibilité d’extraire le groupe dans les deux cas.",
+      "trap": "Une fonction de veille limitée à regarder les autres jouer finit par exclure la personne assignée au poste.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1966720/",
+          "by": "Zeekerss · Steam",
+          "type": "officiel",
+          "note": "Présente la veille au radar et l’action à distance sur certaines portes."
+        },
+        {
+          "url": "https://steamcommunity.com/id/TheRealAzurii/recommended/1966720/",
+          "by": "Steam · avis individuel",
+          "type": "joueur",
+          "note": "Ce témoignage d’accès anticipé apprécie l’intégration des informations aux moniteurs et aux moyens de communication du jeu."
+        }
+      ]
+    },
+    {
+      "id": "strange-horticulture",
+      "game": "Strange Horticulture",
+      "year": 2022,
+      "genres": [
+        "gestion",
+        "enquete",
+        "observation"
+      ],
+      "scene": "La demande du client devant les étagères",
+      "design": "Les visiteurs donnent parfois le nom d’une plante, parfois des propriétés ou des signes visuels. Le joueur compare ces indices aux spécimens de sa boutique.",
+      "appeal": "L’étalage commence comme une collection d’objets et devient un ensemble de preuves que l’on apprend à classer.",
+      "art": "Distribuer les distinctions utiles entre forme de feuille, disposition des fleurs et profil général. Rendre chaque critère inspectable.",
+      "transfer": "Placer deux candidats proches dont un seul satisfait une deuxième propriété vérifiable dans le registre. Autoriser les annotations personnelles.",
+      "test": "Demander de justifier la sélection avant validation. Retirer la couleur puis vérifier qu’il reste un critère indépendant identifiable.",
+      "trap": "Une description dont le détail décisif est invisible dans la vue d’inspection rend le choix arbitraire.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/news/posts/?enddate=1642774214&feed=steam_community_announcements",
+          "by": "Bad Viking · annonce Steam",
+          "type": "officiel",
+          "note": "Présente la boutique, les clients et la recherche d’espèces."
+        },
+        {
+          "url": "https://www.pcgamer.com/strange-horticulture-review/",
+          "by": "PC Gamer",
+          "type": "critique",
+          "note": "Relève le plaisir d’étudier les plantes en partant de détails très incomplets fournis par les clients."
+        }
+      ]
+    },
+    {
+      "id": "what-the-golf",
+      "game": "WHAT THE GOLF?",
+      "year": 2019,
+      "genres": [
+        "sport",
+        "comedie",
+        "physique"
+      ],
+      "scene": "Le tir qui projette le golfeur",
+      "design": "Le cadrage évoque un tir ordinaire puis l’élément projeté contredit l’attente du joueur. Les terrains suivants renouvellent la règle physique.",
+      "appeal": "La surprise fonctionne parce que la scène a d’abord permis de formuler une prédiction très précise.",
+      "art": "Garder direction, cible et cadrage familiers. Isoler l’élément qui va déjouer la prédiction sur une grande surface calme.",
+      "transfer": "Introduire une anomalie physique sur un essai à faible coût et proposer une seconde situation où il faut en tirer parti.",
+      "test": "Demander ce qui devrait bouger avant le premier essai, puis observer si le joueur peut exploiter la règle au deuxième.",
+      "trap": "Une inversion à chaque geste sans occasion d’apprendre peut faire passer le gag pour une commande défectueuse.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/785790/",
+          "by": "Triband · Steam",
+          "type": "officiel",
+          "note": "Présente la variété de terrains et le détournement physique du golf."
+        },
+        {
+          "url": "https://www.nintendo-master.com/jeux/switch/what-the-golf/test",
+          "by": "Nintendo-Master",
+          "type": "critique",
+          "note": "Le test Switch décrit la surprise d’un des premiers tirs qui projette le golfeur."
+        }
+      ]
+    },
+    {
+      "id": "the-talos-principle-2",
+      "game": "The Talos Principle 2",
+      "year": 2023,
+      "genres": [
+        "puzzle",
+        "grille",
+        "architecture"
+      ],
+      "scene": "Interconnectivité, le convertisseur de faisceaux",
+      "design": "Le convertisseur reçoit deux couleurs et en fournit une troisième. Le lieu doit permettre de comprendre les liaisons et de positionner les appareils.",
+      "appeal": "Un déplacement minime peut rendre cohérente toute une chaîne dont on a déjà compris les règles.",
+      "art": "Permettre de voir simultanément les deux arrivées et la sortie depuis un point haut. Associer une forme à chaque canal.",
+      "transfer": "Construire une première liaison visible puis placer un obstacle qui oblige à repenser la position de l’intermédiaire sans changer la règle.",
+      "test": "Faire tracer les connexions avant manipulation. Vérifier la lisibilité des intersections et la récupération après une mauvaise pose.",
+      "trap": "Si les faisceaux se superposent parfaitement, le joueur peut ignorer qu’une entrée est interrompue.",
+      "sources": [
+        {
+          "url": "https://www.supersoluce.com/soluce/talos-principle-2/interconnectivite",
+          "by": "SuperSoluce",
+          "type": "analyse",
+          "note": "Montre les positions et liaisons successives du convertisseur dans Interconnectivité."
+        },
+        {
+          "url": "https://www.actugaming.net/test-the-talos-principle-2-review-597436/",
+          "by": "ActuGaming",
+          "type": "critique",
+          "note": "Détaille la combinaison de deux couleurs pour produire une troisième et les nouvelles logiques de puzzle."
+        }
+      ]
+    },
+    {
+      "id": "sifu",
+      "game": "Sifu",
+      "year": 2022,
+      "genres": [
+        "combat",
+        "beat-em-up",
+        "progression"
+      ],
+      "scene": "La clé du raccourci dans le premier quartier",
+      "design": "Une clé obtenue dans l’entrepôt donne accès à un raccourci lors d’une nouvelle tentative. L’âge accumulé incite à rejouer les sections coûteuses.",
+      "appeal": "Revenir plus efficace peut donner un objectif précis à la répétition d’un niveau connu.",
+      "art": "Montrer dès l’entrée la porte verrouillée puis rappeler son motif lorsque la clé est obtenue.",
+      "transfer": "Donner un raccourci après la maîtrise d’une séquence. Conserver sur le trajet long une occasion d’apprentissage ou une ressource facultative.",
+      "test": "Comparer le temps jusqu’au passage difficile et les ressources au départ de celui-ci selon la route. Vérifier que la clé persiste après échec.",
+      "trap": "Si seule une performance presque parfaite permet de continuer, le gain de trajet peut ne pas suffire à éviter la lassitude.",
+      "sources": [
+        {
+          "url": "https://progameguides.com/sifu/how-to-replay-levels-in-sifu/",
+          "by": "Pro Game Guides",
+          "type": "analyse",
+          "note": "Décrit la clé de l’entrepôt et la réutilisation d’une voie courte au début du niveau."
+        },
+        {
+          "url": "https://www.videogameschronicle.com/review/sifu/",
+          "by": "Video Games Chronicle",
+          "type": "critique",
+          "note": "Décrit le coût du vieillissement et les raisons de recommencer des passages déjà terminés."
+        }
+      ]
+    },
+    {
+      "id": "viewfinder",
+      "game": "Viewfinder",
+      "year": 2023,
+      "genres": [
+        "puzzle",
+        "perspective",
+        "transformation"
+      ],
+      "scene": "L’insertion d’une photographie dans le décor",
+      "design": "Une image projetée dans la scène prend la perspective choisie et remplace ce qui se trouvait dans son emprise.",
+      "appeal": "Une composition visuelle devient une hypothèse sur le volume où l’on pourra ensuite marcher.",
+      "art": "Distinguer cadre de projection, surfaces conservées et surfaces remplacées. Alléger le fond lors du positionnement.",
+      "transfer": "Créer un relief qui peut devenir un pont depuis un cadrage précis et un obstacle depuis un autre. Fournir une reprise immédiate.",
+      "test": "Poser l’image à deux angles puis tester la marche, les bords et les collisions derrière le cadre. Vérifier le retour à l’état initial.",
+      "trap": "Un raccord visuellement parfait dont la collision bloque les pieds détruit la confiance dans la règle.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/1382070/",
+          "by": "Sad Owl Studios · Steam",
+          "type": "officiel",
+          "note": "Explique la transformation de l’environnement à partir d’images."
+        },
+        {
+          "url": "https://www.pushsquare.com/reviews/ps5/viewfinder",
+          "by": "Push Square",
+          "type": "critique",
+          "note": "Le test décrit le remplacement du volume selon la perspective et regrette le retrait de l’appareil dans certains niveaux."
+        }
+      ]
     }
-  ]
+  ],
+  "aliases": {
+    "batir": "builder city builder jeu de construction gestion tycoon usine logistique",
+    "traversees": "open world monde ouvert openworld exploration monde semi ouvert",
+    "tirs": "shooter fps tps tir premiere personne action",
+    "plateformes": "plateforme 2d 3d platformer metroidvania",
+    "combats": "versus vs baston combat fighting boss",
+    "survie": "survival horror zombie horreur survie extraction",
+    "course": "racing course sports vitesse",
+    "pilotage": "simulation vol aviation pilote tank char vaisseau",
+    "strategie": "rts str strategie tactique 4x tower defense",
+    "cartes": "card game ccg tcg jcc deckbuilder cartes",
+    "boucles": "rogue like rogue lite roguelike roguelite procedural survivor",
+    "rythme": "jeu musical rythmique rythme rhythm arcade",
+    "indices": "detective enquete mystere narration",
+    "puzzles": "puzzle enigme deduction",
+    "equipe": "co op coop equipe cooperation party game multijoueur",
+    "immersif": "vr ar gps realite virtuelle augmentee",
+    "vivant": "chasse peche monstres creatures faune",
+    "composition": "art design beaute paysages decoration",
+    "physique": "physique destruction echelle",
+    "progression": "rpg jdr progression",
+    "hybrides": "hybride crossover modes transition"
+  }
 }

@@ -8,7 +8,9 @@ Un skill en français pour **Codex, Claude Code et les agents qui lisent SKILL.m
 
 ## Étudier des jeux de référence
 
-L’[atlas du level design](.agents/skills/level-design-master/references/corpus.md) confronte **125 jeux** dans **20 familles** autour de **17 problèmes de conception**. Les [fiches sourcées](.agents/skills/level-design-master/assets/corpus.json) distinguent observation, interprétation, composition visuelle, adaptation, essai et risque. Les 247 liens comprennent 46 avis individuels. La sélection sert à formuler des hypothèses vérifiables.
+L’[atlas du level design](.agents/skills/level-design-master/references/corpus.md) confronte **145 jeux** dans **21 familles** autour de **25 problèmes de conception**. Les [fiches sourcées](.agents/skills/level-design-master/assets/corpus.json) distinguent observation, interprétation, composition visuelle, adaptation, essai et risque. Chaque fiche comporte au moins deux liens, dont un retour de presse ou de joueur. Les 345 liens comprennent 80 avis individuels.
+
+La [deuxième édition et ses 20 améliorations](.agents/skills/level-design-master/references/atelier-atlas.md) relie les exemples à **12 mesures avant/après**. Ouvrir l’atelier pour comparer la durée utile, le chevauchement des attaques ou le nombre de caisses par poste, puis produire une consigne fondée sur les valeurs du projet.
 
 Depuis `.agents/skills/level-design-master`, utiliser Python 3.9 ou plus récent, sans paquet supplémentaire.
 
@@ -16,6 +18,7 @@ Depuis `.agents/skills/level-design-master`, utiliser Python 3.9 ou plus récent
 python scripts/corpus.py --html atlas.html
 python scripts/corpus.py --probleme duree --limite 2
 python scripts/corpus.py --famille cartes --probleme choix --json
+python scripts/corpus.py --croiser cartes tirs --probleme choix
 ```
 
 Ouvrir le fichier créé hors ligne. Choisir un problème pour lire une comparaison guidée, ou rapprocher librement deux fiches avec **Comparer avec…**. Le bouton **Préparer une consigne** propose un essai à mener dans le projet. Le jeu ne dépend d’aucun service de l’atlas.

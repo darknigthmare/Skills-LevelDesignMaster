@@ -37,6 +37,43 @@ def sample():
 
 
 class CorpusData(unittest.TestCase):
+    def test_editorial_coverage(self):
+        db = corpus.read()
+        for g in db["games"]:
+            self.assertGreaterEqual(len(g["sources"]), 2, g["id"])
+            self.assertTrue(any(s["type"] in ("critique", "joueur") for s in g["sources"]), g["id"])
+        for topic in db["topics"]:
+            self.assertTrue(topic["duo"].strip(), topic["id"])
+        self.assertIn("factorio", [g["id"] for g in corpus.select(db, query="city builder")])
+
+    def test_cross_selection(self):
+        data = corpus.read()
+        first = corpus.lookup(data["families"], "cartes")
+        second = corpus.lookup(data["families"], "tirs")
+        selection, info = corpus.cross(data, first, second, corpus.lookup(data["topics"], "choix"))
+        self.assertEqual(selection[0]["id"], "neon-white")
+        self.assertIn(selection[0]["id"], info["shared"])
+        self.assertNotEqual(selection[0]["id"], selection[1]["id"])
+        self.assertFalse(info["outside_topic"])
+        with self.assertRaises(ValueError):
+            corpus.cross(data, first, first)
+        unique, other = corpus.cross(data, first, second, dict(games=["marvel-snap"]))
+        self.assertEqual(unique[0]["id"], "marvel-snap")
+        self.assertEqual(other["outside_topic"], [unique[1]["id"]])
+
+    def test_cross_cli(self):
+        args = ["--croiser", "tirs", "cartes"]
+        out = StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(corpus.main(args + ["--json"]), 0)
+        result = json.loads(out.getvalue())
+        self.assertEqual(result["cross"]["families"], ["tirs", "cartes"])
+        self.assertEqual(len(result["games"]), 2)
+        for extra in (["--limite", "1"], ["--genre", "fps"], ["--jeu", "Hades"]):
+            with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as caught:
+                corpus.main(args + extra)
+            self.assertEqual(caught.exception.code, 2)
+
     def test_published_index_and_tools(self):
         db = corpus.read()
         ids = {g["id"] for g in db["games"]}
@@ -231,6 +268,8 @@ class CommandLine(unittest.TestCase):
 class Atlas(unittest.TestCase):
     def test_html_safe_round_trip_and_private_projects(self):
         template = (SKILL / "scripts" / "corpus_view.html").read_text(encoding="utf-8")
+        for token, name in (("@@LAB@@", "atlas_lab.js"), ("@@CONTROLS@@", "atlas_controls.js")):
+            template = template.replace(token, (SKILL / "scripts" / name).read_text(encoding="utf-8"))
         prefix, suffix = template.split("@@CORPUS@@")
         self.assertRegex(prefix, r'<script\b[^>]*type="application/json"[^>]*>\s*$')
         self.assertTrue(suffix.lstrip().startswith("</script>"))

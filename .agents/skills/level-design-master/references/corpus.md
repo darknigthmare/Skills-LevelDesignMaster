@@ -1,10 +1,10 @@
 # Atlas du level design
 
-Utiliser cette collection pour répondre à une question de conception précise. Le [corpus structuré](../assets/corpus.json) rassemble 125 jeux, 20 familles qui se recoupent, 17 comparaisons guidées et 247 liens annotés dont 46 avis individuels. Une fiche examine une situation d’un jeu. L’année correspond à la première sortie complète du jeu ou de l’édition nommée. Les modes ajoutés et les tests ultérieurs peuvent être plus récents.
+Utiliser cette collection pour répondre à une question de conception précise. Le [corpus structuré](../assets/corpus.json) rassemble 145 jeux, 21 familles qui se recoupent, 25 comparaisons guidées et 345 liens annotés dont 80 avis individuels. Une fiche examine une situation d’un jeu. L’année correspond à la sortie complète du jeu ou de l’édition nommée, sauf mention explicite de l’accès anticipé. Les modes et tests peuvent être plus récents. Pour départager des solutions, poursuivre dans l’[atelier comparatif](atelier-atlas.md).
 
 ## Trouver deux exemples en peu de temps
 
-Depuis le dossier du guide, avec [corpus.py](../scripts/corpus.py) et Python 3.9 ou plus récent, sans paquet supplémentaire ni accès réseau. En accès distant, prendre ce script et les données de la même révision. Seul l’export HTML nécessite aussi le [gabarit](../scripts/corpus_view.html).
+Depuis le dossier du guide, avec [corpus.py](../scripts/corpus.py) et Python 3.9 ou plus récent, sans paquet supplémentaire ni accès réseau. En accès distant, prendre ce script et les données de la même révision. Pour l’export HTML, prendre aussi le [gabarit](../scripts/corpus_view.html), les [contrôles](../scripts/atlas_controls.js) et le [moteur des essais](../scripts/atlas_lab.js). Le fichier final contient les trois éléments.
 
 ```sh
 python scripts/corpus.py --liste
@@ -13,6 +13,7 @@ python scripts/corpus.py --probleme decor --source joueur --json
 python scripts/corpus.py --genre fps --probleme menaces
 python scripts/corpus.py --famille course --cherche virage
 python scripts/corpus.py --jeu "Hades" --jeu "MARVEL SNAP"
+python scripts/corpus.py --croiser tirs cartes --probleme choix --json
 python scripts/corpus.py --html atlas.html
 ```
 
@@ -21,6 +22,8 @@ Le mode texte affiche quatre fiches par défaut et conserve l’ordre des titres
 Le fichier HTML est autonome et doit avoir un nom neuf. Comparer des fiches même après avoir changé de filtre. Préparer une consigne puis la relire avant emploi. Les seules connexions nécessaires à la lecture des articles sont les liens ouverts volontairement. Les projets locaux et les noms de dépôts privés ne font pas partie des données du guide.
 
 ## Choisir une question
+
+`--cherche` inclut les synonymes des familles, par exemple `city builder`. `--genre` cible uniquement les étiquettes exactes des fiches. Pour un hybride, `--croiser` sélectionne une référence de chaque famille dans l’ordre demandé. Le diagnostic optionnel donne une priorité et le résultat signale les cas hors diagnostic dans `cross.outside_topic`. Les identifiants dans `cross.shared` appartiennent aux deux familles. Le critère de départage est l’ordre éditorial. Le texte `duo` reste celui du diagnostic complet.
 
 Sans exécuter de script, ouvrir `topics` dans le JSON, lire le champ `duo` et retrouver les deux premiers identifiants de `games` dans les fiches. Le duo reste celui du diagnostic complet même si un filtre supplémentaire restreint la liste. Une intersection vide invite à examiner séparément la famille et le problème. Les outils proposés ont chacun leur format de données. Lire le guide de l’outil et lui fournir les relevés du projet.
 
@@ -43,6 +46,14 @@ Sans exécuter de script, ouvrir `topics` dans le JSON, lire le champ `duo` et r
 | La reprise ou le retour est fastidieux | `retour` | [`checkpoints`](../scripts/checkpoints.py) · [`shortcuts`](../scripts/shortcuts.py) |
 | La règle suivante arrive avant la maîtrise | `apprendre` | [`gates`](../scripts/gates.py) · [`playtests`](../scripts/playtests.py) |
 | L’arène avantage toujours le même camp | `equite` | [`openings`](../scripts/openings.py) · [`cover`](../scripts/cover.py) |
+| Le passage entre deux modes casse la continuité | `transition` | [`streaming`](../scripts/streaming.py) · [`checkpoints`](../scripts/checkpoints.py) |
+| Les étages se confondent ou restent inutiles | `verticalite` | [`storeys`](../scripts/storeys.py) · [`jumps`](../scripts/jumps.py) |
+| Le détour ne vaut pas le trajet | `detour` | [`detours`](../scripts/detours.py) · [`expedition`](../scripts/expedition.py) |
+| Le boss empile des attaques sans faire apprendre | `boss` | [`waves`](../scripts/waves.py) · [`pressure`](../scripts/pressure.py) |
+| Les interactions ratent leur cible | `prise` | [`reach`](../scripts/reach.py) · [`clearance`](../scripts/clearance.py) |
+| Le décor transformé ne change rien au jeu | `surface` | [`scene`](../scripts/scene.py) · [`gates`](../scripts/gates.py) |
+| On a tout collecté sans comprendre le monde | `indices` | [`objectives`](../scripts/objectives.py) · [`choices`](../scripts/choices.py) |
+| La mission mobile devient une simple escorte | `convoi` | [`coop`](../scripts/coop.py) · [`logistics`](../scripts/logistics.py) |
 
 Pour trouver un style, utiliser `--famille`. Les jeux de construction sont dans `batir`, les mondes ouverts dans `traversees`, les jeux de rythme dans `rythme`, les TCG dans `cartes`, les jeux de combat dans `combats`, la géolocalisation et la VR dans `immersif`. Les autres familles figurent dans `--liste`. Pour un hybride, examiner chaque activité et la transition entre elles. Une partie de cartes peut bénéficier de la lisibilité d’une bifurcation de roguelite sans reprendre ses déplacements.
 
@@ -75,4 +86,4 @@ Les chiffres ci-dessous décrivent des situations fictives de travail. Les rempl
 
 La sélection privilégie une situation identifiable et documentée, une décision transférable, une limite connue et la complémentarité entre genres. Elle inclut aussi des contre-exemples. Une critique est un regard éditorial, une déclaration du studio explique une intention, un guide décrit une pratique et un avis individuel décrit une expérience. Deux liens peuvent refléter le même point de vue. Relire les pages avant de citer une affirmation précise et vérifier l’édition concernée.
 
-Pour chaque ajout, renseigner un identifiant stable, l’année, les genres, la situation et les champs `design`, `appeal`, `art`, `transfer`, `test` et `trap`. Annoter chaque URL avec le rôle de la source et le point précis qu’elle soutient. Ajouter la fiche à une famille et à un diagnostic au minimum. Si les deux premiers cas d’un diagnostic changent, réécrire `duo`. Conserver les noms et données de projets privés hors du corpus. Depuis la racine du dépôt, lancer `python -m unittest discover -s tests -p test_corpus.py`. Les tests contrôlent la structure, les filtres et l’export. La pertinence et la disponibilité des liens demandent une vérification éditoriale.
+Pour chaque ajout, renseigner un identifiant stable, l’année, les genres, la situation et les champs `design`, `appeal`, `art`, `transfer`, `test` et `trap`. Documenter une observation avec au moins deux liens distincts, dont un retour de joueur ou une critique de presse. Annoter chaque URL avec le rôle de la source, la version étudiée si nécessaire et le point précis soutenu. Ajouter la fiche à une famille et à un diagnostic au minimum. Si les deux premiers cas d’un diagnostic changent, réécrire `duo`. Conserver les noms et données de projets privés hors du corpus. Depuis la racine du dépôt, lancer `python -m unittest discover -s tests`. La pertinence et la disponibilité des liens demandent une vérification éditoriale.

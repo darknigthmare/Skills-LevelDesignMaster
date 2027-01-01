@@ -37,7 +37,7 @@ nav{padding:18px 0 13px;justify-content:space-between}
 label{min-width:0;color:var(--muted)}
 label input,label select{display:block;width:100%;font:400 15px/1.3 system-ui;margin-top:6px;letter-spacing:normal}
 #projectLabel{display:flex;align-items:center;gap:12px;flex:1}
-#project{max-width:425px;margin:0}
+#project{max-width:335px;margin:0}
 #orientation:empty{display:none}
 #quick{margin-top:13px;gap:7px}
 #quick button{font-size:13px;min-height:31px;padding:4px 11px;background:transparent;border-radius:20px}
@@ -123,16 +123,63 @@ textarea{width:100%;font-size:15px;min-height:42vh;background:#f7f8f2;border:1px
  th,td{font-size:14px;padding:8px}
  label select,label input{font-size:16px;padding:8px}
 }
+body.lab #browse,body.lab #stats,body.lab #map{display:none}
+body.lab header>div{padding-block:14px}
+body.lab h1{font-size:30px;margin:6px 0}
+body.lab header .caption{display:none}
+#measure{padding-block:20px 34px}
+#measure h2{font-size:clamp(25px,3vw,39px);margin:5px 0}
+#measure .title{justify-content:space-between;margin-bottom:15px}
+#measure .setup{border:1px solid var(--border);border-radius:11px;background:white;padding:18px}
+.formgrid{display:grid;grid-template-columns:1.55fr 1fr 1.7fr;gap:12px}
+.how{font-size:15px;max-width:940px;margin-top:12px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-block:17px;align-items:start}
+.section{background:white;border:1px solid var(--border);border-radius:11px;min-width:0;padding:19px}
+.section h3{margin-bottom:10px;font-size:19px}
+.measrow{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;align-items:center;margin-bottom:10px}
+.measrow span{font-size:14px;line-height:1.35}
+.measrow input,.measrow textarea{font-size:15px;padding:8px;min-width:0;width:100%;margin:0;min-height:42px}
+.measrow textarea{height:65px;line-height:1.4;overflow:auto;border-radius:6px}
+.measrow b{font-size:14px}
+.measrow b:last-child{color:var(--rust)}
+#scores .score{padding:9px 0;border-top:1px solid var(--border)}
+#scores .row{justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+.score i{display:block;height:6px;background:#1a6157;border-radius:2px;margin:4px 0}
+.score i.b{background:#d6763f}
+#scores .note{font-size:14px;margin:8px 0}
+#scores .note.b{border-left:3px solid #d6763f;background:#fff2df;padding:11px}
+.err{color:#9e2b0d;font-weight:600;overflow-wrap:anywhere}
+#samples{padding-top:12px}
+#samples .item{border-top:1px solid var(--border);padding:11px 0;justify-content:space-between}
+#measure .bottom{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#measure .small{margin-top:7px}
+#measure details{margin-top:10px}
+button[disabled]{opacity:.55;cursor:default}
+.saved{background:#ffefd6;color:#783213}
+#bridgeForm label{width:100%;display:block;margin:10px 0}
+#bridgeForm{min-width:min(550px,72vw)}
+@media(max-width:1140px){#projectLabel{min-width:100%}#project{max-width:100%}}
+@media(max-width:920px){.twocol,.formgrid{grid-template-columns:1fr}.section,#measure .setup{padding:14px}}
+@media(max-width:555px){
+ .measrow{grid-template-columns:1fr 1fr;gap:5px}
+ .measrow span{grid-column:1/-1}
+ .measrow input,.measrow textarea{font-size:16px}
+ .measrow:first-child span{display:none}
+ #browse nav .row{gap:5px}
+ #browse nav button{font-size:13px;padding:5px 10px}
+ #project{font-size:16px}
+}
 </style>
 <header><div>
 <svg id="map" viewBox="0 0 680 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
-<div class="intro"><div class="caption">Level Design Master &nbsp; / &nbsp; Études de terrain</div>
+<div class="intro"><div class="caption">Level Design Master &nbsp; / &nbsp; Collection 02</div>
 <h1>Atlas du level design</h1>
 <div id="stats" class="row"></div></div></div></header>
 <main>
+<section id="browse">
 <nav>
 <label id="projectLabel" hidden>Projet<select id="project"></select></label>
-<div class="row"><button id="about">Comment lire l’atlas</button><button id="reset">Réinitialiser</button></div>
+<div class="row"><button id="lab" class="solid">Atelier A/B</button><button id="bridge">Croiser deux genres</button><button id="book">Carnet · 0</button><button id="about">Méthode</button><button id="reset">Réinitialiser</button></div>
 </nav>
 <div id="pickers">
 <label>Recherche<input type="search" id="search" placeholder="Jeu, genre, objet, situation…"></label>
@@ -146,9 +193,42 @@ textarea{width:100%;font-size:15px;min-height:42vh;background:#f7f8f2;border:1px
 <article id="detail"></article></div>
 <footer><span class="small">Lecture hors ligne · Les sources externes s’ouvrent à la demande.</span>
 <div class="row"><button id="back">Retour aux filtres</button><button id="export">Exporter la sélection en JSON</button></div></footer>
+</section>
+<section id="measure" hidden>
+  <div class="row title"><div><div class="caption">Atelier A/B</div><h2 tabindex="-1" id="labTitle">Comparer deux variantes</h2></div>
+  <button id="leaveLab">← Revenir aux fiches</button></div>
+  <div class="setup">
+    <div class="formgrid">
+      <label>Mesure<select id="typeLab"></select></label>
+      <label>Origine des données<select id="origin"><option value="exemple">Exemple fictif</option><option value="estimation">Estimation</option><option value="simulation">Simulation</option><option value="jeu">Relevé en jeu</option></select></label>
+      <label>Contexte commun<input id="context" maxlength="500" placeholder="Scène, versions, contrôleur, protocole"></label>
+    </div>
+    <p id="premise" class="how"></p>
+    <details><summary>Calcul et limites</summary><p id="formula" class="how"></p></details>
+  </div>
+  <div class="twocol">
+    <section class="section"><h3>Paramètres du test</h3>
+      <div id="fieldRows"></div>
+      <p class="small">Sépare les valeurs des séries par des espaces. Virgule ou point pour les décimales. Les valeurs initiales sont fictives.</p>
+      <div class="bottom"><button id="cloneA">Copier A vers B</button><button id="defaults">Recharger l’exemple</button></div>
+      <div id="samples"></div>
+    </section>
+    <section class="section"><h3>Résultats et piste de correction</h3>
+      <div id="scores" aria-live="polite"></div>
+      <div class="bottom"><button id="labPrompt" class="solid">Consigne avec résultats</button><button id="savePair">Exporter la paire</button>
+      <button id="openPair">Importer une paire</button></div>
+      <p class="small">Les saisies restent en mémoire pendant la session. Exporte ta paire avant de fermer. Le fichier inclut le contexte que tu saisis.</p>
+      <p id="labNotice" class="err" role="status"></p>
+    </section>
+  </div>
+</section>
+<input type="file" id="loader" accept=".json,application/json" hidden>
 </main>
 <dialog id="modal"><div class="row top"><h2 id="modalTitle"></h2><button id="close" aria-label="Fermer">Fermer ×</button></div><div id="body"></div><div class="row" id="bottom"></div></dialog>
 <script type="application/json" id="data">@@CORPUS@@</script>
+<script>
+@@LAB@@
+</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),db=JSON.parse($("data").textContent),games=db.games,projects=db.projects;
@@ -195,7 +275,7 @@ if(projects.length){
  }
 }
 const fields=[["design","Ce que fait le niveau"],["appeal","Pourquoi cela peut plaire"],["art","Composition visuelle"],["transfer","À essayer dans ton jeu"],["test","Comment le tester"],["trap","Piège à éviter"]];
-const index=new Map(games.map(g=>[g.id,norm([g.game,g.scene,g.year,...g.genres,...fields.map(([k])=>g[k]),...g.sources.map(s=>s.note)].join(" "))]));
+const index=new Map(games.map(g=>[g.id,norm([g.game,g.scene,g.year,...g.genres,...fields.map(([k])=>g[k]),...g.sources.map(s=>s.note),...db.families.filter(c=>c.games.includes(g.id)).map(c=>db.aliases?.[c.id]||"")].join(" "))]));
 let rows=[],current="",pinned=null;
 const project=()=>projects.find(p=>p.name===$("project").value);
 const topic=()=>db.topics.find(p=>p.id===$("topic").value);
@@ -247,7 +327,8 @@ function choose(g,scroll){
  for(let b of $("results").children)b.setAttribute("aria-current",String(b.dataset.id===current));
  let root=$("detail");root.replaceChildren();updateBar();
  if(!g){
-  let d=el("div");d.id="empty";d.append(el("h3","Aucune fiche pour ces filtres"),el("p","Retirer un critère ou ouvrir toute la collection."),button("Tout afficher",reset));root.append(d);return;
+  let d=el("div");d.id="empty";d.append(el("h3","Aucune fiche pour ces filtres"),el("p","Retirer un critère ou ouvrir toute la collection."),button("Tout afficher",reset));
+  if(project()?.cases.length&&topic())d.append(button("Rapprocher le projet du diagnostic",projectBridge));root.append(d);return;
  }
  let h=el("div",null,"heading"),meta=el("div",null,"row"),tags=el("div",null,"row");
  for(let t of g.genres)tags.append(el("span",t.replaceAll("-"," "),"tag"));
@@ -257,6 +338,8 @@ function choose(g,scroll){
   if(pinned&&pinned!==g)compare(pinned,g);
   else{pinned=pinned===g?null:g;choose(g,false)}
  }));
+ const mark=button("",()=>toggleSaved(g,mark));mark.id="mark";markLabel(g,mark);
+ actions.append(mark,button("Mesurer",()=>openLab(g)));
  h.append(meta,el("h2",g.game),el("p",g.scene,"scene"),actions);root.append(h);
  let grid=el("div",null,"grid");
  fields.forEach(([k,label],i)=>{let part=el("div",null,"part"),title=el("h3");title.append(el("em","0"+(i+1)),label);part.append(title,el("p",g[k]));grid.append(part)});
@@ -277,8 +360,9 @@ function dialog(title){
  if(!$("modal").open)$("modal").showModal();
  $("modal").scrollTop=0;return $("body");
 }
-function compare(a,b){
+function compare(a,b,reason=""){
  let body=dialog("Comparer deux approches"),table=el("table"),tr=el("tr");
+ if(reason)body.append(el("p",reason));
  for(let g of [a,b])tr.append(el("th",g.game+" · "+g.scene));
  table.append(tr);
  for(let [key,label] of fields){
@@ -291,12 +375,14 @@ function compare(a,b){
  for(let t of both)if(t.duo&&[a,b].every(g=>t.games.slice(0,2).includes(g.id)))body.append(el("p",t.duo));
  body.append(table);
  for(let g of [a,b]){let d=el("details");d.append(el("summary","Sources · "+g.game),sources(g));body.append(d)}
- $("bottom").append(button("Préparer une consigne commune",()=>brief([a,b]),"solid"));
+ $("bottom").append(button("Préparer une consigne commune",()=>brief([a,b],reason),"solid"));
 }
-function brief(selection){
+function brief(selection,extra="",standalone=false){
  let body=dialog("Consigne pour l’agent"),t=topic(),p=project();
+ if(standalone){p=null;t=null}
  let text=["Étudie "+(p?"le projet "+p.name+" ("+(p.status==="incertain"?"genre à vérifier, ":"")+p.focus+")":"le projet ouvert")+" à partir de la scène, des règles et du contrôleur réellement utilisés. Vérifie les consignes du dépôt."];
  if(t)text.push("Problème à vérifier — "+t.title+". "+t.signal+"\nVariante proposée — "+t.action+"\nMesure — "+t.test);
+ if(extra)text.push(extra);
  for(let g of selection){
   text.push([g.game+" · "+g.scene,g.design,"Hypothèse à vérifier — "+g.appeal,"Composition — "+g.art,"Transposition possible — "+g.transfer,"Limite — "+g.trap,"Essai — "+g.test,
     ...g.sources.map(s=>db.labels[s.type]+" · "+s.by+" — "+s.note+" "+s.url)].join("\n"));
@@ -309,7 +395,7 @@ function brief(selection){
   try{await navigator.clipboard.writeText(area.value);status.textContent="Consigne copiée."}
   catch{status.textContent="Texte sélectionné. Utiliser la commande Copier."}
  },"solid"),button("Enregistrer en texte",()=>download("consigne-level-design.txt",area.value,"text/plain")),status);
- if(selection.length===2)$("bottom").append(button("Revenir à la comparaison",()=>compare(...selection)));
+ if(selection.length===2&&!standalone)$("bottom").append(button("Revenir à la comparaison",()=>compare(...selection,extra)));
 }
 function download(name,data,type){
  const url=URL.createObjectURL(new Blob([data],{type:type+";charset=utf-8"}));
@@ -317,7 +403,10 @@ function download(name,data,type){
 }
 $("about").onclick=()=>{
  let n=dialog("Mode de lecture");
- n.append(el("p","Sélection raisonnée de niveaux et de systèmes, sans classement universel. Chaque fiche étudie une situation précise. L’année est celle du jeu de base ou de l’édition nommée. Un mode, une mise à jour ou une critique peuvent être plus récents."),
+ n.append(el("p","L’année indique la première sortie de l’édition étudiée, sauf mention explicite de l’accès anticipé. Les portages et aperçus peuvent documenter une autre version. Chaque fiche comporte un retour de presse ou de joueur. Deux liens ne garantissent pas deux points de vue indépendants."),
+ el("p","La recherche étend les mots aux familles de jeu. Croiser deux genres privilégie les références communes et signale les cas hors diagnostic. Le carnet garde tes fiches pendant cette session. Exporte-le pour les retrouver après fermeture."),
+ el("p","L’atelier A/B calcule des écarts sur deux variantes déclarées. Les exemples sont fictifs. L’outil ne joue pas au jeu et ne mesure aucune qualité universelle."));
+ n.append(el("p","Sélection raisonnée de niveaux et de systèmes sans classement universel. Chaque fiche étudie une situation précise."),
  el("p","Un parcours peut se mesurer en temps et en distance, une main de cartes en décisions et en possibilités de réponse, un atelier en files et en rotations. Comparer des situations qui posent la même question."),
  el("p","Les sources distinguent la conception, la documentation des règles, les critiques, les analyses, les guides communautaires et les avis individuels. Plusieurs liens peuvent concerner un même point de vue. Les hypothèses de plaisir et les essais proposés restent à éprouver."),
  el("p","Filtrer par problème pour obtenir un diagnostic, une modification et un essai. La recherche combine tous les mots saisis. Choisir « Comparer avec… » puis une autre fiche pour rapprocher deux approches. Les filtres ne retirent pas la première référence de la comparaison."),
@@ -339,6 +428,7 @@ $("back").onclick=()=>{$("pickers").scrollIntoView();$("search").focus()};
 $("search").oninput=filter;
 for(let id of ["family","topic","kind"])$(id).onchange=filter;
 $("project").onchange=()=>{for(let id of ["search","family","topic","kind"])$(id).value="";pinned=null;filter()};
+@@CONTROLS@@
 filter();
 </script>
 </html>

@@ -52,6 +52,10 @@ def validate(db):
             check(src["type"] in LABELS and src["by"].strip() and src["note"].strip(), key)
             urls.add(url)
     check(ids, "Corpus vide")
+    if "aliases" in db:
+        check(set(db["aliases"]) == {f["id"] for f in db["families"]}
+              and all(isinstance(s, str) and s.strip() for s in db["aliases"].values()),
+              "Vocabulaire de recherche incomplet")
     for section in ("families", "topics"):
         covered, keys = set(), set()
         for item in db[section]:
@@ -102,12 +106,30 @@ def select(db, family=None, topic=None, genre=None, source=None, query="", games
         if source and not any(s["type"] == source for s in g["sources"]):
             continue
         if query:
-            body = fold(" ".join([g["game"], g["scene"], *g["genres"], *(g[k] for k in FIELDS),
+            synonyms = [db.get("aliases", {}).get(f["id"], "") for f in db["families"] if g["id"] in f["games"]]
+            body = fold(" ".join([g["game"], str(g["year"]), g["scene"], *g["genres"], *synonyms, *(g[k] for k in FIELDS),
                                   *(s["note"] for s in g["sources"])]))
             if not fold(query) or not all(w in body for w in fold(query).split()):
                 continue
         result.append(g)
     return result
+
+
+def cross(db, first, second, topic=None):
+    """Un cas par famille. Préférer un cas transversal puis une perspective distincte."""
+    check(first["id"] != second["id"], "Choisir deux familles différentes.")
+    by_id = {g["id"]: g for g in db["games"]}
+    preferred = set(topic["games"]) if topic else set()
+    common = set(first["games"]).intersection(second["games"])
+    # Les égalités suivent l’ordre éditorial du corpus. Examiner la paire dans son ensemble.
+    pairs = ((a, b) for a in first["games"] for b in second["games"] if a != b)
+    a, b = max(pairs, key=lambda p: (
+        sum(k in preferred for k in p), p[0] in preferred, any(k in common for k in p),
+        p[0] in common, p[1] not in common))
+    return [by_id[a], by_id[b]], {
+        "families": [first["id"], second["id"]], "shared": [k for k in (a, b) if k in common],
+        "outside_topic": [k for k in (a, b) if topic and k not in preferred],
+    }
 
 
 def html(db, projects=None):
@@ -120,6 +142,10 @@ def html(db, projects=None):
     data = json.dumps(dict(db, labels=LABELS, projects=projects or []), ensure_ascii=False)
     template = (HERE / "corpus_view.html").read_text(encoding="utf-8")
     check(template.count("@@CORPUS@@") == 1, "Gabarit incomplet")
+    for token, name in (("@@LAB@@", "atlas_lab.js"), ("@@CONTROLS@@", "atlas_controls.js")):
+        code = (HERE / name).read_text(encoding="utf-8")
+        check(template.count(token) == 1 and "</script" not in code.lower(), "Module HTML invalide")
+        template = template.replace(token, code)
     return template.replace("@@CORPUS@@", data.replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026"))
 
 
@@ -152,6 +178,8 @@ def describe(items, topic):
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--famille")
+    cli.add_argument("--croiser", nargs=2, metavar=("FAMILLE_A", "FAMILLE_B"),
+                     help="Proposer un duo de deux familles, avec priorité facultative au problème")
     cli.add_argument("--probleme")
     cli.add_argument("--genre")
     cli.add_argument("--source", choices=LABELS)
@@ -167,7 +195,7 @@ def main(argv=None):
         db = read()
         if a.html or a.liste:
             check(not any((a.famille, a.probleme, a.genre, a.source, a.cherche, a.jeu, a.json,
-                           a.limite is not None)), "--html et --liste portent sur le corpus complet. Retirer les filtres.")
+                           a.croiser, a.limite is not None)), "--html et --liste portent sur le corpus complet. Retirer les filtres.")
             if a.liste:
                 print(json.dumps(catalogue(db), indent=2, ensure_ascii=False))
             else:
@@ -179,6 +207,21 @@ def main(argv=None):
             return 0
         check(a.limite is None or a.limite > 0, "Limite positive attendue")
         topic = lookup(db["topics"], a.probleme)
+        if a.croiser:
+            check(not any((a.famille, a.jeu, a.genre, a.source, a.cherche, a.limite)),
+                  "--croiser accepte seulement --probleme et --json en complément.")
+            left, right = [lookup(db["families"], v) for v in a.croiser]
+            check(left and right, "Indiquer les deux familles.")
+            pair, info = cross(db, left, right, topic)
+            if a.json:
+                print(json.dumps(dict(total=2, topic=topic, games=pair, cross=info), ensure_ascii=False, indent=2))
+            else:
+                print(left["title"], " × ", right["title"])
+                for g in pair:
+                    suffix = " (piste complémentaire hors diagnostic)" if g["id"] in info["outside_topic"] else ""
+                    print(g["game"] + (" · commun aux deux familles" if g["id"] in info["shared"] else "") + suffix)
+                print(describe(pair, topic))
+            return 0
         family = lookup(db["families"], a.famille)
         results = select(db, family, topic, a.genre, a.source, a.cherche, a.jeu)
         limit = a.limite if a.limite else (len(results) if a.json or a.jeu else 4)

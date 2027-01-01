@@ -22,6 +22,8 @@ Pour un genre absent, décrire une séquence réelle en cinq points. Que sait le
 
 ## 2. Établir le diagnostic
 
+Pour un hybride, `python scripts/corpus.py --croiser cartes tirs --probleme choix` propose deux références et signale les analogies hors diagnostic. Adapter les familles. Pour dimensionner ou départager deux solutions, consulter l’[atelier comparatif de l’atlas](references/atelier-atlas.md). Choisir une mesure applicable, remplacer les valeurs fictives, préciser leur origine et vérifier en jeu la cause de l’écart. Les calculs ne certifient pas la qualité du niveau.
+
 Pour une création, une refonte ou une comparaison, consulter le [corpus de jeux](references/corpus.md) sur le problème identifié. Choisir une situation du même genre et une approche complémentaire, par exemple `python scripts/corpus.py --probleme respiration --limite 2`. Distinguer observation, avis individuel et hypothèse. Transposer une décision dans une situation originale, préciser ce qui ne convient pas à ce jeu et tester la variante contre le niveau initial. Ne pas déduire une durée ou un quota universel de ces références.
 
 Pour une mission complète ou plusieurs systèmes liés, utiliser [l’atelier de mission](references/estuaire.md) comme fil conducteur. Si des outils de quêtes, de fidélité, de cartographie, de rendu ou de production d’assets existent, préparer les [échanges ciblés](references/partenaires.md) à partir des entrées locales du jeu.
